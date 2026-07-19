@@ -28,9 +28,9 @@ const accentFont = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Pratibha Soni | AI & ML Engineer Portfolio",
-  description: "AI/ML engineer and researcher portfolio - showcasing signal processing, vector search, and interactive software designs.",
-  keywords: ["AI Engineer", "Machine Learning", "RAG", "Signal Processing", "Portfolio", "Next.js"],
+  title: "Pratibha Soni | AI & Software Engineer",
+  description: "AI & Software engineer and researcher portfolio - showcasing signal processing, vector search, and interactive software designs.",
+  keywords: ["AI Engineer", "Software Engineer", "Machine Learning", "RAG", "Signal Processing", "Portfolio", "Next.js"],
 };
 
 export default function RootLayout({
