@@ -47,40 +47,26 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Main Content Area: Frosted glass stats card on the right */}
+        {/* Main Content Area: Frosted glass ABOUT ME card on the right */}
         <div className="relative z-20 flex-1 w-full max-w-7xl mx-auto flex justify-end items-center my-8">
           
-          <div className="w-full lg:w-[45%] bg-black/40 border border-white/10 backdrop-blur-md rounded-2xl p-6 md:p-10 shadow-2xl flex flex-col space-y-6 text-left">
-            <div className="space-y-2">
+          <div className="w-full lg:w-[45%] bg-black/40 border border-white/10 backdrop-blur-md rounded-2xl p-6 md:p-10 shadow-2xl flex flex-col space-y-5 text-left">
+            <div className="space-y-1">
               <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFF1B5] block font-bold">
-                EXPERIENCE
+                ABOUT ME
               </span>
-              <h2 className="font-syne font-bold text-2xl md:text-4xl tracking-tight leading-none text-white">
-                AI &amp; SOFTWARE ENGINEERING
+              <h2 className="font-syne font-bold text-2xl md:text-3xl tracking-tight leading-none text-white pt-1">
+                Software &amp; AI Engineer
               </h2>
-              <p className="font-sans text-xs md:text-sm text-[#E8E4D8]/80 max-w-lg leading-relaxed pt-1">
-                Engineering highly concurrent, scalable software systems, real-time SOS warning pipelines, and clinical machine learning edge models.
-              </p>
             </div>
 
-            {/* Statistics Table rows (Image 1 style) - Real stats only */}
-            <div className="border-t border-white/10 pt-4 divide-y divide-white/5 font-sans text-xs">
-              <div className="flex justify-between py-2.5 items-baseline">
-                <span className="font-syne font-bold text-base text-[#FFF1B5]">30%</span>
-                <span className="text-[#E8E4D8]/85 uppercase tracking-wide text-[9px] font-medium">SPEEDUP IN EMERGENCY RESPONSE TIMES</span>
-              </div>
-              <div className="flex justify-between py-2.5 items-baseline">
-                <span className="font-syne font-bold text-base text-[#C1DBE8]">100%</span>
-                <span className="text-[#E8E4D8]/85 uppercase tracking-wide text-[9px] font-medium">SEIZURE DIAGNOSTIC ACCURACY</span>
-              </div>
-              <div className="flex justify-between py-2.5 items-baseline">
-                <span className="font-syne font-bold text-base text-[#FFF1B5]">75s</span>
-                <span className="text-[#E8E4D8]/85 uppercase tracking-wide text-[9px] font-medium">DECRYPTION SPEED FOR 1024-BIT KEYS</span>
-              </div>
-              <div className="flex justify-between py-2.5 items-baseline">
-                <span className="font-syne font-bold text-base text-[#C1DBE8]">2.5s</span>
-                <span className="text-[#E8E4D8]/85 uppercase tracking-wide text-[9px] font-medium">SOS CAPTURE &amp; BROADCAST SPEED</span>
-              </div>
+            <div className="font-sans text-xs md:text-sm text-[#E8E4D8]/90 leading-relaxed space-y-4 pt-2">
+              <p className="font-serif italic text-base text-[#FFF1B5] border-l-2 border-[#C1DBE8] pl-3 leading-snug">
+                Obsessive about new tools. Mediocre at new hobbies. Doing both anyway.
+              </p>
+              <p className="text-xs text-[#E8E4D8]/80 leading-relaxed">
+                I build things at 3am, publish research at conferences, and once got picked from 30,000+ applicants because apparently that combination works. Spent the last few months getting paid to break production code in Elixir and Phoenix, turns out that&apos;s the fastest way to learn how to fix it.
+              </p>
             </div>
           </div>
 

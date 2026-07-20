@@ -18,11 +18,12 @@ const QUEST_BOARD: Quest[] = [
   {
     title: "Software Engineering Intern",
     guild: "Thiruvaikavur Software Solutions",
-    date: "May 2026 – Present",
+    date: "May 2026 – 25/07/26",
     status: "active",
     objectives: [
       "Built media upload and real-time features in Elixir and Phoenix LiveView, resolving database overwrite and slot limit bugs.",
-      "Independently set up the PostgreSQL test server environment, automating seed data and connection pools for integration testing."
+      "Independently set up the PostgreSQL test server environment, automating seed data and connection pools for integration testing.",
+      "Picked up Capacitor to ship an Android app wrapper for the platform, and worked on designing the company's new admin panel from scratch."
     ],
     notes: "Full-stack real-time features & database integration testing.",
     color: "#C1DBE8" // Pastel Blue
