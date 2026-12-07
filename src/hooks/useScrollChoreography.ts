@@ -78,8 +78,16 @@ export default function useScrollChoreography() {
       });
     });
 
+    // Pause/resume Lenis when project detail modal opens/closes
+    const handleModalOpen = () => lenis.stop();
+    const handleModalClose = () => lenis.start();
+    window.addEventListener("portfolio-modal-open", handleModalOpen);
+    window.addEventListener("portfolio-modal-close", handleModalClose);
+
     // Cleanup
     return () => {
+      window.removeEventListener("portfolio-modal-open", handleModalOpen);
+      window.removeEventListener("portfolio-modal-close", handleModalClose);
       lenis.destroy();
       gsap.ticker.remove(tick);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());

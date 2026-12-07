@@ -143,20 +143,29 @@ export default function VoiceSearch() {
       return;
     }
 
+    if (cmd.includes("about") || cmd.includes("head") || cmd.includes("home")) {
+      setFeedback("Navigating to Inside My Head...");
+      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     // Forward unrecognized speech directly to RAG chatbot input field
-    setFeedback(`Forwarding query to Chatbot: "${commandText}"`);
+    setFeedback(`Forwarding query to Inside My Head: "${commandText}"`);
     const inputEl = document.getElementById("rag_input") as HTMLInputElement;
     if (inputEl) {
-      inputEl.value = commandText;
-      const inputEvent = new Event("input", { bubbles: true });
-      inputEl.dispatchEvent(inputEvent);
-      
+      const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        "value"
+      )?.set;
+      nativeInputValueSetter?.call(inputEl, commandText);
+      inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+
       const form = inputEl.closest("form");
       if (form) {
         setTimeout(() => {
           form.requestSubmit();
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-        }, 300);
+          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+        }, 250);
       }
     }
   };

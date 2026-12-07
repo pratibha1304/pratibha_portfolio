@@ -1,0 +1,164 @@
+"use client";
+
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { ProjectData } from "@/data/projects";
+import { ProjectThumbnail } from "./ProjectVisuals";
+
+interface ProjectFolderProps {
+  project: ProjectData;
+  orderIndex: number;
+  isSelected: boolean;
+  onOpen: (project: ProjectData) => void;
+}
+
+export default function ProjectFolder({
+  project,
+  orderIndex,
+  isSelected,
+  onOpen,
+}: ProjectFolderProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const [isHovered, setIsHovered] = useState(false);
+
+  const tabAlignClass =
+    project.layout.tabAlign === "center"
+      ? "ml-6"
+      : project.layout.tabAlign === "right"
+      ? "ml-auto mr-4"
+      : "ml-3";
+
+  const baseRotate = shouldReduceMotion ? 0 : project.layout.rotate;
+  const baseOffsetY = shouldReduceMotion ? 0 : project.layout.offsetY;
+
+  return (
+    <motion.div
+      initial={
+        shouldReduceMotion
+          ? { opacity: 0 }
+          : {
+              opacity: 0,
+              x: project.layout.entranceOffset.x,
+              y: project.layout.entranceOffset.y + baseOffsetY,
+              rotate: baseRotate * 1.3,
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        y: isHovered ? baseOffsetY - 10 : baseOffsetY,
+        rotate: isHovered ? 0 : baseRotate,
+        scale: isHovered ? 1.04 : 1,
+      }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        type: "spring",
+        stiffness: 220,
+        damping: 22,
+        delay: isHovered ? 0 : orderIndex * 0.07,
+      }}
+      style={{
+        zIndex: isHovered ? 40 : 10 + (orderIndex % 3),
+        width: "224px",
+      }}
+      className="relative flex-none"
+    >
+      {/* Subtle handwritten annotation */}
+      {project.layout.annotation && (
+        <div
+          className={`hidden md:block absolute -top-5 right-2 font-serif italic text-[11px] text-[#E8E4D8]/60 pointer-events-none select-none transition-colors duration-200 ${
+            isHovered ? "text-[#FFF1B5]" : ""
+          }`}
+        >
+          ↳ {project.layout.annotation}
+        </div>
+      )}
+
+      <motion.button
+        type="button"
+        layoutId={shouldReduceMotion ? undefined : `project-folder-${project.id}`}
+        onClick={() => onOpen(project)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocus={() => setIsHovered(true)}
+        onBlur={() => setIsHovered(false)}
+        aria-label={`Open project ${project.index}: ${project.title}`}
+        className="w-[224px] text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF1B5] rounded-2xl cursor-pointer block"
+      >
+        {/* Physical Folder Tab */}
+        <div className={`flex items-end ${tabAlignClass} w-fit relative z-10 translate-y-[2px]`}>
+          <div
+            style={{ backgroundColor: project.color }}
+            className="px-3 py-1 rounded-t-xl border-2 border-b-0 border-[#161616] flex items-center gap-1.5 shadow-sm"
+          >
+            <span className="font-mono text-[10px] font-bold tracking-wider text-[#161616]">
+              {project.index}
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#161616]/35" />
+          </div>
+        </div>
+
+        {/* Compact Rectangular Folder Body */}
+        <div
+          style={{
+            backgroundColor: project.color,
+            boxShadow: isHovered
+              ? "0 22px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.12)"
+              : isSelected
+              ? "0 14px 28px rgba(0, 0, 0, 0.38)"
+              : "0 10px 22px rgba(0, 0, 0, 0.3)",
+          }}
+          className="relative w-[224px] h-[252px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
+        >
+          {/* Category + Hover Open Pill */}
+          <div className="flex items-center justify-between gap-1.5 pb-1.5 border-b border-black/10">
+            <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#161616]/75 truncate">
+              {project.category}
+            </span>
+            <motion.span
+              initial={false}
+              animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : -4 }}
+              transition={{ duration: 0.15 }}
+              className="inline-flex items-center gap-0.5 font-mono text-[8.5px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#161616] text-white flex-shrink-0"
+            >
+              Open
+              <ArrowUpRight className="w-2.5 h-2.5" />
+            </motion.span>
+          </div>
+
+          {/* Miniature Visual Illustration */}
+          <div className="my-2 h-[82px] w-full rounded-xl bg-white/45 border border-black/10 p-1.5 overflow-hidden flex items-center justify-center">
+            <ProjectThumbnail
+              projectId={project.id}
+              accentColor={project.color}
+              isHovered={isHovered}
+            />
+          </div>
+
+          {/* Project Title & Concise 1-2 line blurb */}
+          <div className="space-y-1">
+            <h3 className="font-syne font-extrabold text-[15px] leading-tight tracking-tight text-[#161616] truncate">
+              {project.title}
+            </h3>
+            <p className="font-sans text-[10.5px] leading-snug text-[#161616]/80 line-clamp-2">
+              {project.shortDesc}
+            </p>
+          </div>
+
+          {/* Compact Tech Tags */}
+          <div className="pt-2 border-t border-black/10 flex flex-wrap gap-1">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="font-mono text-[8.5px] font-semibold px-1.5 py-0.5 rounded bg-white/55 border border-black/10 text-[#161616]/85"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </motion.button>
+    </motion.div>
+  );
+}

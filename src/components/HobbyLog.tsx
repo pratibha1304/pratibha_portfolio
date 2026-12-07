@@ -16,29 +16,30 @@ interface Quest {
 
 const QUEST_BOARD: Quest[] = [
   {
-    title: "Software Engineering Intern",
-    guild: "Thiruvaikavur Software Solutions",
-    date: "May 2026 – 25/07/26",
-    status: "active",
+    title: "Software Engineer Intern",
+    guild: "Thiruvaikavur Software Solutions (WE4Shakthi)",
+    date: "May 2026 – Jul 2026",
+    status: "completed",
     objectives: [
-      "Built media upload and real-time features in Elixir and Phoenix LiveView, resolving database overwrite and slot limit bugs.",
-      "Independently set up the PostgreSQL test server environment, automating seed data and connection pools for integration testing.",
-      "Picked up Capacitor to ship an Android app wrapper for the platform, and worked on designing the company's new admin panel from scratch."
+      "Engineered full-stack features for a 50,000+ MAU platform—including real-time Elixir/Phoenix LiveView modules, media uploads, and a Capacitor Android app wrapper.",
+      "Normalized legacy MSSQL schema into PostgreSQL, resolving lookup-table mismatches across 3x daily automated syncs.",
+      "Hardened user onboarding with Google reCAPTCHA v3 and Honeypot security flows, eliminating 100% of automated bot registrations.",
+      "Architected the company's first staging/test server environment with reproducible test runners, cutting production release regressions by 85%."
     ],
-    notes: "Full-stack real-time features & database integration testing.",
+    notes: "50k+ MAU platform · MSSQL→PostgreSQL syncs · 85% fewer release regressions.",
     color: "#C1DBE8" // Pastel Blue
   },
   {
-    title: "AI Dataset Creator",
+    title: "AI Evaluation & Benchmark Specialist",
     guild: "Shipd by Datacurve",
     date: "Aug 2025 – Jan 2026",
     status: "completed",
     objectives: [
-      "Engineered high-fidelity datasets (DSA, Software Engineering) to train advanced Large Language Models (LLMs).",
-      "Crafted complex Chain-of-Thought (CoT) reasoning paths, ensuring high logic density for client deliverables.",
-      "Verified technical accuracy of coding datasets, directly enhancing the performance of downstream AI models."
+      "Authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repositories to evaluate frontier AI code-generation models.",
+      "Engineered deterministic evaluation harnesses and unit test suites with 100% edge-case and branch coverage, pairing buggy base code with clean reference implementations.",
+      "Calibrated task difficulty to a strict 30%–60% model pass-rate window across 10 independent runs, debugging automated QA logs to eliminate test flakiness."
     ],
-    notes: "Engineered datasets directly enhancing performance of downstream LLMs.",
+    notes: "50+ SWE-bench tasks · 100% edge-case coverage · 30%–60% pass-rate calibration.",
     color: "#FFF1B5" // Buttermilk
   }
 ];

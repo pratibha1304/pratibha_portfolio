@@ -1,169 +1,486 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Hammer, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+
+type SkillCategory = "ai" | "backend" | "data" | "lang_ml" | "evals" | "creative";
 
 interface SkillNode {
   id: string;
   name: string;
-  x: number; // percentage
-  y: number; // percentage
-  category: "tech" | "creative" | "both";
+  x: number;
+  y: number;
+  category: SkillCategory;
   details: string;
-  connections: string[]; // ids of connected nodes
+  connections: string[];
 }
 
+// Color scheme from attached Spring 2024 Palette
+const CATEGORY_META: Record<
+  SkillCategory,
+  { label: string; swatchName: string; fill: string; ink: string }
+> = {
+  ai: {
+    label: "AI, LLMs & Search",
+    swatchName: "Grapefruit",
+    fill: "#F28C74",
+    ink: "#1E2238",
+  },
+  backend: {
+    label: "Backend & Web",
+    swatchName: "Gingham",
+    fill: "#6392B0",
+    ink: "#FFFFFF",
+  },
+  data: {
+    label: "Data, Cache & DevOps",
+    swatchName: "Feeling Fresh!",
+    fill: "#9FD3B8",
+    ink: "#1E2238",
+  },
+  lang_ml: {
+    label: "Languages & ML",
+    swatchName: "Tie Dye",
+    fill: "#D4B4D8",
+    ink: "#1E2238",
+  },
+  evals: {
+    label: "Evals & Research",
+    swatchName: "Texas Sun",
+    fill: "#D2C53D",
+    ink: "#1E2238",
+  },
+  creative: {
+    label: "Creative & Bridge",
+    swatchName: "Cream Blush",
+    fill: "#F3BFCB",
+    ink: "#1E2238",
+  },
+};
+
 const SKILL_NODES: SkillNode[] = [
-  // Tech cluster
-  { id: "rag", name: "RAG & LLMs", x: 18, y: 30, category: "tech", details: "Vector database indexing & retrieval augmentation", connections: ["langchain", "python", "cognee", "dataset"] },
-  { id: "langchain", name: "LangChain", x: 12, y: 48, category: "tech", details: "Chaining agents and structured pipelines", connections: ["rag", "cognee", "python"] },
-  { id: "cognee", name: "Cognee", x: 22, y: 62, category: "tech", details: "Graph databases, causal memories & metadata management", connections: ["rag", "neo4j", "fastapi"] },
-  { id: "neo4j", name: "Neo4j", x: 35, y: 68, category: "tech", details: "Graph relationships & knowledge maps", connections: ["cognee", "postgres"] },
-  { id: "python", name: "Python", x: 28, y: 22, category: "tech", details: "ML libraries, data analytics & scripts", connections: ["rag", "sigproc", "ml", "cryptography", "fastapi"] },
-  { id: "sigproc", name: "Signal Processing", x: 15, y: 15, category: "tech", details: "EEG feature extraction (VMD, EFD, FDM)", connections: ["python", "ml"] },
-  { id: "cryptography", name: "Cryptography", x: 10, y: 78, category: "tech", details: "RSA cryptanalysis & lattice-based attacks", connections: ["python", "cot"] },
-  { id: "cot", name: "CoT Reasoning", x: 28, y: 88, category: "tech", details: "Chain-of-Thought reasoning paths engineering", connections: ["dataset", "cryptography"] },
-  { id: "fastapi", name: "FastAPI", x: 32, y: 45, category: "tech", details: "Highly performant Python web APIs", connections: ["python", "cognee", "react", "docker"] },
+  // AI, LLMs & Search (Grapefruit)
+  {
+    id: "rag",
+    name: "RAG Pipelines",
+    x: 15,
+    y: 24,
+    category: "ai",
+    details: "Production retrieval-augmented generation with quad-strategy chunking & citations",
+    connections: ["hybrid", "chunking", "sentencetransformers", "python"],
+  },
+  {
+    id: "hybrid",
+    name: "BM25 + RRF",
+    x: 28,
+    y: 15,
+    category: "ai",
+    details: "Hybrid lexical + 384-d cosine search fused via Reciprocal Rank Fusion (k=60)",
+    connections: ["rag", "sentencetransformers", "redis"],
+  },
+  {
+    id: "sentencetransformers",
+    name: "SentenceTransformers",
+    x: 12,
+    y: 42,
+    category: "ai",
+    details: "Dense vector embeddings paired with in-memory & 3-gram caches (<15ms)",
+    connections: ["rag", "hybrid", "pyarrow"],
+  },
+  {
+    id: "chunking",
+    name: "Semantic Chunking",
+    x: 27,
+    y: 34,
+    category: "ai",
+    details: "Devnagari danda splits & parent-child hierarchical chunking",
+    connections: ["rag", "guardrails"],
+  },
+  {
+    id: "guardrails",
+    name: "Pydantic & Guardrails",
+    x: 20,
+    y: 54,
+    category: "ai",
+    details: "Structured LLM JSON outputs, secret redaction & 429 extractive fallbacks",
+    connections: ["chunking", "swebench", "zod"],
+  },
 
-  // DevOps & DB
-  { id: "elixir", name: "Elixir / Phoenix", x: 42, y: 18, category: "tech", details: "Highly concurrent systems & socket channels", connections: ["react", "postgres"] },
-  { id: "postgres", name: "PostgreSQL", x: 45, y: 45, category: "tech", details: "Database schemas, query optimizations & connections pooling", connections: ["elixir", "docker", "neo4j"] },
-  { id: "docker", name: "Docker", x: 50, y: 60, category: "tech", details: "Containerized deployment configurations", connections: ["k8s", "aws", "fastapi"] },
-  { id: "k8s", name: "Kubernetes", x: 40, y: 80, category: "tech", details: "Orchestrated container clusters management", connections: ["docker", "aws"] },
-  { id: "aws", name: "AWS Cloud", x: 55, y: 78, category: "tech", details: "Cloud compute, access & storage management", connections: ["docker", "k8s"] },
-  { id: "mysql", name: "MySQL", x: 58, y: 48, category: "tech", details: "Relational database indices & setups", connections: ["sih", "postgres"] },
+  // Evals & Research (Texas Sun)
+  {
+    id: "swebench",
+    name: "SWE-bench Evals",
+    x: 11,
+    y: 72,
+    category: "evals",
+    details: "50+ deterministic LLM benchmark tasks calibrated to 30%–60% pass rate",
+    connections: ["guardrails", "cot", "docker"],
+  },
+  {
+    id: "cot",
+    name: "CoT & Test Harnesses",
+    x: 25,
+    y: 85,
+    category: "evals",
+    details: "100% edge-case test suites & Chain-of-Thought reasoning paths",
+    connections: ["swebench", "python"],
+  },
+  {
+    id: "sigproc",
+    name: "EEG Signal Processing",
+    x: 78,
+    y: 22,
+    category: "evals",
+    details: "VMD, EFD & FDM decomposition deployed on Raspberry Pi 4 (ICICV 2026)",
+    connections: ["sklearn", "python"],
+  },
 
-  // AI & CV & Research
-  { id: "opencv", name: "OpenCV", x: 60, y: 18, category: "tech", details: "Real-time camera frames visual processing", connections: ["python", "sih"] },
-  { id: "dataset", name: "Dataset Eng", x: 72, y: 28, category: "tech", details: "Engineering high-density training data for LLMs", connections: ["cot", "rag", "technicalwriting"] },
-  { id: "ml", name: "Machine Learning", x: 75, y: 15, category: "tech", details: "Standard predictive classifications & algorithms", connections: ["python", "sigproc", "rag"] },
-  { id: "sih", name: "Routing Algos", x: 68, y: 45, category: "tech", details: "Geofencing & response routing optimization logic", connections: ["opencv", "mysql", "problemsolving"] },
+  // Languages & ML Frameworks (Tie Dye)
+  {
+    id: "python",
+    name: "Python",
+    x: 43,
+    y: 14,
+    category: "lang_ml",
+    details: "Core language for FastAPI, PyArrow streaming, ML pipelines & eval harnesses",
+    connections: ["rag", "fastapi", "sklearn", "sigproc", "cot"],
+  },
+  {
+    id: "ts_js",
+    name: "TypeScript / JS",
+    x: 56,
+    y: 16,
+    category: "lang_ml",
+    details: "End-to-end typed backend services, Next.js 15 apps & search engines",
+    connections: ["nextjs", "nodejs", "zod"],
+  },
+  {
+    id: "sql_c",
+    name: "SQL & C",
+    x: 42,
+    y: 30,
+    category: "lang_ml",
+    details: "Relational schema normalization, query optimization & systems fundamentals",
+    connections: ["postgres", "mssql", "python"],
+  },
+  {
+    id: "sklearn",
+    name: "Scikit-Learn & NumPy",
+    x: 68,
+    y: 14,
+    category: "lang_ml",
+    details: "Tuned SVM/KNN classifiers & Stratified 10-Fold CV pipelines",
+    connections: ["python", "sigproc", "opencv"],
+  },
+  {
+    id: "opencv",
+    name: "OpenCV",
+    x: 66,
+    y: 30,
+    category: "lang_ml",
+    details: "Real-time geo-referenced camera frame capture for SheShield SOS pipeline",
+    connections: ["sklearn", "python"],
+  },
+  {
+    id: "zod",
+    name: "Zod",
+    x: 37,
+    y: 44,
+    category: "lang_ml",
+    details: "Runtime schema validation for LLM postmortems & API endpoints",
+    connections: ["ts_js", "guardrails", "nextjs"],
+  },
 
-  // Soft Skills & Bridge
-  { id: "react", name: "React / Next.js", x: 52, y: 32, category: "both", details: "Visual interface structures & interactive graphics", connections: ["elixir", "fastapi", "problemsolving"] },
-  { id: "problemsolving", name: "Problem Solving", x: 70, y: 65, category: "both", details: "Analytical algorithm design & debug logic", connections: ["react", "sih", "collaboration"] },
-  { id: "collaboration", name: "Collaboration", x: 82, y: 75, category: "creative", details: "Multi-functional team syncs & integrations", connections: ["agile", "problemsolving", "sketching"] },
-  { id: "agile", name: "Agile Methods", x: 88, y: 60, category: "creative", details: "Iterative sprints & milestone reviews", connections: ["collaboration", "technicalwriting"] },
-  { id: "technicalwriting", name: "Tech Writing", x: 85, y: 42, category: "creative", details: "Documentation compilation & research writing", connections: ["agile", "dataset"] },
-  { id: "sketching", name: "Sketching", x: 80, y: 88, category: "creative", details: "Charcoal object & human figure layouts", connections: ["collaboration"] }
+  // Backend & Web (Gingham)
+  {
+    id: "nextjs",
+    name: "Next.js 15 / React 18",
+    x: 54,
+    y: 34,
+    category: "backend",
+    details: "Full-stack interfaces, DebugDiary, PeerUp & interactive visualizations",
+    connections: ["ts_js", "zod", "nodejs", "firebase", "websockets"],
+  },
+  {
+    id: "fastapi",
+    name: "FastAPI",
+    x: 47,
+    y: 48,
+    category: "backend",
+    details: "High-throughput Python APIs for Voice-Enabled Hindi RAG",
+    connections: ["python", "pyarrow", "docker"],
+  },
+  {
+    id: "nodejs",
+    name: "Node.js / Express",
+    x: 64,
+    y: 46,
+    category: "backend",
+    details: "Multi-tenant ingestion servers, GitHub webhooks & RESTful APIs",
+    connections: ["ts_js", "nextjs", "postgres"],
+  },
+  {
+    id: "elixir",
+    name: "Elixir / Phoenix",
+    x: 77,
+    y: 40,
+    category: "backend",
+    details: "Concurrent Phoenix LiveView real-time features for 50k+ MAU platform",
+    connections: ["postgres", "websockets"],
+  },
+  {
+    id: "websockets",
+    name: "WebSockets & WebRTC",
+    x: 68,
+    y: 60,
+    category: "backend",
+    details: "Real-time P2P WebRTC audio via STUN signaling & live state sync",
+    connections: ["nextjs", "elixir", "firebase"],
+  },
+
+  // Data, Caching & DevOps (Feeling Fresh!)
+  {
+    id: "postgres",
+    name: "PostgreSQL",
+    x: 52,
+    y: 62,
+    category: "data",
+    details: "Normalized schemas, Prisma ORM & 3x daily automated MSSQL syncs",
+    connections: ["sql_c", "mssql", "nodejs", "elixir"],
+  },
+  {
+    id: "mssql",
+    name: "MSSQL",
+    x: 38,
+    y: 60,
+    category: "data",
+    details: "Legacy schema migration & lookup-table reconciliation",
+    connections: ["sql_c", "postgres"],
+  },
+  {
+    id: "firebase",
+    name: "Firebase Firestore",
+    x: 58,
+    y: 76,
+    category: "data",
+    details: "Real-time chat sync over onSnapshot (HTTP/2 SSE) for PeerUp",
+    connections: ["nextjs", "websockets"],
+  },
+  {
+    id: "redis",
+    name: "Redis & Caching",
+    x: 35,
+    y: 74,
+    category: "data",
+    details: "Low-latency RAM & Redis caching layers (<3ms vector lookups)",
+    connections: ["hybrid", "docker", "postgres"],
+  },
+  {
+    id: "pyarrow",
+    name: "PyArrow & Parquet",
+    x: 24,
+    y: 68,
+    category: "data",
+    details: "Out-of-core streaming over 55GB MSMARCO-XI datasets on 512MB RAM",
+    connections: ["sentencetransformers", "fastapi"],
+  },
+  {
+    id: "docker",
+    name: "Docker & Linux/RHEL 9",
+    x: 42,
+    y: 87,
+    category: "data",
+    details: "Sandboxed evaluation containers, Docker Compose, Git & staging servers",
+    connections: ["swebench", "fastapi", "redis", "aws"],
+  },
+  {
+    id: "aws",
+    name: "AWS (S3/EC2) & Capacitor",
+    x: 56,
+    y: 88,
+    category: "data",
+    details: "Cloud storage/compute deployment, Postman & Android Capacitor builds",
+    connections: ["docker", "firebase"],
+  },
+
+  // Creative & Bridge (Cream Blush)
+  {
+    id: "problemsolving",
+    name: "Problem Solving",
+    x: 83,
+    y: 55,
+    category: "creative",
+    details: "Algorithmic debugging, token-bucket rate limiting & 3am prototyping",
+    connections: ["websockets", "agile", "techwriting"],
+  },
+  {
+    id: "techwriting",
+    name: "Tech Writing",
+    x: 85,
+    y: 69,
+    category: "creative",
+    details: "Research papers (ICICV 2026) & system walkthrough documentation",
+    connections: ["problemsolving", "agile"],
+  },
+  {
+    id: "agile",
+    name: "Leadership & Agile",
+    x: 77,
+    y: 81,
+    category: "creative",
+    details: "Head Coordinator (Technical Committee) & NSS Team Leader",
+    connections: ["problemsolving", "techwriting", "sketching"],
+  },
+  {
+    id: "sketching",
+    name: "Charcoal Sketching",
+    x: 88,
+    y: 87,
+    category: "creative",
+    details: "Charcoal object & human figure studies in an open sketchbook",
+    connections: ["agile"],
+  },
 ];
 
 export default function SkillEmbeddingSpace() {
+  const shouldReduceMotion = useReducedMotion();
   const [hoveredNode, setHoveredNode] = useState<SkillNode | null>(null);
+  const [activeCategory, setActiveCategory] = useState<SkillCategory | "all">("all");
   const [zoom, setZoom] = useState(1);
   const [time, setTime] = useState(0);
   const [dragOffsets, setDragOffsets] = useState<Record<string, { x: number; y: number }>>({});
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Organic time ticking for synchronization between SVG lines and floating nodes
   useEffect(() => {
+    if (shouldReduceMotion) return;
     let animFrame: number;
     const tick = () => {
-      setTime(Date.now() / 1500); // speed controls the float cycle
+      setTime(Date.now() / 1700);
       animFrame = requestAnimationFrame(tick);
     };
     tick();
     return () => cancelAnimationFrame(animFrame);
-  }, []);
+  }, [shouldReduceMotion]);
 
-  const getCategoryColor = (cat: "tech" | "creative" | "both") => {
-    if (cat === "tech") return "#C1DBE8";      // Pastel Blue
-    if (cat === "creative") return "#FFF1B5";  // Buttermilk
-    return "#DBC1E8";                          // Pastel Lavender
-  };
-
-  // Helper to resolve live x/y percentage coordinates (combining base, dynamic float, and drag offsets)
   const getLivePosition = (node: SkillNode) => {
     const dragOffset = dragOffsets[node.id] || { x: 0, y: 0 };
-    // Gentle floating waves
-    const floatX = Math.sin(time + node.x * 0.5) * 0.7;
-    const floatY = Math.cos(time + node.y * 0.5) * 0.9;
+    const floatX = shouldReduceMotion ? 0 : Math.sin(time + node.x * 0.45) * 0.55;
+    const floatY = shouldReduceMotion ? 0 : Math.cos(time + node.y * 0.45) * 0.7;
     return {
       x: node.x + floatX + dragOffset.x,
-      y: node.y + floatY + dragOffset.y
+      y: node.y + floatY + dragOffset.y,
     };
   };
 
   const handleZoom = (type: "in" | "out" | "reset") => {
-    if (type === "in") setZoom(prev => Math.min(prev + 0.15, 2.5));
-    if (type === "out") setZoom(prev => Math.max(prev - 0.15, 0.6));
+    if (type === "in") setZoom((prev) => Math.min(prev + 0.15, 2.2));
+    if (type === "out") setZoom((prev) => Math.max(prev - 0.15, 0.7));
     if (type === "reset") setZoom(1);
   };
 
   return (
-    <section id="skills" className="w-full bg-[#222225] text-[#E8E4D8] py-24 px-6 select-none z-10 relative">
-      <div className="max-w-5xl mx-auto">
-        
-        {/* Header Block without dashes */}
-        <div className="border-b border-neutral-800 pb-4 mb-8 flex flex-col md:flex-row md:items-baseline md:justify-between">
+    <section
+      id="skills"
+      className="w-full bg-[#222225] text-[#E8E4D8] py-24 px-6 select-none z-10 relative"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Header Block */}
+        <div className="border-b border-neutral-800 pb-4 mb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
-            <h3 className="text-2xl font-bold font-syne tracking-tight text-white flex items-center">
-              <Hammer className="w-5 h-5 mr-2 text-[#FFF1B5]" /> 
+            <h3 className="text-2xl md:text-4xl font-bold font-syne tracking-tight text-white flex items-center">
+              <Hammer className="w-5 h-5 mr-2.5 text-[#F28C74]" />
               01 Skills
             </h3>
             <p className="text-xs text-neutral-400 font-mono mt-1">
-              Interactive t-SNE Embedding: Hover to trace connections. Drag nodes to bend paths. Zoom using controls.
+              Interactive Embedding Space: Hover nodes to trace connections, click a color cluster to filter, or drag to bend paths.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 mt-3 md:mt-0 font-mono text-[10px] font-semibold uppercase tracking-wider">
-            {/* Color keys */}
-            <div className="flex space-x-3">
-              <div className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C1DBE8] inline-block border border-near-black/25" />
-                <span className="text-neutral-300">Technical</span>
-              </div>
-              <div className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFF1B5] inline-block border border-near-black/25" />
-                <span className="text-neutral-300">Creative</span>
-              </div>
-              <div className="flex items-center space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DBC1E8] inline-block border border-near-black/25" />
-                <span className="text-neutral-300">Bridge</span>
-              </div>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-wider">
+            {/* Spring 2024 Palette Filter Keys */}
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveCategory("all")}
+                className={`px-2.5 py-1 rounded border transition-colors ${
+                  activeCategory === "all"
+                    ? "bg-[#E8E4D8] text-[#1E2238] border-[#E8E4D8]"
+                    : "bg-[#1C1C1E] text-neutral-400 border-neutral-800 hover:text-white"
+                }`}
+              >
+                All
+              </button>
+              {(Object.keys(CATEGORY_META) as SkillCategory[]).map((cat) => {
+                const meta = CATEGORY_META[cat];
+                const isSelected = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(isSelected ? "all" : cat)}
+                    style={{
+                      backgroundColor: isSelected ? meta.fill : "#1C1C1E",
+                      borderColor: isSelected ? meta.fill : "rgba(255,255,255,0.1)",
+                      color: isSelected ? meta.ink : "#D4D4D8",
+                    }}
+                    className="flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-all hover:opacity-95"
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full inline-block border border-black/25"
+                      style={{ backgroundColor: meta.fill }}
+                    />
+                    <span>{meta.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Zoom Controls */}
             <div className="flex items-center bg-[#1C1C1E] border border-neutral-800 rounded p-0.5 space-x-1">
-              <button 
-                onClick={() => handleZoom("in")} 
-                title="Zoom In" 
+              <button
+                type="button"
+                onClick={() => handleZoom("in")}
+                title="Zoom In"
                 className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
-              <button 
-                onClick={() => handleZoom("out")} 
-                title="Zoom Out" 
+              <button
+                type="button"
+                onClick={() => handleZoom("out")}
+                title="Zoom Out"
                 className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <button 
-                onClick={() => handleZoom("reset")} 
-                title="Reset Zoom" 
+              <button
+                type="button"
+                onClick={() => handleZoom("reset")}
+                title="Reset Zoom"
                 className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[9px] px-1 text-neutral-400 font-bold">{(zoom * 100).toFixed(0)}%</span>
+              <span className="text-[9px] px-1 text-neutral-400 font-bold">
+                {(zoom * 100).toFixed(0)}%
+              </span>
             </div>
           </div>
         </div>
 
-        {/* 2D Embedding space container */}
-        <div 
+        {/* 2D Embedding Space Container */}
+        <div
           ref={containerRef}
-          className="relative w-full h-[520px] border border-neutral-800 rounded bg-[#121214]/40 overflow-hidden select-none graph-paper-dark"
+          className="relative w-full h-[580px] border border-neutral-800 rounded-lg bg-[#121214]/60 overflow-hidden select-none graph-paper-dark"
           data-cursor="pencil"
         >
           {/* Axis Labels */}
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 font-mono text-[9px] text-neutral-600 uppercase tracking-widest pointer-events-none z-0">
-            &larr; Semantic Dimension 1 (Logic) &rarr;
+          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 font-mono text-[9px] text-neutral-500 uppercase tracking-widest pointer-events-none z-0">
+            &larr; Semantic Dimension 1 (Systems &amp; Retrieval) &rarr;
           </div>
-          <div className="absolute left-2 top-1/2 transform -translate-y-1/2 -rotate-90 origin-left font-mono text-[9px] text-neutral-600 uppercase tracking-widest pointer-events-none z-0">
-            &larr; Semantic Dimension 2 (Aesthetic) &rarr;
+          <div className="absolute left-2 top-1/2 transform -translate-y-1/2 -rotate-90 origin-left font-mono text-[9px] text-neutral-500 uppercase tracking-widest pointer-events-none z-0">
+            &larr; Semantic Dimension 2 (Applied AI &amp; Craft) &rarr;
           </div>
 
           {/* Zoomable / Draggable Stage */}
@@ -171,48 +488,55 @@ export default function SkillEmbeddingSpace() {
             style={{ scale: zoom, transformOrigin: "center" }}
             className="w-full h-full relative"
           >
-            {/* SVG Connection Lines (dynamically resolved to floating nodes in real-time) */}
+            {/* SVG Connection Lines */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none">
               {SKILL_NODES.map((node) => {
                 const livePos = getLivePosition(node);
-                const fromX = `${livePos.x}%`;
-                const fromY = `${livePos.y}%`;
+                const meta = CATEGORY_META[node.category];
 
                 return node.connections.map((connId) => {
                   const targetNode = SKILL_NODES.find((n) => n.id === connId);
                   if (!targetNode) return null;
 
                   const liveTarget = getLivePosition(targetNode);
-                  const toX = `${liveTarget.x}%`;
-                  const toY = `${liveTarget.y}%`;
-
                   const isHighlighted =
                     hoveredNode &&
                     (hoveredNode.id === node.id || hoveredNode.id === targetNode.id);
+                  const matchesFilter =
+                    activeCategory === "all" ||
+                    node.category === activeCategory ||
+                    targetNode.category === activeCategory;
 
                   return (
                     <line
                       key={`${node.id}-${connId}`}
-                      x1={fromX}
-                      y1={fromY}
-                      x2={toX}
-                      y2={toY}
-                      stroke={isHighlighted ? getCategoryColor(node.category) : "rgba(232, 228, 216, 0.05)"}
-                      strokeWidth={isHighlighted ? 2.5 : 0.75}
+                      x1={`${livePos.x}%`}
+                      y1={`${livePos.y}%`}
+                      x2={`${liveTarget.x}%`}
+                      y2={`${liveTarget.y}%`}
+                      stroke={
+                        isHighlighted || (activeCategory !== "all" && matchesFilter)
+                          ? meta.fill
+                          : "rgba(232, 228, 216, 0.08)"
+                      }
+                      strokeWidth={isHighlighted ? 2.4 : matchesFilter && activeCategory !== "all" ? 1.5 : 0.8}
                       strokeDasharray={isHighlighted ? "none" : "3,3"}
-                      className="transition-all duration-75"
+                      strokeOpacity={activeCategory !== "all" && !matchesFilter ? 0.15 : 1}
                     />
                   );
                 });
               })}
             </svg>
 
-            {/* Interactive Floating Nodes (drag matches state mapping coordinate) */}
+            {/* Interactive Floating Nodes */}
             {SKILL_NODES.map((node) => {
               const livePos = getLivePosition(node);
               const isHovered = hoveredNode?.id === node.id;
               const isConnected = hoveredNode?.connections.includes(node.id) || false;
-              const nodeColor = getCategoryColor(node.category);
+              const meta = CATEGORY_META[node.category];
+              const isDimmed =
+                (activeCategory !== "all" && node.category !== activeCategory) ||
+                (hoveredNode !== null && !isHovered && !isConnected);
 
               return (
                 <div
@@ -221,61 +545,61 @@ export default function SkillEmbeddingSpace() {
                     position: "absolute",
                     left: `${livePos.x}%`,
                     top: `${livePos.y}%`,
+                    zIndex: isHovered ? 40 : isConnected ? 25 : 10,
+                    opacity: isDimmed ? 0.28 : 1,
                   }}
-                  className="transform -translate-x-1/2 -translate-y-1/2 z-10"
+                  className="transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200"
                 >
                   <motion.div
                     drag
-                    dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
+                    dragConstraints={{ left: -90, right: 90, top: -90, bottom: 90 }}
                     dragElastic={0.15}
-                    whileDrag={{ scale: 1.25, cursor: "grabbing" }}
-                    onDrag={(e, info) => {
+                    whileDrag={{ scale: 1.2, cursor: "grabbing" }}
+                    onDrag={(_e, info) => {
                       const rect = containerRef.current?.getBoundingClientRect();
                       if (rect) {
-                        const pxToPctX = (info.offset.x / rect.width) * 100;
-                        const pxToPctY = (info.offset.y / rect.height) * 100;
-                        setDragOffsets(prev => ({
+                        setDragOffsets((prev) => ({
                           ...prev,
-                          [node.id]: { x: pxToPctX, y: pxToPctY }
+                          [node.id]: {
+                            x: (info.offset.x / rect.width) * 100,
+                            y: (info.offset.y / rect.height) * 100,
+                          },
                         }));
                       }
                     }}
                     onDragEnd={() => {
-                      // Reset spring return bounce back values
-                      setDragOffsets(prev => ({
+                      setDragOffsets((prev) => ({
                         ...prev,
-                        [node.id]: { x: 0, y: 0 }
+                        [node.id]: { x: 0, y: 0 },
                       }));
                     }}
                     className="relative group cursor-grab"
                     onMouseEnter={() => setHoveredNode(node)}
                     onMouseLeave={() => setHoveredNode(null)}
                   >
-                    {/* Outer Glow on hover */}
+                    {/* Node Dot */}
                     <div
                       style={{
-                        backgroundColor: nodeColor,
-                        opacity: isHovered ? 0.35 : isConnected ? 0.15 : 0,
+                        backgroundColor: meta.fill,
+                        borderColor: isHovered ? "#FFFFFF" : "#161618",
+                        boxShadow: isHovered
+                          ? `0 0 14px ${meta.fill}`
+                          : "0 2px 6px rgba(0,0,0,0.5)",
                       }}
-                      className="absolute inset-0 scale-[2.2] blur-[4px] rounded-full transition-all duration-300 pointer-events-none"
-                    />
-
-                    {/* Circle core */}
-                    <div
-                      style={{
-                        backgroundColor: nodeColor,
-                      }}
-                      className={`w-3.5 h-3.5 rounded-full border-2 border-white/90 shadow-sm transition-transform duration-300 ${
+                      className={`w-4 h-4 rounded-full border-2 transition-transform duration-200 ${
                         isHovered ? "scale-125" : ""
                       }`}
                     />
 
-                    {/* Label */}
+                    {/* Crisp Colored Label Pill */}
                     <span
-                      className={`absolute left-5 -top-1 font-mono text-[9px] font-bold py-0.5 px-1.5 rounded whitespace-nowrap transition-all duration-300 ${
-                        isHovered
-                          ? "bg-[#1C1C1E] text-[#FFF1B5] border border-neutral-700 shadow-lg scale-105"
-                          : "bg-[#1C1C1E]/80 text-neutral-350 border border-neutral-800/80"
+                      style={{
+                        backgroundColor: meta.fill,
+                        color: meta.ink,
+                        borderColor: isHovered ? "#FFFFFF" : "rgba(22,22,24,0.35)",
+                      }}
+                      className={`absolute left-5 -top-1.5 font-mono text-[9.5px] font-bold py-0.5 px-2 rounded border whitespace-nowrap shadow-md transition-transform duration-200 ${
+                        isHovered ? "scale-105" : ""
                       }`}
                     >
                       {node.name}
@@ -283,14 +607,27 @@ export default function SkillEmbeddingSpace() {
 
                     {/* Node Description Tooltip on Hover */}
                     {isHovered && (
-                      <div 
-                        className="absolute left-1/2 bottom-full mb-3 transform -translate-x-1/2 bg-[#1C1C1E] text-[#E8E4D8] border border-neutral-700 text-[10px] p-2.5 rounded-lg shadow-xl w-48 pointer-events-none z-30 font-sans"
-                        style={{ scale: 1 / zoom }} // compensate zoom scale to prevent tooltip blowup
+                      <div
+                        className="absolute left-1/2 bottom-full mb-3 transform -translate-x-1/2 bg-[#161618] text-[#E8E4D8] border text-[11px] p-3 rounded-lg shadow-2xl w-56 pointer-events-none z-50 font-sans"
+                        style={{
+                          borderColor: meta.fill,
+                          scale: 1 / zoom,
+                        }}
                       >
-                        <div className="font-bold border-b border-neutral-800 pb-1 mb-1 font-syne text-xs" style={{ color: nodeColor }}>
-                          {node.name}
+                        <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 mb-1.5">
+                          <span className="font-bold font-syne text-xs text-white">
+                            {node.name}
+                          </span>
+                          <span
+                            className="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded font-bold"
+                            style={{ backgroundColor: meta.fill, color: meta.ink }}
+                          >
+                            {meta.label.split(" ")[0]}
+                          </span>
                         </div>
-                        <p className="leading-relaxed text-neutral-300 font-sans font-normal whitespace-normal">{node.details}</p>
+                        <p className="leading-relaxed text-neutral-300 font-normal whitespace-normal">
+                          {node.details}
+                        </p>
                       </div>
                     )}
                   </motion.div>
@@ -299,7 +636,6 @@ export default function SkillEmbeddingSpace() {
             })}
           </motion.div>
         </div>
-
       </div>
     </section>
   );

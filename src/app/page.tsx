@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import useScrollChoreography from "@/hooks/useScrollChoreography";
 import CustomCursor from "@/components/CustomCursor";
-import VoiceSearch from "@/components/VoiceSearch";
-import Hero from "@/components/Hero";
+import InsideMyHead from "@/components/InsideMyHead";
 import SkillEmbeddingSpace from "@/components/SkillEmbeddingSpace";
 import ProjectList from "@/components/ProjectList";
 import TerminalDemo from "@/components/TerminalDemo";
@@ -31,12 +30,9 @@ export default function Home() {
   // Boss selection index (0: RSA, 1: SheShield, 2: PeerUp, 3: RAG, 4: DebugDiary)
   const [activeBossIndex, setActiveBossIndex] = useState<number>(0);
 
-  // Complete Boss battles
-  const handleBossComplete = (index: number) => {
-    // If we completed DebugDiary (the final boss), level 2 is complete!
-    if (index === 4) {
-      setLevelProgress((prev) => ({ ...prev, lvl2: true }));
-    }
+  // Complete project inspection
+  const handleBossComplete = () => {
+    setLevelProgress((prev) => ({ ...prev, lvl2: true }));
   };
 
   // Setup Intersection Observer to detect scroll position and update HUD currentLevel
@@ -94,17 +90,16 @@ export default function Home() {
   return (
     <div className="relative min-h-screen pb-24 bg-[#1C1C1E] text-[#E8E4D8] overflow-x-hidden selection:bg-neutral-800 selection:text-[#E8E4D8]">
       
-      {/* 1. Trailing cursor & voice recognitionHUD */}
+      {/* 1. Trailing cursor */}
       <CustomCursor />
-      <VoiceSearch />
 
       {/* 2. Floating Persistent HUD header navigation */}
       <GameHUD currentLevel={currentLevel} levelProgress={levelProgress} />
 
       {/* --- LEVEL SECTIONS --- */}
 
-      {/* 0. ABOUT ZONE */}
-      <Hero />
+      {/* 0. ABOUT ZONE (RAG Bot Homepage Dashboard) */}
+      <InsideMyHead />
 
       {/* 1. LEVEL 1: SKILL FORGE */}
       <div className="border-t border-paper-warm/5">
@@ -135,7 +130,7 @@ export default function Home() {
 
       {/* 5. TROPHY ROOM */}
       <div className="border-t border-paper-warm/5 bg-neutral-950/20">
-        <AchievementBadge locked={!levelProgress.lvl4} />
+        <AchievementBadge locked={false} />
       </div>
 
       {/* 6. CONTACT ME FOOTER */}
