@@ -28,8 +28,9 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
           cy="48"
           r="9"
           fill="#161616"
-          animate={isHovered && !shouldReduceMotion ? { r: [9, 11, 9] } : undefined}
-          transition={{ duration: 1.4, repeat: Infinity }}
+          style={{ transformOrigin: "88px 48px" }}
+          animate={isHovered && !shouldReduceMotion ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+          transition={{ duration: 1.4, repeat: isHovered && !shouldReduceMotion ? Infinity : 0 }}
         />
         <circle cx="88" cy="48" r="3.5" fill={accentColor} />
         <circle cx="36" cy="30" r="6" fill="#161616" fillOpacity="0.8" />
@@ -92,12 +93,17 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
             rx="2.5"
             fill="#161616"
             fillOpacity={i % 2 === 0 ? 0.85 : 0.45}
+            style={{ transformOrigin: `${20.5 + i * 10}px 48px` }}
             animate={
               isHovered && !shouldReduceMotion
-                ? { height: [h, Math.max(14, h * 0.55), h], y: [48 - h / 2, 48 - Math.max(14, h * 0.55) / 2, 48 - h / 2] }
-                : undefined
+                ? { scaleY: [1, 0.55, 1] }
+                : { scaleY: 1 }
             }
-            transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.08 }}
+            transition={{
+              duration: 0.9,
+              repeat: isHovered && !shouldReduceMotion ? Infinity : 0,
+              delay: i * 0.08,
+            }}
           />
         ))}
         {/* Parquet / 3-gram stack */}
@@ -159,8 +165,13 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
         stroke="#161616"
         strokeOpacity="0.45"
         strokeWidth="1.2"
-        animate={isHovered && !shouldReduceMotion ? { r: [16, 26, 16], opacity: [0.6, 0.2, 0.6] } : undefined}
-        transition={{ duration: 1.6, repeat: Infinity }}
+        style={{ transformOrigin: "90px 46px" }}
+        animate={
+          isHovered && !shouldReduceMotion
+            ? { scale: [0.85, 1.25, 0.85], opacity: [0.6, 0.25, 0.6] }
+            : { scale: 1, opacity: 0.5 }
+        }
+        transition={{ duration: 1.6, repeat: isHovered && !shouldReduceMotion ? Infinity : 0 }}
       />
       <path d="M 90 26 L 106 33 V 47 C 106 58 98 65 90 69 C 82 65 74 58 74 47 V 33 Z" fill="#161616" />
       <circle cx="90" cy="46" r="4" fill={accentColor} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectData } from "@/data/projects";
@@ -21,6 +21,15 @@ export default function ProjectFolder({
 }: ProjectFolderProps) {
   const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const tabAlignClass =
     project.layout.tabAlign === "center"
@@ -29,8 +38,8 @@ export default function ProjectFolder({
       ? "ml-auto mr-4"
       : "ml-3";
 
-  const baseRotate = shouldReduceMotion ? 0 : project.layout.rotate;
-  const baseOffsetY = shouldReduceMotion ? 0 : project.layout.offsetY;
+  const baseRotate = shouldReduceMotion || !isDesktop ? 0 : project.layout.rotate;
+  const baseOffsetY = shouldReduceMotion || !isDesktop ? 0 : project.layout.offsetY;
 
   return (
     <motion.div
@@ -39,35 +48,34 @@ export default function ProjectFolder({
           ? { opacity: 0 }
           : {
               opacity: 0,
-              x: project.layout.entranceOffset.x,
-              y: project.layout.entranceOffset.y + baseOffsetY,
-              rotate: baseRotate * 1.3,
+              x: isDesktop ? project.layout.entranceOffset.x : 0,
+              y: isDesktop ? project.layout.entranceOffset.y + baseOffsetY : 20,
+              rotate: baseRotate * 1.2,
             }
       }
       whileInView={{
         opacity: 1,
         x: 0,
-        y: isHovered ? baseOffsetY - 10 : baseOffsetY,
+        y: isHovered ? baseOffsetY - 8 : baseOffsetY,
         rotate: isHovered ? 0 : baseRotate,
-        scale: isHovered ? 1.04 : 1,
+        scale: isHovered ? 1.03 : 1,
       }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
         type: "spring",
         stiffness: 220,
         damping: 22,
-        delay: isHovered ? 0 : orderIndex * 0.07,
+        delay: isHovered ? 0 : orderIndex * 0.06,
       }}
       style={{
         zIndex: isHovered ? 40 : 10 + (orderIndex % 3),
-        width: "224px",
       }}
-      className="relative flex-none"
+      className="relative w-full max-w-[320px] min-[520px]:max-w-none mx-auto lg:mx-0 lg:w-[224px] lg:flex-none min-w-0"
     >
-      {/* Subtle handwritten annotation */}
+      {/* Subtle handwritten annotation (desktop) */}
       {project.layout.annotation && (
         <div
-          className={`hidden md:block absolute -top-5 right-2 font-serif italic text-[11px] text-[#E8E4D8]/60 pointer-events-none select-none transition-colors duration-200 ${
+          className={`hidden lg:block absolute -top-5 right-2 font-serif italic text-[11px] text-[#E8E4D8]/60 pointer-events-none select-none transition-colors duration-200 ${
             isHovered ? "text-[#FFF1B5]" : ""
           }`}
         >
@@ -84,7 +92,7 @@ export default function ProjectFolder({
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
         aria-label={`Open project ${project.index}: ${project.title}`}
-        className="w-[224px] text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF1B5] rounded-2xl cursor-pointer block"
+        className="w-full lg:w-[224px] text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF1B5] rounded-2xl cursor-pointer block"
       >
         {/* Physical Folder Tab */}
         <div className={`flex items-end ${tabAlignClass} w-fit relative z-10 translate-y-[2px]`}>
@@ -109,16 +117,19 @@ export default function ProjectFolder({
               ? "0 14px 28px rgba(0, 0, 0, 0.38)"
               : "0 10px 22px rgba(0, 0, 0, 0.3)",
           }}
-          className="relative w-[224px] h-[252px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
+          className="relative w-full min-h-[238px] lg:w-[224px] lg:h-[252px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
         >
-          {/* Category + Hover Open Pill */}
+          {/* Category + Open Pill */}
           <div className="flex items-center justify-between gap-1.5 pb-1.5 border-b border-black/10">
             <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#161616]/75 truncate">
               {project.category}
             </span>
             <motion.span
               initial={false}
-              animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : -4 }}
+              animate={{
+                opacity: isHovered || !isDesktop ? 1 : 0,
+                x: isHovered || !isDesktop ? 0 : -4,
+              }}
               transition={{ duration: 0.15 }}
               className="inline-flex items-center gap-0.5 font-mono text-[8.5px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#161616] text-white flex-shrink-0"
             >
@@ -128,7 +139,7 @@ export default function ProjectFolder({
           </div>
 
           {/* Miniature Visual Illustration */}
-          <div className="my-2 h-[82px] w-full rounded-xl bg-white/45 border border-black/10 p-1.5 overflow-hidden flex items-center justify-center">
+          <div className="my-2 h-[80px] w-full rounded-xl bg-white/45 border border-black/10 p-1.5 overflow-hidden flex items-center justify-center">
             <ProjectThumbnail
               projectId={project.id}
               accentColor={project.color}
@@ -136,12 +147,12 @@ export default function ProjectFolder({
             />
           </div>
 
-          {/* Project Title & Concise 1-2 line blurb */}
-          <div className="space-y-1">
+          {/* Project Title & Concise Blurb */}
+          <div className="space-y-1 min-w-0">
             <h3 className="font-syne font-extrabold text-[15px] leading-tight tracking-tight text-[#161616] truncate">
               {project.title}
             </h3>
-            <p className="font-sans text-[10.5px] leading-snug text-[#161616]/80 line-clamp-2">
+            <p className="font-sans text-[11px] leading-snug text-[#161616]/80 line-clamp-2">
               {project.shortDesc}
             </p>
           </div>

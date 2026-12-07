@@ -94,7 +94,7 @@ export default function ProjectDetail({
   return createPortal(
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 md:p-10"
+        className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-6 md:p-10"
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} project details`}
@@ -113,16 +113,16 @@ export default function ProjectDetail({
         <motion.div
           layoutId={shouldReduceMotion ? undefined : `project-folder-${project.id}`}
           transition={{ type: "spring", stiffness: 250, damping: 28 }}
-          className="relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col"
+          className="relative z-10 w-full max-w-5xl max-h-[94vh] sm:max-h-[90vh] flex flex-col min-w-0"
         >
           {/* Top Folder Tab */}
-          <div className="flex items-end justify-between px-4 translate-y-[2px] relative z-10">
+          <div className="flex items-end justify-between gap-2 px-2 sm:px-4 translate-y-[2px] relative z-10">
             <div
               style={{ backgroundColor: project.color }}
-              className="px-4 py-1.5 rounded-t-xl border-2 border-b-0 border-[#161616] flex items-center gap-2.5 text-[#161616]"
+              className="px-3 sm:px-4 py-1.5 rounded-t-xl border-2 border-b-0 border-[#161616] flex items-center gap-2 text-[#161616] min-w-0"
             >
-              <FolderOpen className="w-3.5 h-3.5" />
-              <span className="font-mono text-xs font-bold">
+              <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="font-mono text-[10px] sm:text-xs font-bold truncate">
                 FILE {project.index} {"//"} {project.category.toUpperCase()}
               </span>
             </div>
@@ -131,10 +131,10 @@ export default function ProjectDetail({
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="mb-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1C1C1E] hover:bg-[#2A2A2E] border border-white/15 text-[#E8E4D8] font-mono text-[11px] font-bold shadow-lg transition-colors cursor-pointer"
+              className="mb-1.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-[#1C1C1E] hover:bg-[#2A2A2E] border border-white/15 text-[#E8E4D8] font-mono text-[11px] font-bold shadow-lg transition-colors cursor-pointer flex-shrink-0"
             >
-              <span>ESC</span>
-              <X className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">ESC</span>
+              <X className="w-4 h-4" />
             </button>
           </div>
 
@@ -384,7 +384,37 @@ export default function ProjectDetail({
                     </div>
                   </div>
 
-                  {/* F. Key Features */}
+                  {/* F. Evaluation & Results */}
+                  <div className="rounded-xl border border-neutral-800 bg-[#161618] p-5 space-y-3">
+                    <span
+                      className="font-mono text-[10px] font-bold uppercase tracking-widest block"
+                      style={{ color: project.color }}
+                    >
+                      F {"//"} Evaluation, Methodology &amp; Results
+                    </span>
+                    <p className="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                      <span className="font-mono text-[10px] uppercase text-neutral-400 mr-2">
+                        Setup:
+                      </span>
+                      {project.evaluationAndResults.methodology}
+                    </p>
+                    <ul className="space-y-2 pt-1">
+                      {project.evaluationAndResults.outcomes.map((outcome, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-200 leading-relaxed"
+                        >
+                          <CheckCircle2
+                            className="w-4 h-4 mt-0.5 flex-shrink-0"
+                            style={{ color: project.color }}
+                          />
+                          <span>{outcome}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* G. Key Features */}
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
                       <Layers className="w-4 h-4" style={{ color: project.color }} />
@@ -392,7 +422,7 @@ export default function ProjectDetail({
                         className="font-mono text-[10px] font-bold uppercase tracking-widest"
                         style={{ color: project.color }}
                       >
-                        F {"//"} Key Features
+                        G {"//"} Key Features
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -412,13 +442,13 @@ export default function ProjectDetail({
                     </div>
                   </div>
 
-                  {/* G. Interactive Demonstration */}
+                  {/* H. Interactive Demonstration */}
                   <div className="space-y-3">
                     <span
                       className="font-mono text-[10px] font-bold uppercase tracking-widest block"
                       style={{ color: project.color }}
                     >
-                      G {"//"} Interactive Demonstration
+                      H {"//"} Interactive Demonstration
                     </span>
                     <ProjectInteractiveDemo
                       projectId={project.id}
@@ -426,7 +456,7 @@ export default function ProjectDetail({
                     />
                   </div>
 
-                  {/* H. Challenges & Learnings */}
+                  {/* I. Challenges & Learnings */}
                   <div className="rounded-xl border border-neutral-800 bg-[#161618] p-5 space-y-3">
                     <div className="flex items-center gap-2">
                       <Lightbulb className="w-4 h-4" style={{ color: project.color }} />
@@ -434,7 +464,7 @@ export default function ProjectDetail({
                         className="font-mono text-[10px] font-bold uppercase tracking-widest"
                         style={{ color: project.color }}
                       >
-                        H {"//"} Challenges &amp; Learnings
+                        I {"//"} Challenges &amp; Learnings
                       </span>
                     </div>
                     <ul className="space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
@@ -444,14 +474,14 @@ export default function ProjectDetail({
                     </ul>
                   </div>
 
-                  {/* I. Project Links (Only display provided links) */}
+                  {/* J. Project Links (Only display provided links) */}
                   {project.links.length > 0 && (
                     <div className="rounded-xl border border-neutral-800 bg-[#161618] p-5 space-y-3">
                       <span
                         className="font-mono text-[10px] font-bold uppercase tracking-widest block"
                         style={{ color: project.color }}
                       >
-                        I {"//"} Project Links
+                        J {"//"} Project Links
                       </span>
                       <div className="flex flex-wrap gap-3">
                         {project.links.map((link) => (
@@ -461,7 +491,7 @@ export default function ProjectDetail({
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{ backgroundColor: project.color }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold text-[#161616] hover:opacity-90 transition-opacity"
+                            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold text-[#161616] hover:opacity-90 transition-opacity"
                           >
                             <span>{link.label}</span>
                             <ExternalLink className="w-3.5 h-3.5" />

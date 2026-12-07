@@ -24,7 +24,7 @@ const PIXEL_PALETTE: Record<string, string> = {
   T: "#EE916D", // Soft peach highlight
   Y: "#DFAA2A", // Golden ochre
   B: "#F4D675", // Soft butter yellow
-  S: "#6EA88F", // Sage green
+  S: "#6EA88F", // Sage green (plant leaves)
   M: "#9FD3B8", // Mint highlight
   U: "#6392B0", // Slate blue
   V: "#86AFC9", // Light slate blue
@@ -74,7 +74,7 @@ function PixelLayer({
                   fontSize={tileSize * 0.62}
                   fontFamily="var(--font-mono), monospace"
                   fontWeight={600}
-                  fill={isDark ? "rgba(255,255,255,0.62)" : "rgba(28,28,30,0.48)"}
+                  fill={isDark ? "rgba(255,255,255,0.65)" : "rgba(28,28,30,0.5)"}
                 >
                   {mark}
                 </text>
@@ -121,7 +121,7 @@ function useCursorProximity(
   return offset;
 }
 
-/* 1. Hero Centerpiece: Pixel Builder at Tiny Desk with Laptop, Glasses & Steaming Mug */
+/* 1. Hero Centerpiece: Pixel Builder Typing on Laptop + Flickering Code Screen + Rising Coffee Steam */
 export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -129,26 +129,24 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
   const [tick, setTick] = useState(0);
   const [excited, setExcited] = useState(false);
 
-  // Irregular natural rhythm: fast typing bursts, brief thinking pauses, occasional blink
   useEffect(() => {
     if (shouldReduceMotion) return;
     const id = setInterval(() => {
       setTick((t) => (t + 1) % 16);
-    }, 280);
+    }, 220);
     return () => clearInterval(id);
   }, [shouldReduceMotion]);
 
-  const isPausedThinking = tick >= 10 && tick <= 13;
+  const isPausedThinking = tick >= 11 && tick <= 13;
   const isBlinking = tick === 12;
   const leftHandUp = !isPausedThinking && tick % 2 === 0;
   const rightHandUp = !isPausedThinking && tick % 2 === 1;
-  const headNod = tick === 11 || tick === 12;
-  const steamFrame = Math.floor(tick / 3) % 3;
+  const headBob = tick === 11 || tick === 12 || tick === 4;
+  const steamPhase = tick % 4;
   const lookOffset = dx > 0.25 ? 1 : dx < -0.25 ? -1 : 0;
 
   const ts = 4.5;
 
-  // 13-col detailed pixel head with glasses & hair
   const getEyeRow = () => {
     if (isBlinking) return ".KKGGGGGGKK..";
     if (lookOffset === 1) return ".KKCKCCCKCK..";
@@ -167,7 +165,6 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
     "...KCCCCCK...",
   ];
 
-  // Sweater torso
   const torsoRows = [
     "...OOOOOOO...",
     "..OOTTOOTOO..",
@@ -175,17 +172,21 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
     ".OOROOOOOROO.",
   ];
 
-  // Detailed laptop lid + base
+  // Active flickering code lines on laptop monitor
+  const codeLine1 =
+    tick % 3 === 0 ? "..KDDYBWWBWDK.." : tick % 3 === 1 ? "..KDWWYBWWDDK.." : "..KDDWWOOYDDK..";
+  const codeLine2 =
+    tick % 2 === 0 ? "..KDDWGGWWWDK.." : "..KDDOOWWGDDK..";
+
   const laptopRows = [
     "..KKKKKKKKKKK..",
     "..KDDDDDDDDDK..",
-    "..KDDYBWWBWDK..",
-    "..KDDWGGWWWDK..",
+    codeLine1,
+    codeLine2,
     "..KDDDDDDDDDK..",
     ".KLLLLLLLLLLLK.",
   ];
 
-  // Desk edge + tiny mug
   const deskRows = [
     "PPPPPPPPPPPPPPPPPPPPPPPPP",
     ".NNNNNNNNNNNNNNNNNNNNNNN.",
@@ -225,28 +226,25 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
         height="96"
         viewBox="0 0 138 96"
         className="overflow-visible"
-        animate={excited && !shouldReduceMotion ? { y: [0, -5, 0] } : undefined}
+        animate={excited && !shouldReduceMotion ? { y: [0, -7, 0] } : undefined}
         transition={{ duration: 0.4 }}
         aria-hidden="true"
       >
-        {/* Subtle Desk Ground Shadow */}
         <ellipse cx="69" cy="89" rx="52" ry="4.5" fill="#1C1C1E" fillOpacity="0.06" />
-
-        {/* Desk Surface */}
         <PixelLayer rows={deskRows} tileSize={ts} offsetX={12} offsetY={78} />
 
-        {/* Character Head (independent nod + subtle cursor lean) */}
+        {/* Head: typing nod + subtle cursor lean */}
         <motion.g
           animate={
             shouldReduceMotion
               ? undefined
               : {
-                  y: headNod ? 1.5 : 0,
-                  rotate: near ? dx * 3.5 : 0,
+                  y: headBob ? 2 : 0,
+                  rotate: near ? dx * 4 : 0,
                 }
           }
-          transition={{ duration: 0.25 }}
-          style={{ transformOrigin: "62px 34px" }}
+          transition={{ duration: 0.22 }}
+          style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
         >
           <PixelLayer
             rows={headRows}
@@ -257,7 +255,6 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
           />
         </motion.g>
 
-        {/* Character Sweater Torso */}
         <PixelLayer
           rows={torsoRows}
           marks={{ "2,4": "A", "2,8": "I" }}
@@ -269,9 +266,9 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
         {/* Independent Typing Pixel Hands */}
         <rect
           x={37}
-          y={leftHandUp ? 50 : 53}
-          width={5.5}
-          height={5.5}
+          y={leftHandUp ? 47 : 53}
+          width={6}
+          height={6}
           rx={0.5}
           fill={PIXEL_PALETTE.C}
           stroke={PIXEL_PALETTE.K}
@@ -279,16 +276,16 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
         />
         <rect
           x={82}
-          y={rightHandUp ? 50 : 53}
-          width={5.5}
-          height={5.5}
+          y={rightHandUp ? 47 : 53}
+          width={6}
+          height={6}
           rx={0.5}
           fill={PIXEL_PALETTE.C}
           stroke={PIXEL_PALETTE.K}
           strokeWidth={0.8}
         />
 
-        {/* Detailed Pixel Laptop */}
+        {/* Active Pixel Laptop */}
         <PixelLayer
           rows={laptopRows}
           marks={{
@@ -300,7 +297,7 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
           offsetY={53}
         />
 
-        {/* Steaming Pixel Coffee Mug */}
+        {/* Mug + Continuously Rising Steam Pixels */}
         <PixelLayer
           rows={mugRows}
           marks={{ "2,1": "3", "2,2": "a" }}
@@ -308,30 +305,28 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
           offsetX={101}
           offsetY={58}
         />
-        {/* Rising Pixel Steam Wisps */}
-        <g fill={PIXEL_PALETTE.L}>
+        <g fill={PIXEL_PALETTE.G}>
           <rect
             x={104}
-            y={51 - steamFrame * 3}
-            width={3.5}
-            height={3.5}
-            opacity={steamFrame === 2 ? 0.2 : 0.75}
+            y={52 - steamPhase * 3.5}
+            width={4}
+            height={4}
+            opacity={steamPhase === 3 ? 0.15 : 0.75}
           />
           <rect
             x={110}
-            y={49 - ((steamFrame + 1) % 3) * 3}
-            width={3.5}
-            height={3.5}
-            opacity={steamFrame === 1 ? 0.25 : 0.7}
+            y={50 - ((steamPhase + 2) % 4) * 3.5}
+            width={4}
+            height={4}
+            opacity={steamPhase === 1 ? 0.2 : 0.7}
           />
         </g>
 
-        {/* Tiny Click Sparkle Pixels */}
         {excited && !shouldReduceMotion && (
           <g fill={PIXEL_PALETTE.Y}>
-            <rect x="20" y="14" width="4.5" height="4.5" />
-            <rect x="100" y="10" width="4.5" height="4.5" />
-            <rect x="108" y="20" width="3.5" height="3.5" fill={PIXEL_PALETTE.O} />
+            <rect x="20" y="14" width="5" height="5" />
+            <rect x="100" y="10" width="5" height="5" />
+            <rect x="108" y="20" width="4" height="4" fill={PIXEL_PALETTE.O} />
           </g>
         )}
       </motion.svg>
@@ -339,7 +334,7 @@ export function LaptopCharacter({ cursorPos, onTriggerQuery }: IllustrationProps
   );
 }
 
-/* 2. Upper-Left: Pixel Paper Plane Gliding Past a Tiny Pixel Cloud */
+/* 2. Upper-Left: Gliding & Banking Pixel Paper Plane + Sequential Contrail */
 export function PaperPlane({ cursorPos, onTriggerQuery }: IllustrationProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -349,7 +344,7 @@ export function PaperPlane({ cursorPos, onTriggerQuery }: IllustrationProps) {
 
   useEffect(() => {
     if (shouldReduceMotion) return;
-    const t = setInterval(() => setTrailPhase((p) => (p + 1) % 4), 420);
+    const t = setInterval(() => setTrailPhase((p) => (p + 1) % 4), 300);
     return () => clearInterval(t);
   }, [shouldReduceMotion]);
 
@@ -382,7 +377,7 @@ export function PaperPlane({ cursorPos, onTriggerQuery }: IllustrationProps) {
     <div
       ref={ref}
       onClick={handleClick}
-      className="cursor-pointer select-none opacity-90 hover:opacity-100 transition-opacity"
+      className="cursor-pointer select-none opacity-95 hover:opacity-100 transition-opacity"
       title="Pixel paper plane · Click to ask about Voice-Enabled Hindi RAG"
       role="button"
       tabIndex={0}
@@ -394,38 +389,42 @@ export function PaperPlane({ cursorPos, onTriggerQuery }: IllustrationProps) {
       }}
     >
       <svg width="132" height="86" viewBox="0 0 132 86" className="overflow-visible" aria-hidden="true">
-        {/* Background Atmospheric Pixel Cloudlet */}
+        {/* Drifting Cloudlet */}
         <motion.g
-          animate={shouldReduceMotion ? undefined : { x: [0, -4, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          animate={shouldReduceMotion ? undefined : { x: [-4, 5, -4] }}
+          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
         >
           <PixelLayer rows={cloudRows} tileSize={4} offsetX={8} offsetY={12} />
         </motion.g>
 
-        {/* Animated Pixel Contrail */}
+        {/* Sequential Animated Pixel Contrail */}
         <g fill={PIXEL_PALETTE.G}>
-          <rect x="14" y="60" width="3.5" height="3.5" opacity={trailPhase === 0 ? 0.75 : 0.2} />
-          <rect x="24" y="63" width="3.5" height="3.5" opacity={trailPhase === 1 ? 0.75 : 0.2} />
-          <rect x="34" y="60" width="3.5" height="3.5" opacity={trailPhase === 2 ? 0.75 : 0.2} />
-          <rect x="44" y="55" width="3.5" height="3.5" opacity={trailPhase === 3 ? 0.75 : 0.2} />
+          <rect x="14" y="60" width="4" height="4" opacity={trailPhase === 0 ? 0.85 : 0.2} />
+          <rect x="24" y="63" width="4" height="4" opacity={trailPhase === 1 ? 0.85 : 0.2} />
+          <rect x="34" y="60" width="4" height="4" opacity={trailPhase === 2 ? 0.85 : 0.2} />
+          <rect x="44" y="55" width="4" height="4" opacity={trailPhase === 3 ? 0.85 : 0.2} />
         </g>
 
-        {/* Gliding & Banking Pixel Plane with Pause */}
+        {/* Gliding & Banking Pixel Plane */}
         <motion.g
-          style={{ transformOrigin: "82px 38px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
           animate={
             shouldReduceMotion
               ? undefined
               : swoosh
-              ? { x: [0, 18, -6, 0], y: [0, -14, -4, 0], rotate: [0, -14, 8, 0] }
-              : { x: [0, 10, 11, -5, 0], y: [0, -7, -6, 4, 0], rotate: [0, -5, -3, 4, 0] }
+              ? { x: [0, 22, -8, 0], y: [0, -18, -4, 0], rotate: [0, -18, 10, 0] }
+              : {
+                  x: [-10, 14, 16, -6, -10],
+                  y: [4, -10, -8, 6, 4],
+                  rotate: [-5, -10, -2, 6, -5],
+                }
           }
           transition={
             swoosh
               ? { duration: 0.8, ease: "easeInOut" }
               : {
-                  duration: 9.2,
-                  times: [0, 0.34, 0.52, 0.8, 1],
+                  duration: 5.8,
+                  times: [0, 0.35, 0.52, 0.82, 1],
                   repeat: Infinity,
                   ease: "easeInOut",
                 }
@@ -435,8 +434,8 @@ export function PaperPlane({ cursorPos, onTriggerQuery }: IllustrationProps) {
             rows={planeRows}
             marks={{ "4,6": ">", "5,4": "0", "5,5": "1" }}
             tileSize={ts}
-            offsetX={52 + (near ? -dx * 5 : 0)}
-            offsetY={16 + (near ? -dy * 5 : 0)}
+            offsetX={52 + (near ? -dx * 6 : 0)}
+            offsetY={16 + (near ? -dy * 6 : 0)}
           />
         </motion.g>
       </svg>
@@ -444,7 +443,242 @@ export function PaperPlane({ cursorPos, onTriggerQuery }: IllustrationProps) {
   );
 }
 
-/* 3. Lower-Left: Potted Swaying Pixel Plant + Open Sketchbook & Pencil */
+/* 3. Left-Middle: Animated AI Pixel Robot (Pulsing Antenna, Neural Chest Core, Waving Arm, Blinking Eyes) */
+export function PixelRobot({ cursorPos, onTriggerQuery }: IllustrationProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { dx, near } = useCursorProximity(ref, cursorPos, 220);
+  const [tick, setTick] = useState(0);
+  const [excited, setExcited] = useState(false);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const id = setInterval(() => {
+      setTick((t) => (t + 1) % 12);
+    }, 280);
+    return () => clearInterval(id);
+  }, [shouldReduceMotion]);
+
+  const ts = 4.4;
+  const isBlinking = tick === 9;
+  const antennaLit = tick % 2 === 0 || near || excited;
+  const wavePhase = tick % 4;
+  const lookShift = dx > 0.25 ? 1 : dx < -0.25 ? -1 : 0;
+
+  const eyeRow = isBlinking
+    ? ".KGGGGGGGGK."
+    : lookShift === 1
+    ? ".KWKWKWKWKK."
+    : lookShift === -1
+    ? ".KKWKWKWKWK."
+    : ".KWKWWWWKWK.";
+
+  const headRows = [
+    "...KKKKKK...",
+    "..KVVVVVVK..",
+    ".KVVVVVVVVK.",
+    eyeRow,
+    ".KVVVVVVVVK.",
+    "..KKKKKKKK..",
+  ];
+
+  // Animated AI neural equalizer pattern inside chest screen
+  const chestRow =
+    wavePhase === 0
+      ? "KUUKOYYOKUUK"
+      : wavePhase === 1
+      ? "KUUKYOOYKUUK"
+      : wavePhase === 2
+      ? "KUUKWWYYKUUK"
+      : "KUUKYWWOKUUK";
+
+  const bodyRows = [
+    ".KKKKKKKKKK.",
+    "KUUUUUUUUUUK",
+    chestRow,
+    "KUUKCCCCKUUK",
+    "KUUUUUUUUUUK",
+    ".KKKKKKKKKK.",
+  ];
+
+  const armRows = ["KK", "KC", "KO", "KK"];
+
+  const legRows = [
+    ".KK....KK.",
+    ".KK....KK.",
+    "KKK....KKK",
+  ];
+
+  const handleClick = () => {
+    setExcited(true);
+    setTimeout(() => setExcited(false), 850);
+    onTriggerQuery?.("Tell me about Voice-Enabled Hindi RAG");
+  };
+
+  return (
+    <div
+      ref={ref}
+      onClick={handleClick}
+      className="cursor-pointer select-none"
+      title="AI Robot · Click to ask about AI & RAG projects"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
+    >
+      <motion.svg
+        width="104"
+        height="98"
+        viewBox="0 0 104 98"
+        className="overflow-visible"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : excited
+            ? { y: [0, -8, 0] }
+            : { y: [0, -3, 0] }
+        }
+        transition={{
+          duration: excited ? 0.45 : 3.6,
+          repeat: excited ? 0 : Infinity,
+          ease: "easeInOut",
+        }}
+        aria-hidden="true"
+      >
+        <ellipse cx="52" cy="90" rx="28" ry="4" fill="#1C1C1E" fillOpacity="0.07" />
+
+        {/* Emitting Radio Signal Pixels Above Antenna */}
+        {!shouldReduceMotion && (
+          <g fill={PIXEL_PALETTE.O}>
+            <rect
+              x="41"
+              y="2"
+              width="3.5"
+              height="3.5"
+              opacity={tick % 3 === 0 ? 0.85 : 0.15}
+            />
+            <rect
+              x="59"
+              y="2"
+              width="3.5"
+              height="3.5"
+              opacity={tick % 3 === 1 ? 0.85 : 0.15}
+            />
+            <rect
+              x="36"
+              y="-3"
+              width="3.5"
+              height="3.5"
+              opacity={tick % 3 === 2 ? 0.7 : 0.1}
+              fill={PIXEL_PALETTE.Y}
+            />
+            <rect
+              x="64"
+              y="-3"
+              width="3.5"
+              height="3.5"
+              opacity={tick % 3 === 2 ? 0.7 : 0.1}
+              fill={PIXEL_PALETTE.Y}
+            />
+          </g>
+        )}
+
+        {/* Pulsing Antenna */}
+        <rect x="50" y="9" width="4.4" height="7" fill={PIXEL_PALETTE.K} />
+        <rect
+          x="48"
+          y="4"
+          width="8"
+          height="6"
+          rx="1"
+          fill={antennaLit ? PIXEL_PALETTE.O : PIXEL_PALETTE.Y}
+          stroke={PIXEL_PALETTE.K}
+          strokeWidth="1"
+        />
+
+        {/* Robot Head (nods + tracks cursor) */}
+        <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  y: tick === 10 || tick === 11 ? 1.5 : 0,
+                  rotate: near ? dx * 5 : [-3, 3, -3],
+                }
+          }
+          transition={{ duration: near ? 0.25 : 4.4, repeat: near ? 0 : Infinity, ease: "easeInOut" }}
+        >
+          <PixelLayer
+            rows={headRows}
+            marks={{ "1,4": "0", "1,5": "1" }}
+            tileSize={ts}
+            offsetX={26}
+            offsetY={15}
+          />
+        </motion.g>
+
+        {/* Left Waving Pixel Arm */}
+        <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "top right" }}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : excited
+              ? { rotate: [0, 38, -14, 34, 0] }
+              : { rotate: [0, 26, -6, 22, 0, 0] }
+          }
+          transition={
+            excited
+              ? { duration: 0.6 }
+              : {
+                  duration: 4.8,
+                  times: [0, 0.2, 0.35, 0.5, 0.68, 1],
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+          }
+        >
+          <PixelLayer rows={armRows} tileSize={ts} offsetX={16} offsetY={45} />
+        </motion.g>
+
+        {/* Right Articulating Pixel Arm (out of phase) */}
+        <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "top left" }}
+          animate={shouldReduceMotion ? undefined : { rotate: [0, -14, 6, -10, 0] }}
+          transition={{ duration: 4.1, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        >
+          <PixelLayer rows={armRows} tileSize={ts} offsetX={80} offsetY={45} />
+        </motion.g>
+
+        {/* Robot Torso with Live Neural Core */}
+        <PixelLayer
+          rows={bodyRows}
+          marks={{ "3,4": "A", "3,7": "I" }}
+          tileSize={ts}
+          offsetX={26}
+          offsetY={43}
+        />
+
+        {/* Robot Legs */}
+        <PixelLayer rows={legRows} tileSize={ts} offsetX={30} offsetY={71} />
+
+        {excited && !shouldReduceMotion && (
+          <g fill={PIXEL_PALETTE.Y}>
+            <rect x="14" y="12" width="4.5" height="4.5" />
+            <rect x="84" y="14" width="4.5" height="4.5" fill={PIXEL_PALETTE.O} />
+          </g>
+        )}
+      </motion.svg>
+    </div>
+  );
+}
+
+/* 4. Lower-Left: Swaying Pixel Plant + Actively Sketching Pencil & Sketchbook */
 export function SwayingPlant({ cursorPos, onTriggerQuery }: IllustrationProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -476,13 +710,12 @@ export function SwayingPlant({ cursorPos, onTriggerQuery }: IllustrationProps) {
   ];
   const potRows = [
     "KKKKKKKKKK",
-    "KOOOOOOOOOK".slice(0, 10),
+    "KOOOOOOOOO",
     ".KRRRRRRK.",
     ".KROOOORK.",
     "..KKKKKK..",
   ];
 
-  // Mini sketchbook beside plant
   const sketchbookRows = [
     ".KKKKKKKKKK.",
     "KWWWKCCKWWWK",
@@ -516,49 +749,47 @@ export function SwayingPlant({ cursorPos, onTriggerQuery }: IllustrationProps) {
       <svg width="132" height="94" viewBox="0 0 132 94" className="overflow-visible" aria-hidden="true">
         <ellipse cx="64" cy="86" rx="48" ry="4" fill="#1C1C1E" fillOpacity="0.06" />
 
-        {/* Left Pixel Leaf */}
+        {/* Left Leaf Swaying */}
         <motion.g
-          style={{ transformOrigin: "34px 54px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "bottom right" }}
           animate={
             shouldReduceMotion
               ? undefined
-              : { rotate: rustle ? [-10, 11, -5, 0] : [0, -5 + (near ? -dx * 4 : 0), 2, 0] }
+              : { rotate: rustle ? [-14, 14, -8, 0] : [-7, 5 + (near ? -dx * 5 : 0), -7] }
           }
-          transition={{ duration: rustle ? 0.6 : 4.4, repeat: rustle ? 0 : Infinity, ease: "easeInOut" }}
+          transition={{ duration: rustle ? 0.6 : 3.6, repeat: rustle ? 0 : Infinity, ease: "easeInOut" }}
         >
           <PixelLayer rows={leftLeafRows} marks={{ "1,2": "*" }} tileSize={ts} offsetX={10} offsetY={34} />
         </motion.g>
 
-        {/* Center Tall Leaf */}
+        {/* Center Tall Leaf Swaying */}
         <motion.g
-          style={{ transformOrigin: "36px 52px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
           animate={
             shouldReduceMotion
               ? undefined
-              : { rotate: rustle ? [-7, 8, -4, 0] : [0, 3.5, -2.5, 0] }
+              : { rotate: rustle ? [-10, 10, -5, 0] : [-5, 6, -5] }
           }
-          transition={{ duration: rustle ? 0.65 : 5.8, repeat: rustle ? 0 : Infinity, ease: "easeInOut", delay: 0.7 }}
+          transition={{ duration: rustle ? 0.65 : 4.4, repeat: rustle ? 0 : Infinity, ease: "easeInOut", delay: 0.5 }}
         >
           <PixelLayer rows={centerLeafRows} marks={{ "2,1": "+" }} tileSize={ts} offsetX={28} offsetY={20} />
         </motion.g>
 
-        {/* Right Pixel Leaf */}
+        {/* Right Leaf Swaying */}
         <motion.g
-          style={{ transformOrigin: "39px 54px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "bottom left" }}
           animate={
             shouldReduceMotion
               ? undefined
-              : { rotate: rustle ? [9, -9, 5, 0] : [0, 5 + (near ? -dx * 4 : 0), -2, 0] }
+              : { rotate: rustle ? [12, -12, 6, 0] : [7, -6 + (near ? -dx * 5 : 0), 7] }
           }
-          transition={{ duration: rustle ? 0.62 : 5.1, repeat: rustle ? 0 : Infinity, ease: "easeInOut", delay: 0.3 }}
+          transition={{ duration: rustle ? 0.62 : 3.9, repeat: rustle ? 0 : Infinity, ease: "easeInOut", delay: 0.25 }}
         >
           <PixelLayer rows={rightLeafRows} marks={{ "1,4": "~" }} tileSize={ts} offsetX={36} offsetY={32} />
         </motion.g>
 
-        {/* Terracotta Pot */}
         <PixelLayer rows={potRows} marks={{ "3,4": "0", "3,5": "1" }} tileSize={ts} offsetX={16} offsetY={54} />
 
-        {/* Open Sketchbook beside the pot */}
         <PixelLayer
           rows={sketchbookRows}
           marks={{ "2,2": "/", "2,9": "*" }}
@@ -567,20 +798,21 @@ export function SwayingPlant({ cursorPos, onTriggerQuery }: IllustrationProps) {
           offsetY={58}
         />
 
-        {/* Tiny Pixel Pencil lightly sketching */}
+        {/* Pencil Actively Sketching on Sketchbook */}
         <motion.g
-          style={{ transformOrigin: "110px 64px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "bottom left" }}
           animate={
             shouldReduceMotion
               ? undefined
               : {
-                  x: [0, 0, -3, 2, -2, 0, 0],
-                  y: [0, 0, -2, 1, -1, 0, 0],
+                  x: [0, -6, 2, -4, 0, 0],
+                  y: [0, -3, 1, -2, 0, 0],
+                  rotate: [0, -10, 6, -6, 0, 0],
                 }
           }
           transition={{
-            duration: 6.5,
-            times: [0, 0.4, 0.5, 0.58, 0.66, 0.75, 1],
+            duration: 4.6,
+            times: [0, 0.2, 0.34, 0.48, 0.65, 1],
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -596,21 +828,21 @@ export function SwayingPlant({ cursorPos, onTriggerQuery }: IllustrationProps) {
   );
 }
 
-/* 4. Upper-Right: Expressive Pixel Star-Lantern Character with Twinkle Orbit */
+/* 5. Upper-Right: Expressive Twinkling Pixel Star Character */
 export function BlinkingStar({ cursorPos, onTriggerQuery }: IllustrationProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const { dx, dy, near } = useCursorProximity(ref, cursorPos, 190);
+  const { dx, near } = useCursorProximity(ref, cursorPos, 190);
   const [frame, setFrame] = useState(0);
   const [popped, setPopped] = useState(false);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
-    const t = setInterval(() => setFrame((f) => (f + 1) % 10), 450);
+    const t = setInterval(() => setFrame((f) => (f + 1) % 8), 340);
     return () => clearInterval(t);
   }, [shouldReduceMotion]);
 
-  const isBlink = frame === 7;
+  const isBlink = frame === 6;
   const eyeRow = isBlink
     ? ".KYGGYYYYGGYK."
     : dx > 0.3
@@ -641,7 +873,7 @@ export function BlinkingStar({ cursorPos, onTriggerQuery }: IllustrationProps) {
     <div
       ref={ref}
       onClick={handleClick}
-      className="cursor-pointer select-none opacity-90 hover:opacity-100 transition-opacity"
+      className="cursor-pointer select-none opacity-95 hover:opacity-100 transition-opacity"
       title="Star sprite · Click to ask about Google WE Scholarship"
       role="button"
       tabIndex={0}
@@ -653,50 +885,57 @@ export function BlinkingStar({ cursorPos, onTriggerQuery }: IllustrationProps) {
       }}
     >
       <svg width="96" height="88" viewBox="0 0 96 88" className="overflow-visible" aria-hidden="true">
-        {/* Staggered Pixel Sparkles */}
-        <rect
+        {/* Pulsing Twinkle Pixels */}
+        <motion.rect
           x="10"
           y="16"
-          width="4.5"
-          height="4.5"
+          width="5"
+          height="5"
           fill={PIXEL_PALETTE.O}
-          opacity={frame % 3 === 0 || near ? 0.95 : 0.2}
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+          animate={shouldReduceMotion ? undefined : { scale: [0.6, 1.4, 0.6], opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 2.0, repeat: Infinity, ease: "easeInOut" }}
         />
-        <rect
+        <motion.rect
           x="80"
           y="20"
-          width="4"
-          height="4"
-          fill={PIXEL_PALETTE.Y}
-          opacity={frame % 3 === 1 || near ? 0.95 : 0.25}
-        />
-        <rect
-          x="74"
-          y="64"
           width="4.5"
           height="4.5"
+          fill={PIXEL_PALETTE.Y}
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+          animate={shouldReduceMotion ? undefined : { scale: [1.3, 0.6, 1.3], opacity: [1, 0.3, 1] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+        />
+        <motion.rect
+          x="74"
+          y="64"
+          width="5"
+          height="5"
           fill={PIXEL_PALETTE.O}
-          opacity={frame % 3 === 2 || near ? 0.9 : 0.2}
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+          animate={shouldReduceMotion ? undefined : { scale: [0.7, 1.35, 0.7], opacity: [0.25, 0.95, 0.25] }}
+          transition={{ duration: 2.7, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
         />
 
+        {/* Floating, Tilting & Blinking Star Body */}
         <motion.g
-          style={{ transformOrigin: "48px 44px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
           animate={
             shouldReduceMotion
               ? undefined
               : popped
-              ? { rotate: [0, 360], scale: [1, 1.16, 1] }
+              ? { rotate: [0, 360], scale: [1, 1.18, 1] }
               : {
-                  rotate: [-4, 4, -4],
-                  scale: near ? 1.07 : [1, 1.03, 1],
-                  x: near ? dx * 3 : 0,
-                  y: near ? dy * 3 : 0,
+                  y: [0, -6, 0],
+                  rotate: [-7, 7, -7],
+                  scale: near ? 1.08 : [1, 1.05, 1],
+                  x: near ? dx * 4 : 0,
                 }
           }
           transition={
             popped
               ? { duration: 0.72, ease: "easeOut" }
-              : { duration: 6.4, repeat: Infinity, ease: "easeInOut" }
+              : { duration: 4.2, repeat: Infinity, ease: "easeInOut" }
           }
         >
           <PixelLayer
@@ -712,7 +951,7 @@ export function BlinkingStar({ cursorPos, onTriggerQuery }: IllustrationProps) {
   );
 }
 
-/* 5. Right Side: Pixel Archival Folder Opening Slightly + Turning Pixel Book */
+/* 6. Right-Middle: Floating Pixel Folder Opening Slightly & Peeking Files */
 export function FloatingFolderCharacter({ cursorPos, onTriggerQuery }: IllustrationProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -776,9 +1015,9 @@ export function FloatingFolderCharacter({ cursorPos, onTriggerQuery }: Illustrat
         animate={
           shouldReduceMotion
             ? undefined
-            : { rotate: [-2.5, 1.5, -2.5], y: [0, -3.5, 0] }
+            : { rotate: [-3.5, 2.5, -3.5], y: [0, -6, 0] }
         }
-        transition={{ duration: 6.8, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       >
         <ellipse cx="52" cy="80" rx="34" ry="4" fill="#1C1C1E" fillOpacity="0.06" />
@@ -787,45 +1026,45 @@ export function FloatingFolderCharacter({ cursorPos, onTriggerQuery }: Illustrat
 
         {/* Peeking Pixel Sheet 1 */}
         <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
           animate={
             shouldReduceMotion
               ? undefined
               : {
-                  y: fanned ? -10 : near ? -6 : [0, -3.5, 0, 0],
-                  rotate: fanned ? -8 : [-1, -4, -1],
+                  y: fanned ? -12 : near ? -8 : [0, -8, 0],
+                  rotate: fanned ? -10 : [-1, -7, -1],
                 }
           }
-          transition={{ duration: fanned ? 0.4 : 4.9, repeat: fanned ? 0 : Infinity, ease: "easeInOut" }}
-          style={{ transformOrigin: "38px 34px" }}
+          transition={{ duration: fanned ? 0.4 : 3.6, repeat: fanned ? 0 : Infinity, ease: "easeInOut" }}
         >
           <PixelLayer rows={paper1Rows} marks={{ "2,2": "A" }} tileSize={ts} offsetX={24} offsetY={14} />
         </motion.g>
 
         {/* Peeking Pixel Sheet 2 */}
         <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
           animate={
             shouldReduceMotion
               ? undefined
               : {
-                  y: fanned ? -12 : near ? -7 : [0, -4.5, 0],
-                  rotate: fanned ? 7 : [1, 4, 1],
+                  y: fanned ? -14 : near ? -9 : [0, -9, 0],
+                  rotate: fanned ? 10 : [1, 7, 1],
                 }
           }
-          transition={{ duration: fanned ? 0.45 : 5.4, repeat: fanned ? 0 : Infinity, ease: "easeInOut", delay: 0.35 }}
-          style={{ transformOrigin: "62px 34px" }}
+          transition={{ duration: fanned ? 0.45 : 4.1, repeat: fanned ? 0 : Infinity, ease: "easeInOut", delay: 0.35 }}
         >
           <PixelLayer rows={paper2Rows} marks={{ "2,2": ">" }} tileSize={ts} offsetX={49} offsetY={12} />
         </motion.g>
 
-        {/* Front Pixel Pocket (opens/closes subtly) */}
+        {/* Front Pixel Pocket (visibly opens & closes) */}
         <motion.g
-          style={{ transformOrigin: "50px 64px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
           animate={
             shouldReduceMotion
               ? undefined
-              : { scaleY: fanned ? 0.91 : near ? 0.94 : [1, 0.94, 1, 1] }
+              : { scaleY: fanned ? 0.86 : near ? 0.9 : [1, 0.88, 1] }
           }
-          transition={{ duration: 5.6, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 3.9, repeat: Infinity, ease: "easeInOut" }}
         >
           <PixelLayer rows={frontPocketRows} marks={{ "4,6": "." }} tileSize={ts} offsetX={18} offsetY={34} />
         </motion.g>
@@ -834,7 +1073,7 @@ export function FloatingFolderCharacter({ cursorPos, onTriggerQuery }: Illustrat
   );
 }
 
-/* 6. Lower-Right: Detailed Open Pixel Book with Turning Page & Swaying Bookmark */
+/* 7. Lower-Right: Open Pixel Book with Turning Pages & Swaying Bookmark */
 export function AnimatedBook({ cursorPos, onTriggerQuery }: IllustrationProps) {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -892,37 +1131,36 @@ export function AnimatedBook({ cursorPos, onTriggerQuery }: IllustrationProps) {
       <svg width="118" height="82" viewBox="0 0 118 82" className="overflow-visible" aria-hidden="true">
         <ellipse cx="59" cy="72" rx="44" ry="4" fill="#1C1C1E" fillOpacity="0.06" />
 
-        {/* Hardcover Golden Base */}
         <rect x="11" y="24" width="96" height="36" rx="1.5" fill={PIXEL_PALETTE.Y} stroke={PIXEL_PALETTE.K} strokeWidth="1.2" />
 
         <PixelLayer rows={leftPageRows} marks={{ "2,3": "M", "2,4": "L" }} tileSize={ts} offsetX={15} offsetY={18} />
         <PixelLayer rows={rightPageRows} marks={{ "2,5": "0", "2,6": "1" }} tileSize={ts} offsetX={59} offsetY={18} />
 
-        {/* Turning Pixel Page */}
+        {/* Turning Pixel Page (flips cleanly left ↔ right) */}
         <motion.g
           key={flipCount}
-          style={{ transformOrigin: "59px 36px" }}
+          style={{ transformBox: "fill-box", transformOrigin: "left center" }}
           animate={
             shouldReduceMotion
               ? undefined
               : flipCount > 0
-              ? { scaleX: [1, 0.1, -1, 1], skewY: [0, -7, 5, 0] }
-              : { scaleX: [1, 1, 0.12, -0.94, -0.94, 1], skewY: [0, 0, -5, 4, 4, 0] }
+              ? { scaleX: [1, 0.08, -0.95, 1], skewY: [0, -8, 6, 0] }
+              : { scaleX: [1, 1, 0.1, -0.95, -0.95, 1], skewY: [0, 0, -7, 5, 5, 0] }
           }
           transition={
             flipCount > 0
               ? { duration: 0.72, ease: "easeInOut" }
-              : { duration: 7.8, times: [0, 0.45, 0.56, 0.68, 0.85, 1], repeat: Infinity, ease: "easeInOut" }
+              : { duration: 5.0, times: [0, 0.25, 0.42, 0.6, 0.8, 1], repeat: Infinity, ease: "easeInOut" }
           }
         >
           <PixelLayer rows={turningPageRows} marks={{ "1,4": "+" }} tileSize={ts} offsetX={59} offsetY={20} />
         </motion.g>
 
-        {/* Secondary Swaying Bookmark Ribbon */}
+        {/* Swaying Terracotta Bookmark Ribbon */}
         <motion.g
-          style={{ transformOrigin: "59px 56px" }}
-          animate={shouldReduceMotion ? undefined : { rotate: near ? [0, 9, -4, 0] : [0, 5, -3, 0] }}
-          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+          style={{ transformBox: "fill-box", transformOrigin: "top center" }}
+          animate={shouldReduceMotion ? undefined : { rotate: near ? [-14, 14, -14] : [-9, 10, -9] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
         >
           <rect x="57" y="54" width="4.5" height="6" fill={PIXEL_PALETTE.O} />
           <rect x="57" y="60" width="4.5" height="5" fill={PIXEL_PALETTE.R} />

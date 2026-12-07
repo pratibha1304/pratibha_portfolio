@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Hammer, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import { Hammer, ZoomIn, ZoomOut, RotateCcw, Star } from "lucide-react";
 
 type SkillCategory = "ai" | "backend" | "data" | "lang_ml" | "evals" | "creative";
 
@@ -12,6 +12,7 @@ interface SkillNode {
   x: number;
   y: number;
   category: SkillCategory;
+  core?: boolean;
   details: string;
   connections: string[];
 }
@@ -67,6 +68,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 15,
     y: 24,
     category: "ai",
+    core: true,
     details: "Production retrieval-augmented generation with quad-strategy chunking & citations",
     connections: ["hybrid", "chunking", "sentencetransformers", "python"],
   },
@@ -76,6 +78,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 28,
     y: 15,
     category: "ai",
+    core: true,
     details: "Hybrid lexical + 384-d cosine search fused via Reciprocal Rank Fusion (k=60)",
     connections: ["rag", "sentencetransformers", "redis"],
   },
@@ -85,6 +88,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 12,
     y: 42,
     category: "ai",
+    core: true,
     details: "Dense vector embeddings paired with in-memory & 3-gram caches (<15ms)",
     connections: ["rag", "hybrid", "pyarrow"],
   },
@@ -103,6 +107,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 20,
     y: 54,
     category: "ai",
+    core: true,
     details: "Structured LLM JSON outputs, secret redaction & 429 extractive fallbacks",
     connections: ["chunking", "swebench", "zod"],
   },
@@ -114,6 +119,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 11,
     y: 72,
     category: "evals",
+    core: true,
     details: "50+ deterministic LLM benchmark tasks calibrated to 30%–60% pass rate",
     connections: ["guardrails", "cot", "docker"],
   },
@@ -123,6 +129,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 25,
     y: 85,
     category: "evals",
+    core: true,
     details: "100% edge-case test suites & Chain-of-Thought reasoning paths",
     connections: ["swebench", "python"],
   },
@@ -132,6 +139,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 78,
     y: 22,
     category: "evals",
+    core: true,
     details: "VMD, EFD & FDM decomposition deployed on Raspberry Pi 4 (ICICV 2026)",
     connections: ["sklearn", "python"],
   },
@@ -143,6 +151,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 43,
     y: 14,
     category: "lang_ml",
+    core: true,
     details: "Core language for FastAPI, PyArrow streaming, ML pipelines & eval harnesses",
     connections: ["rag", "fastapi", "sklearn", "sigproc", "cot"],
   },
@@ -152,6 +161,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 56,
     y: 16,
     category: "lang_ml",
+    core: true,
     details: "End-to-end typed backend services, Next.js 15 apps & search engines",
     connections: ["nextjs", "nodejs", "zod"],
   },
@@ -161,6 +171,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 42,
     y: 30,
     category: "lang_ml",
+    core: true,
     details: "Relational schema normalization, query optimization & systems fundamentals",
     connections: ["postgres", "mssql", "python"],
   },
@@ -188,6 +199,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 37,
     y: 44,
     category: "lang_ml",
+    core: true,
     details: "Runtime schema validation for LLM postmortems & API endpoints",
     connections: ["ts_js", "guardrails", "nextjs"],
   },
@@ -199,6 +211,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 54,
     y: 34,
     category: "backend",
+    core: true,
     details: "Full-stack interfaces, DebugDiary, PeerUp & interactive visualizations",
     connections: ["ts_js", "zod", "nodejs", "firebase", "websockets"],
   },
@@ -208,6 +221,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 47,
     y: 48,
     category: "backend",
+    core: true,
     details: "High-throughput Python APIs for Voice-Enabled Hindi RAG",
     connections: ["python", "pyarrow", "docker"],
   },
@@ -217,6 +231,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 64,
     y: 46,
     category: "backend",
+    core: true,
     details: "Multi-tenant ingestion servers, GitHub webhooks & RESTful APIs",
     connections: ["ts_js", "nextjs", "postgres"],
   },
@@ -246,6 +261,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 52,
     y: 62,
     category: "data",
+    core: true,
     details: "Normalized schemas, Prisma ORM & 3x daily automated MSSQL syncs",
     connections: ["sql_c", "mssql", "nodejs", "elixir"],
   },
@@ -273,6 +289,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 35,
     y: 74,
     category: "data",
+    core: true,
     details: "Low-latency RAM & Redis caching layers (<3ms vector lookups)",
     connections: ["hybrid", "docker", "postgres"],
   },
@@ -282,6 +299,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 24,
     y: 68,
     category: "data",
+    core: true,
     details: "Out-of-core streaming over 55GB MSMARCO-XI datasets on 512MB RAM",
     connections: ["sentencetransformers", "fastapi"],
   },
@@ -291,6 +309,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 42,
     y: 87,
     category: "data",
+    core: true,
     details: "Sandboxed evaluation containers, Docker Compose, Git & staging servers",
     connections: ["swebench", "fastapi", "redis", "aws"],
   },
@@ -311,6 +330,7 @@ const SKILL_NODES: SkillNode[] = [
     x: 83,
     y: 55,
     category: "creative",
+    core: true,
     details: "Algorithmic debugging, token-bucket rate limiting & 3am prototyping",
     connections: ["websockets", "agile", "techwriting"],
   },
@@ -346,6 +366,7 @@ const SKILL_NODES: SkillNode[] = [
 export default function SkillEmbeddingSpace() {
   const shouldReduceMotion = useReducedMotion();
   const [hoveredNode, setHoveredNode] = useState<SkillNode | null>(null);
+  const [selectedMobileSkill, setSelectedMobileSkill] = useState<SkillNode | null>(SKILL_NODES[0]);
   const [activeCategory, setActiveCategory] = useState<SkillCategory | "all">("all");
   const [zoom, setZoom] = useState(1);
   const [time, setTime] = useState(0);
@@ -379,10 +400,14 @@ export default function SkillEmbeddingSpace() {
     if (type === "reset") setZoom(1);
   };
 
+  const visibleCategories = (Object.keys(CATEGORY_META) as SkillCategory[]).filter(
+    (cat) => activeCategory === "all" || activeCategory === cat
+  );
+
   return (
     <section
       id="skills"
-      className="w-full bg-[#222225] text-[#E8E4D8] py-24 px-6 select-none z-10 relative"
+      className="w-full bg-[#222225] text-[#E8E4D8] py-20 md:py-24 px-4 sm:px-6 select-none z-10 relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Header Block */}
@@ -393,7 +418,12 @@ export default function SkillEmbeddingSpace() {
               01 Skills
             </h3>
             <p className="text-xs text-neutral-400 font-mono mt-1">
-              Interactive Embedding Space: Hover nodes to trace connections, click a color cluster to filter, or drag to bend paths.
+              <span className="hidden md:inline">
+                Interactive Embedding Space: Hover nodes to trace connections (★ = Core Stack), click a color cluster to filter, or drag nodes.
+              </span>
+              <span className="md:hidden">
+                Grouped by domain (★ = Core Stack). Tap any skill pill to inspect usage details.
+              </span>
             </p>
           </div>
 
@@ -403,7 +433,7 @@ export default function SkillEmbeddingSpace() {
               <button
                 type="button"
                 onClick={() => setActiveCategory("all")}
-                className={`px-2.5 py-1 rounded border transition-colors ${
+                className={`min-h-[36px] md:min-h-0 px-2.5 py-1 rounded border transition-colors cursor-pointer ${
                   activeCategory === "all"
                     ? "bg-[#E8E4D8] text-[#1E2238] border-[#E8E4D8]"
                     : "bg-[#1C1C1E] text-neutral-400 border-neutral-800 hover:text-white"
@@ -424,10 +454,10 @@ export default function SkillEmbeddingSpace() {
                       borderColor: isSelected ? meta.fill : "rgba(255,255,255,0.1)",
                       color: isSelected ? meta.ink : "#D4D4D8",
                     }}
-                    className="flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-all hover:opacity-95"
+                    className="min-h-[36px] md:min-h-0 flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-all hover:opacity-95 cursor-pointer"
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full inline-block border border-black/25"
+                      className="w-2.5 h-2.5 rounded-full inline-block border border-black/25 flex-shrink-0"
                       style={{ backgroundColor: meta.fill }}
                     />
                     <span>{meta.label}</span>
@@ -436,8 +466,8 @@ export default function SkillEmbeddingSpace() {
               })}
             </div>
 
-            {/* Zoom Controls */}
-            <div className="flex items-center bg-[#1C1C1E] border border-neutral-800 rounded p-0.5 space-x-1">
+            {/* Zoom Controls (Desktop Only) */}
+            <div className="hidden md:flex items-center bg-[#1C1C1E] border border-neutral-800 rounded p-0.5 space-x-1">
               <button
                 type="button"
                 onClick={() => handleZoom("in")}
@@ -469,10 +499,128 @@ export default function SkillEmbeddingSpace() {
           </div>
         </div>
 
-        {/* 2D Embedding Space Container */}
+        {/* MOBILE SKILLS VIEW (< md): Grouped Categories with Core vs Supporting distinction & Tap Details */}
+        <div className="md:hidden space-y-4">
+          {selectedMobileSkill && (
+            <div
+              className="rounded-xl border p-4 bg-[#161618] space-y-1.5"
+              style={{ borderColor: CATEGORY_META[selectedMobileSkill.category].fill }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-syne font-bold text-sm text-white flex items-center gap-1.5">
+                  {selectedMobileSkill.core && (
+                    <Star
+                      className="w-3.5 h-3.5 fill-current"
+                      style={{ color: CATEGORY_META[selectedMobileSkill.category].fill }}
+                    />
+                  )}
+                  {selectedMobileSkill.name}
+                </span>
+                <span
+                  className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded"
+                  style={{
+                    backgroundColor: CATEGORY_META[selectedMobileSkill.category].fill,
+                    color: CATEGORY_META[selectedMobileSkill.category].ink,
+                  }}
+                >
+                  {selectedMobileSkill.core ? "Core Stack" : "Supporting"}
+                </span>
+              </div>
+              <p className="font-sans text-xs text-neutral-300 leading-relaxed">
+                {selectedMobileSkill.details}
+              </p>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-4">
+            {visibleCategories.map((cat) => {
+              const meta = CATEGORY_META[cat];
+              const nodes = SKILL_NODES.filter((n) => n.category === cat);
+              const coreNodes = nodes.filter((n) => n.core);
+              const supportingNodes = nodes.filter((n) => !n.core);
+
+              return (
+                <div
+                  key={cat}
+                  className="rounded-xl border border-neutral-800 bg-[#161618]/90 p-4 space-y-3"
+                >
+                  <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="w-3 h-3 rounded-full flex-shrink-0"
+                        style={{ backgroundColor: meta.fill }}
+                      />
+                      <h4 className="font-syne font-bold text-sm text-white">{meta.label}</h4>
+                    </div>
+                    <span className="font-mono text-[9px] text-neutral-500 uppercase">
+                      {nodes.length} skills
+                    </span>
+                  </div>
+
+                  {coreNodes.length > 0 && (
+                    <div className="space-y-1.5">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-neutral-400 block">
+                        Core Production Stack
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {coreNodes.map((node) => {
+                          const isActive = selectedMobileSkill?.id === node.id;
+                          return (
+                            <button
+                              key={node.id}
+                              type="button"
+                              onClick={() => setSelectedMobileSkill(node)}
+                              style={{
+                                backgroundColor: meta.fill,
+                                color: meta.ink,
+                                boxShadow: isActive ? "0 0 0 2px #FFFFFF" : undefined,
+                              }}
+                              className="min-h-[38px] px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-transform"
+                            >
+                              <span>★</span>
+                              <span>{node.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {supportingNodes.length > 0 && (
+                    <div className="space-y-1.5">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-neutral-500 block">
+                        Supporting &amp; Applied
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {supportingNodes.map((node) => {
+                          const isActive = selectedMobileSkill?.id === node.id;
+                          return (
+                            <button
+                              key={node.id}
+                              type="button"
+                              onClick={() => setSelectedMobileSkill(node)}
+                              style={{
+                                borderColor: isActive ? "#FFFFFF" : meta.fill,
+                              }}
+                              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#1C1C1E] border font-mono text-[11px] text-neutral-200 cursor-pointer active:scale-95 transition-transform"
+                            >
+                              {node.name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* DESKTOP INTERACTIVE EMBEDDING SPACE (md+) */}
         <div
           ref={containerRef}
-          className="relative w-full h-[580px] border border-neutral-800 rounded-lg bg-[#121214]/60 overflow-hidden select-none graph-paper-dark"
+          className="hidden md:block relative w-full h-[580px] border border-neutral-800 rounded-lg bg-[#121214]/60 overflow-hidden select-none graph-paper-dark"
           data-cursor="pencil"
         >
           {/* Axis Labels */}
@@ -586,9 +734,9 @@ export default function SkillEmbeddingSpace() {
                           ? `0 0 14px ${meta.fill}`
                           : "0 2px 6px rgba(0,0,0,0.5)",
                       }}
-                      className={`w-4 h-4 rounded-full border-2 transition-transform duration-200 ${
-                        isHovered ? "scale-125" : ""
-                      }`}
+                      className={`rounded-full border-2 transition-transform duration-200 ${
+                        node.core ? "w-4 h-4" : "w-3.5 h-3.5"
+                      } ${isHovered ? "scale-125" : ""}`}
                     />
 
                     {/* Crisp Colored Label Pill */}
@@ -602,7 +750,7 @@ export default function SkillEmbeddingSpace() {
                         isHovered ? "scale-105" : ""
                       }`}
                     >
-                      {node.name}
+                      {node.core ? `★ ${node.name}` : node.name}
                     </span>
 
                     {/* Node Description Tooltip on Hover */}
@@ -614,15 +762,15 @@ export default function SkillEmbeddingSpace() {
                           scale: 1 / zoom,
                         }}
                       >
-                        <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 mb-1.5">
+                        <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 mb-1.5 gap-2">
                           <span className="font-bold font-syne text-xs text-white">
                             {node.name}
                           </span>
                           <span
-                            className="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded font-bold"
+                            className="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded font-bold flex-shrink-0"
                             style={{ backgroundColor: meta.fill, color: meta.ink }}
                           >
-                            {meta.label.split(" ")[0]}
+                            {node.core ? "CORE" : "APPLIED"}
                           </span>
                         </div>
                         <p className="leading-relaxed text-neutral-300 font-normal whitespace-normal">

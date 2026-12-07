@@ -88,7 +88,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen pb-24 bg-[#1C1C1E] text-[#E8E4D8] overflow-x-hidden selection:bg-neutral-800 selection:text-[#E8E4D8]">
+    <div className="relative min-h-screen w-full pb-20 bg-[#1C1C1E] text-[#E8E4D8] selection:bg-neutral-800 selection:text-[#E8E4D8]">
       
       {/* 1. Trailing cursor */}
       <CustomCursor />
@@ -134,7 +134,7 @@ export default function Home() {
       </div>
 
       {/* 6. CONTACT ME FOOTER */}
-      <section id="contact" className="border-t border-neutral-800 bg-neutral-950/40 mt-16 py-16 px-6 font-sans text-xs">
+      <section id="contact" className="border-t border-neutral-800 bg-neutral-950/40 mt-16 py-16 px-4 sm:px-6 font-sans text-xs">
         <div className="max-w-4xl mx-auto flex flex-col items-center space-y-8 text-center">
           
           <div className="flex flex-col space-y-2">
@@ -142,32 +142,56 @@ export default function Home() {
               Let&apos;s Connect
             </h3>
             <p className="text-neutral-400 text-xs leading-relaxed max-w-md">
-              Thank you for visiting. Let&apos;s build something high-performing and beautiful together.
+              Open to Junior AI Engineer, Applied AI, and Full-Stack Software Engineering roles.
             </p>
           </div>
 
           {/* Contact Details board */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-2xl border border-neutral-800 bg-[#121214]/50 p-6 rounded-lg text-left text-xs leading-relaxed text-neutral-200">
-            <div className="flex flex-col space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-2xl border border-neutral-800 bg-[#121214]/50 p-5 sm:p-6 rounded-lg text-left text-xs leading-relaxed text-neutral-200">
+            <div className="flex flex-col space-y-1 min-w-0">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Email</span>
-              <a href="mailto:pratibhasoni757@gmail.com" className="hover:text-[#C1DBE8] transition-colors truncate font-medium">
+              <a
+                href="mailto:pratibhasoni757@gmail.com"
+                className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium break-all"
+              >
                 pratibhasoni757@gmail.com
               </a>
             </div>
-            <div className="flex flex-col space-y-1">
+            <div className="flex flex-col space-y-1 min-w-0">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Phone</span>
-              <a href="tel:+919829088642" className="hover:text-[#C1DBE8] transition-colors font-medium">
+              <a
+                href="tel:+919829088642"
+                className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium"
+              >
                 +91 98290 88642
               </a>
             </div>
-            <div className="flex flex-col space-y-1">
-              <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Socials</span>
-              <div className="flex space-x-3">
-                <a href="https://github.com/pratibha1304" target="_blank" rel="noopener noreferrer" className="hover:text-[#C1DBE8] transition-colors font-medium">
+            <div className="flex flex-col space-y-1 min-w-0">
+              <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Links</span>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="https://github.com/pratibha1304"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"
+                >
                   GitHub
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#C1DBE8] transition-colors font-medium">
+                <a
+                  href="https://www.linkedin.com/in/pratibha-soni-04a34a230"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"
+                >
                   LinkedIn
+                </a>
+                <a
+                  href="/Pratibha_Soni_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] inline-flex items-center text-[#FFF1B5] hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"
+                >
+                  Resume
                 </a>
               </div>
             </div>

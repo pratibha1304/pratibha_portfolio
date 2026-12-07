@@ -66,15 +66,18 @@ export default function useScrollChoreography() {
       );
     });
 
-    // 3. Scroll-Pinning Level Transitions (stops scroll advancement briefly for game biomes)
-    const levelIds = ["#skills", "#projects", "#the-lab", "#guild-hall"];
-    levelIds.forEach((id) => {
-      ScrollTrigger.create({
-        trigger: id,
-        pin: true,
-        start: "top 8%",
-        end: "+=160", // brief pin duration
-        scrub: 1.2,
+    // 3. Scroll-Pinning Level Transitions (desktop only, respects reduced motion)
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      const levelIds = ["#skills", "#projects", "#the-lab", "#guild-hall"];
+      levelIds.forEach((id) => {
+        ScrollTrigger.create({
+          trigger: id,
+          pin: true,
+          start: "top 8%",
+          end: "+=160",
+          scrub: 1.2,
+        });
       });
     });
 
@@ -88,6 +91,7 @@ export default function useScrollChoreography() {
     return () => {
       window.removeEventListener("portfolio-modal-open", handleModalOpen);
       window.removeEventListener("portfolio-modal-close", handleModalClose);
+      mm.revert();
       lenis.destroy();
       gsap.ticker.remove(tick);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());

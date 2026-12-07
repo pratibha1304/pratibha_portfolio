@@ -32,20 +32,20 @@ export default function ProjectList({
   return (
     <section
       id="projects"
-      className="w-full bg-[#1C1C1E] text-[#E8E4D8] py-24 px-6 select-none z-10 relative"
+      className="w-full bg-[#1C1C1E] text-[#E8E4D8] py-20 md:py-24 px-4 sm:px-6 select-none z-10 relative"
     >
-      <div className="max-w-7xl mx-auto mb-12 border-b border-neutral-800 pb-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+      <div className="max-w-7xl mx-auto mb-10 md:mb-12 border-b border-neutral-800 pb-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
         <h2 className="text-2xl md:text-4xl font-bold font-syne tracking-tight text-white">
           02 Selected Projects
         </h2>
         <span className="font-mono text-[11px] text-neutral-400">
-          Click any project folder to open full case study &amp; interactive demo
+          Tap any project folder to open full case study, evaluation &amp; links
         </span>
       </div>
 
       <LayoutGroup>
-        {/* Side-by-side compact horizontal folders wrapping naturally */}
-        <div className="max-w-7xl mx-auto pt-6 pb-8 flex flex-wrap items-center justify-center gap-6 md:gap-5">
+        {/* Mobile/Tablet: 1-col / 2-col responsive grid. Desktop (lg+): horizontal side-by-side folders */}
+        <div className="max-w-7xl mx-auto pt-4 pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-5 sm:gap-6 lg:gap-5">
           {PROJECTS.map((project, idx) => (
             <ProjectFolder
               key={project.id}

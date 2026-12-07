@@ -49,29 +49,30 @@ export default function HobbyLog() {
   const activeQuest = QUEST_BOARD[activeIndex];
 
   return (
-    <section id="guild-hall" className="w-full bg-[#1E1E20] text-[#E8E4D8] py-24 px-6 select-none z-10 relative">
+    <section id="guild-hall" className="w-full bg-[#1E1E20] text-[#E8E4D8] py-20 md:py-24 px-4 sm:px-6 select-none z-10 relative">
       <div className="max-w-5xl mx-auto">
         
-        {/* Level Header without dashes */}
-        <div className="mb-12 border-b border-neutral-800 pb-4">
+        {/* Level Header */}
+        <div className="mb-10 md:mb-12 border-b border-neutral-800 pb-4">
           <h2 className="text-2xl md:text-4xl font-bold font-syne tracking-tight text-white">
             04 Experience
           </h2>
           <p className="text-xs text-neutral-400 font-sans mt-1">
-            Professional internships and software engineering milestones.
+            Professional internships, production migrations, and LLM evaluation engineering.
           </p>
         </div>
 
         {/* Main split interactive board */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-stretch">
           
           {/* Left Side: Experience Switcher */}
-          <div className="md:col-span-5 flex flex-col space-y-4">
+          <div className="md:col-span-5 flex flex-col space-y-4 min-w-0">
             {QUEST_BOARD.map((quest, idx) => {
               const isActive = activeIndex === idx;
               return (
                 <button
                   key={idx}
+                  type="button"
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
                   style={{
@@ -79,7 +80,7 @@ export default function HobbyLog() {
                     borderColor: isActive ? quest.color : "rgba(255,255,255,0.05)",
                     boxShadow: isActive ? `0 8px 24px ${quest.color}25` : undefined
                   }}
-                  className={`w-full text-left p-5 rounded-xl border transition-all duration-500 flex flex-col justify-between space-y-4 relative overflow-hidden group select-none ${
+                  className={`w-full min-h-[44px] text-left p-4 sm:p-5 rounded-xl border transition-all duration-500 flex flex-col justify-between space-y-4 relative overflow-hidden group select-none cursor-pointer ${
                     isActive
                       ? "text-[#161616]"
                       : "bg-neutral-900/40 text-neutral-400 hover:border-neutral-700 hover:bg-neutral-900/60"
@@ -88,7 +89,7 @@ export default function HobbyLog() {
                   {/* Glass slide shine sweep effect */}
                   <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[1200ms] ease-out pointer-events-none" />
 
-                  <div className="flex justify-between items-start w-full relative z-10">
+                  <div className="flex flex-wrap justify-between items-center gap-2 w-full relative z-10">
                     <span className={`text-[9px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded ${
                       isActive
                         ? "bg-[#161616]/10 text-[#161616] border border-[#161616]/20"
@@ -100,11 +101,11 @@ export default function HobbyLog() {
                     </span>
                     
                     <span className={`text-[10px] flex items-center font-mono font-medium ${isActive ? "text-[#161616]/80" : "text-neutral-400"}`}>
-                      <Calendar className="w-3 h-3 mr-1" /> {quest.date}
+                      <Calendar className="w-3 h-3 mr-1 flex-shrink-0" /> {quest.date}
                     </span>
                   </div>
 
-                  <div className="flex flex-col space-y-1 relative z-10">
+                  <div className="flex flex-col space-y-1 relative z-10 min-w-0">
                     <h4 className={`font-syne font-bold text-sm md:text-base leading-snug ${
                       isActive ? "text-[#161616]" : "text-neutral-300 group-hover:text-white"
                     }`}>
@@ -133,7 +134,7 @@ export default function HobbyLog() {
               boxShadow: `0 10px 30px ${activeQuest.color}10`,
               backgroundColor: `${activeQuest.color}0A`
             }}
-            className="md:col-span-7 bg-neutral-900/40 backdrop-blur-xs border border-neutral-800 rounded-xl p-6 md:p-8 flex flex-col justify-between shadow-xl min-h-[360px] relative overflow-hidden transition-all duration-500"
+            className="md:col-span-7 bg-neutral-900/40 backdrop-blur-xs border border-neutral-800 rounded-xl p-5 sm:p-6 md:p-8 flex flex-col justify-between shadow-xl min-h-[340px] relative overflow-hidden transition-all duration-500 min-w-0"
           >
             
             <AnimatePresence mode="wait">
@@ -145,17 +146,17 @@ export default function HobbyLog() {
                 transition={{ duration: 0.3 }}
                 className="flex-1 flex flex-col justify-between"
               >
-                <div className="flex flex-col space-y-6">
+                <div className="flex flex-col space-y-5">
                   
                   {/* Header info */}
-                  <div className="flex flex-col space-y-1 border-b border-neutral-800/60 pb-4">
+                  <div className="flex flex-col space-y-1.5 border-b border-neutral-800/60 pb-4">
                     <span className="font-mono text-[9px] uppercase tracking-wider font-bold" style={{ color: activeQuest.color }}>
                       EXPERIENCE_JOURNAL
                     </span>
                     <h3 className="font-syne font-bold text-lg md:text-xl text-[#E8E4D8] leading-tight">
                       {activeQuest.title}
                     </h3>
-                    <div className="flex flex-wrap gap-2 items-baseline">
+                    <div className="flex flex-wrap gap-2 items-center">
                       <span className="text-xs text-neutral-400 font-medium">
                         {activeQuest.guild} &mdash; {activeQuest.date}
                       </span>
@@ -164,7 +165,7 @@ export default function HobbyLog() {
                           href="/internship-certificate.pdf"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#C1DBE8] hover:text-[#FFF1B5] underline font-mono text-[9px] font-bold ml-2"
+                          className="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded border border-[#C1DBE8]/40 text-[#C1DBE8] hover:text-[#FFF1B5] hover:border-[#FFF1B5]/50 font-mono text-[10px] font-bold transition-colors"
                         >
                           [View Internship Certificate]
                         </a>
