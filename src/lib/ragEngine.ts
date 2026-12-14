@@ -58,19 +58,19 @@ export const RAG_DOCUMENTS: RagDocument[] = [
     title: "Software Engineer Intern — Thiruvaikavur",
     source: "experience_we4shakthi_2026.pdf",
     category: "experience",
-    tags: ["PostgreSQL", "MSSQL", "Elixir", "Phoenix LiveView", "reCAPTCHA v3", "50k+ MAU"],
+    tags: ["PostgreSQL", "MSSQL", "Elixir", "Phoenix LiveView", "reCAPTCHA v3"],
     keywords: [
       "experience", "intern", "internship", "thiruvaikavur", "we4shakthi", "work", "job",
-      "matrimony", "50k", "50000", "mau", "mssql", "postgresql", "postgres", "migration",
-      "sync", "recaptcha", "honeypot", "bot", "spam", "staging", "regression", "elixir",
+      "matrimony", "mssql", "postgresql", "postgres", "migration",
+      "sync", "recaptcha", "honeypot", "bot", "spam", "staging", "elixir",
       "phoenix", "liveview", "capacitor", "android", "admin"
     ],
     content:
-      "At Thiruvaikavur Software Solutions (WE4Shakthi, May 2026 – Jul 2026), Pratibha worked as a Software Engineer Intern on a platform serving 50,000+ Monthly Active Users (MAU). She engineered MSSQL-to-PostgreSQL normalization pipelines across 3x daily automated syncs, hardened onboarding with Google reCAPTCHA v3 and Honeypot flows to eliminate 100% of automated bot registrations, built real-time features in Elixir/Phoenix LiveView & shipped a Capacitor Android wrapper, and architected the company's first staging/test server—cutting production release regressions by 85%.",
+      "At Thiruvaikavur Software Solutions (WE4Shakthi, May 2026 – Jul 2026), Pratibha worked as a Software Engineer Intern building full-stack user profile, real-time messaging, and Elixir/Phoenix LiveView features, plus an Android wrapper via Capacitor. She migrated and normalized legacy MSSQL schemas into PostgreSQL across automated daily syncs, hardened onboarding with Google reCAPTCHA v3 and Honeypot checks, and configured the company's staging/test server environment with automated seed data.",
     highlights: [
-      "50,000+ MAU platform: full-stack profiles, real-time messaging & Elixir/Phoenix LiveView",
-      "MSSQL → PostgreSQL schema normalization across 3x daily automated syncs",
-      "reCAPTCHA v3 + Honeypot eliminated 100% bot spam; staging server cut regressions by 85%"
+      "Full-stack Elixir/Phoenix LiveView modules & Capacitor Android app wrapper",
+      "MSSQL → PostgreSQL schema normalization across automated daily syncs",
+      "reCAPTCHA v3 + Honeypot onboarding hardening & dedicated staging server setup"
     ]
   },
   {
@@ -81,15 +81,15 @@ export const RAG_DOCUMENTS: RagDocument[] = [
     tags: ["SWE-bench", "LLM Evals", "DSA", "Test Harnesses", "CoT"],
     keywords: [
       "shipd", "datacurve", "benchmark", "eval", "evals", "evaluation", "qa", "swe-bench",
-      "aurora", "mars", "harness", "test", "coverage", "pass-rate", "flakiness", "cot",
+      "aurora", "mars", "harness", "test", "coverage", "flakiness", "cot",
       "chain of thought", "dataset", "llm", "frontier", "experience", "intern"
     ],
     content:
-      "At Shipd by Datacurve (Aug 2025 – Jan 2026), Pratibha served as an AI Evaluation & Benchmark / QA Specialist. She authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repos to evaluate frontier LLMs, built deterministic evaluation harnesses with 100% edge-case and branch coverage, and calibrated task difficulty to a strict 30%–60% model pass-rate window across 10 independent runs.",
+      "At Shipd by Datacurve (Aug 2025 – Jan 2026), Pratibha served as an AI Evaluation & Benchmark Specialist. She authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repos, built deterministic unit test harnesses pairing buggy base code with clean reference implementations, and debugged QA assertion logs alongside Chain-of-Thought reasoning deliverables to eliminate test flakiness.",
     highlights: [
       "Authored 50+ SWE-bench & DSA benchmark tasks (Projects Aurora & Mars)",
-      "Deterministic test harnesses with 100% edge-case & branch coverage",
-      "Calibrated difficulty to a 30%–60% pass-rate window across 10 independent runs"
+      "Deterministic unit test harnesses pairing buggy base code with reference fixes",
+      "QA assertion log debugging & Chain-of-Thought (CoT) reasoning deliverables"
     ]
   },
   {
@@ -105,11 +105,11 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "knowledge graph", "d3", "postmortem", "ai", "project", "projects"
     ],
     content:
-      "DebugDiary 2.0 (Aug 2026 – Nov 2026) is an AI incident knowledge platform that turns GitHub bug-fix commits into searchable postmortems and an interactive Knowledge Graph. Pratibha owned the AI, Security, and Information Retrieval core: automated regex secret redaction (stripping GitHub tokens, Stripe keys, AWS keys, JWTs, and RSA keys before LLM calls), Zod-validated postmortem extraction, 384-dimensional L2-normalized vector embeddings with an offline feature-vector fallback, an in-memory RAM cache achieving <3ms query latency across 1,000+ incidents, and Hybrid Search combining BM25 lexical scoring with cosine similarity via Reciprocal Rank Fusion (k = 60).",
+      "DebugDiary 2.0 (Aug 2026 – Nov 2026) is an AI incident knowledge platform that turns GitHub bug-fix commits into searchable postmortems and an interactive Knowledge Graph. Pratibha owned the AI, Security, and Information Retrieval core: regex secret redaction before LLM calls, Zod-validated extraction, pre-normalized 384-d L2 vectors cached in RAM (~3.52 MB for 1,200 incidents, benchmarked at 0.791 ms average / 1.077 ms p95 vector scan + sort latency, separate from Prisma's take: 100 DB query), and Hybrid Search combining BM25 lexical scoring with cosine similarity via Reciprocal Rank Fusion (k = 60).",
     highlights: [
-      "Hybrid Search (BM25 + 384-d cosine embeddings + RRF k=60) with <3ms RAM cache",
-      "Security Gate strips API keys, JWTs & private keys before LLM extraction",
-      "Interactive Knowledge Graph with 6 category islands & GitHub PR review queue"
+      "Warm RAM 384-d vector cache: 0.791 ms avg / 1.077 ms p95 across 1,200 cached incidents (<3ms)",
+      "Security Gate masks API keys, JWTs & PEM keys before LLM postmortem extraction",
+      "Hybrid Search (BM25 + RRF k=60) + interactive Knowledge Graph with top-2 neighbor connectivity"
     ]
   },
   {
@@ -117,18 +117,18 @@ export const RAG_DOCUMENTS: RagDocument[] = [
     title: "Voice-Enabled Hindi RAG",
     source: "projects_hindi_rag_2026.pdf",
     category: "project",
-    tags: ["FastAPI", "Python", "PyArrow", "Parquet", "SentenceTransformers", "<15ms"],
+    tags: ["FastAPI", "Python", "PyArrow", "Pydantic", "3-Gram Cache"],
     keywords: [
       "hindi", "voice", "rag", "fastapi", "pyarrow", "parquet", "msmarco", "ai4bharat",
-      "55gb", "out-of-core", "chunking", "devnagari", "danda", "3-gram", "15ms", "512mb",
+      "chunking", "devnagari", "danda", "3-gram", "15ms", "512mb",
       "gemini", "pydantic", "guardrails", "429", "fallback", "extractive", "project", "projects"
     ],
     content:
-      "Voice-Enabled Hindi RAG (Aug 2026) is a FastAPI voice-driven retrieval API streaming the 55GB ai4bharat/MSMARCO-XI dataset out-of-core via PyArrow and Parquet to avoid memory realloc crashes. Pratibha engineered quad-strategy chunking (semantic splits on Devnagari danda and parent-child hierarchical search) paired with a dual-mode hybrid engine and precomputed 3-gram character set cache achieving <15ms retrieval on 512MB RAM serverless instances, plus single-roundtrip Gemini Pydantic guardrails, heuristic short-circuiting (<0.22), and automatic local extractive fallback on 429 quota exhaustion.",
+      "Voice-Enabled Hindi RAG (Aug 2026) is a FastAPI voice-driven retrieval API featuring quad-strategy chunking (fixed, semantic <0.55 split on Devnagari danda '।', metadata-aware, and parent-child retrieval). On 512MB Render serverless containers where torch/sentence-transformers OOM, a boot-time precomputed 3-gram character set cache cuts retrieval from ~290–300ms down to 9.8–12.5ms (39–51ms locally in MiniLM dense mode). It uses single-roundtrip Gemini Pydantic RAGResponse guardrails, a <0.22 heuristic cutoff, and a session-level 429 circuit breaker with <0.1ms local extractive fallback.",
     highlights: [
-      "Streams 55GB ai4bharat/MSMARCO-XI out-of-core via PyArrow on 512MB RAM",
-      "Quad-strategy Devnagari chunking + 3-gram char cache (<15ms retrieval)",
-      "Single-roundtrip Gemini Pydantic guardrails + local extractive fallback on 429"
+      "9.8–12.5ms retrieval on 512MB Render tier via boot-time 3-gram cache (39–51ms dense local mode)",
+      "Quad-strategy Devnagari danda ('।') chunking & parent-child retrieval",
+      "Single-roundtrip Pydantic guardrails, <0.22 cutoff & <0.1ms 429 extractive fallback"
     ]
   },
   {
@@ -143,11 +143,11 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "audio", "rate limit", "token bucket", "next.js", "react", "project", "projects"
     ],
     content:
-      "PeerUp (Dec 2025 – Present) is an AI-ready peer-learning and accountability platform, selected as a Top 40 Startup Finalist at the IIT Madras E-Summit Grand Finale. Built with Next.js 15, React 18, Firebase, WebRTC, and Zod, it features a real-time peer matching engine using Jaccard Similarity over normalized skill aliases with dynamic role-based weighting, real-time chat sync via Firestore onSnapshot (HTTP/2 SSE), P2P WebRTC audio calling via STUN signaling, and in-memory token-bucket API rate limiting.",
+      "PeerUp (Dec 2025 – Present) is an AI-ready peer-learning and accountability platform, selected as a Top 40 Startup Finalist at the IIT Madras E-Summit Grand Finale. It pairs learners using Jaccard Similarity over normalized skill aliases with role-based weighting, syncs chat over Firestore onSnapshot (HTTP/2 SSE), and runs a zero-server media plane for 1-on-1 DTLS-SRTP Opus voice calls via STUN signaling (zero audio bytes touch PeerUp servers) plus token-bucket rate limiting.",
     highlights: [
+      "Zero-server media plane: Firestore signaling + STUN NAT discovery, direct P2P Opus audio",
       "Top 40 Startup Finalist at IIT Madras E-Summit Grand Finale",
-      "Jaccard Similarity matching over normalized skill aliases + role weighting",
-      "Firestore onSnapshot real-time sync, P2P WebRTC audio & token-bucket rate limiting"
+      "Jaccard Similarity over normalized skill aliases + token-bucket rate limiting"
     ]
   },
   {
@@ -157,15 +157,15 @@ export const RAG_DOCUMENTS: RagDocument[] = [
     category: "project",
     tags: ["Python", "Cryptography", "OpenCV", "Twilio", "SIH"],
     keywords: [
-      "rsa", "cryptanalysis", "lattice", "coppersmith", "1024", "75s", "crt", "gmpy2",
+      "rsa", "cryptanalysis", "lattice", "coppersmith", "crt", "gmpy2",
       "sympy", "sheshield", "safety", "sos", "opencv", "twilio", "mysql", "sih",
-      "geofencing", "500m", "2.5s", "project", "projects"
+      "geofencing", "500m", "project", "projects"
     ],
     content:
-      "Pratibha also built RSA Cryptanalysis—benchmarking 5 RSA attack methods and cracking 1024-bit keys in 75 seconds using Coppersmith's lattice basis reduction with a 30% CRT decryption speedup—and SheShield (for Smart India Hackathon), a women's safety SOS pipeline capturing and broadcasting geo-referenced OpenCV camera frames within 2.5 seconds alongside 500m geofencing and volunteer geo-routing.",
+      "Pratibha also built RSA Cryptanalysis—a Python study implementing 5 classical and Coppersmith lattice-based RSA attack vectors with gmpy2/sympy and Chinese Remainder Theorem (CRT) decryption—and SheShield (for Smart India Hackathon), a women's safety SOS prototype pairing OpenCV frame capture with MySQL 500m volunteer geofencing and Twilio alerts.",
     highlights: [
-      "RSA Cryptanalysis: 1024-bit keys cracked in 75s via Coppersmith lattice attacks",
-      "SheShield (SIH): 2.5s SOS geo-referenced frame dispatch + 500m geofencing"
+      "RSA Cryptanalysis: 5 RSA attack implementations + Coppersmith lattice & CRT routines",
+      "SheShield (SIH): OpenCV evidence capture + 500m MySQL volunteer geofencing + Twilio alerts"
     ]
   },
   {
@@ -231,15 +231,15 @@ export const RAG_DOCUMENTS: RagDocument[] = [
     title: "Contact & Links",
     source: "candidate_contact.sys",
     category: "contact",
-    tags: ["Email", "GitHub", "LinkedIn", "Phone"],
+    tags: ["Email", "GitHub", "LinkedIn"],
     keywords: [
-      "contact", "email", "mail", "reach", "hire", "phone", "call", "number", "github",
+      "contact", "email", "mail", "reach", "hire", "github",
       "linkedin", "resume", "cv", "link", "links", "social", "connect"
     ],
     content:
-      "You can reach Pratibha Soni at pratibhasoni757@gmail.com or +91 98290 88642. Her code and repositories are on GitHub at github.com/pratibha1304, her LinkedIn profile is linkedin.com/in/pratibha-soni-04a34a230, and she's open to AI/ML, Search/Retrieval, and Full-Stack Software Engineering roles.",
+      "You can reach Pratibha Soni via email at pratibhasoni757@gmail.com. Her code and repositories are on GitHub at github.com/pratibha1304, her LinkedIn profile is linkedin.com/in/pratibha-soni-04a34a230, and she is open to Junior AI, Applied AI, and Full-Stack Software Engineering roles.",
     highlights: [
-      "Email: pratibhasoni757@gmail.com · Phone: +91 98290 88642",
+      "Email: pratibhasoni757@gmail.com",
       "GitHub: github.com/pratibha1304",
       "LinkedIn: linkedin.com/in/pratibha-soni-04a34a230"
     ]

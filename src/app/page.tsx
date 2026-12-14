@@ -146,8 +146,8 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Contact Details board */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-2xl border border-neutral-800 bg-[#121214]/50 p-5 sm:p-6 rounded-lg text-left text-xs leading-relaxed text-neutral-200">
+          {/* Contact Details board (Email & Links — no public phone number) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl border border-neutral-800 bg-[#121214]/50 p-5 sm:p-6 rounded-lg text-left text-xs leading-relaxed text-neutral-200">
             <div className="flex flex-col space-y-1 min-w-0">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Email</span>
               <a
@@ -158,17 +158,8 @@ export default function Home() {
               </a>
             </div>
             <div className="flex flex-col space-y-1 min-w-0">
-              <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Phone</span>
-              <a
-                href="tel:+919829088642"
-                className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium"
-              >
-                +91 98290 88642
-              </a>
-            </div>
-            <div className="flex flex-col space-y-1 min-w-0">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Links</span>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-4">
                 <a
                   href="https://github.com/pratibha1304"
                   target="_blank"

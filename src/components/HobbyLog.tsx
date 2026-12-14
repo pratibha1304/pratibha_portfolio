@@ -21,12 +21,12 @@ const QUEST_BOARD: Quest[] = [
     date: "May 2026 – Jul 2026",
     status: "completed",
     objectives: [
-      "Engineered full-stack features for a 50,000+ MAU platform—including real-time Elixir/Phoenix LiveView modules, media uploads, and a Capacitor Android app wrapper.",
-      "Normalized legacy MSSQL schema into PostgreSQL, resolving lookup-table mismatches across 3x daily automated syncs.",
-      "Hardened user onboarding with Google reCAPTCHA v3 and Honeypot security flows, eliminating 100% of automated bot registrations.",
-      "Architected the company's first staging/test server environment with reproducible test runners, cutting production release regressions by 85%."
+      "Built full-stack user profile, real-time messaging, and media upload features using Elixir/Phoenix LiveView, and shipped an Android app wrapper using Capacitor.",
+      "Migrated and normalized legacy MSSQL schema into PostgreSQL across automated daily synchronization jobs, resolving lookup-table mapping discrepancies.",
+      "Hardened user onboarding and authentication flows with Google reCAPTCHA v3 and Honeypot bot-mitigation checks.",
+      "Set up the company's staging and test server environment with automated seed data and connection pools to validate migrations prior to deployment."
     ],
-    notes: "50k+ MAU platform · MSSQL→PostgreSQL syncs · 85% fewer release regressions.",
+    notes: "Full-stack Elixir/Phoenix LiveView, MSSQL→PostgreSQL syncs, staging infra & onboarding security.",
     color: "#C1DBE8" // Pastel Blue
   },
   {
@@ -35,11 +35,11 @@ const QUEST_BOARD: Quest[] = [
     date: "Aug 2025 – Jan 2026",
     status: "completed",
     objectives: [
-      "Authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repositories to evaluate frontier AI code-generation models.",
-      "Engineered deterministic evaluation harnesses and unit test suites with 100% edge-case and branch coverage, pairing buggy base code with clean reference implementations.",
-      "Calibrated task difficulty to a strict 30%–60% model pass-rate window across 10 independent runs, debugging automated QA logs to eliminate test flakiness."
+      "Authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repositories to evaluate AI code-generation models.",
+      "Built deterministic unit test harnesses pairing buggy base code with clean reference implementations to verify automated code repair.",
+      "Debugged automated QA assertion logs and refined Chain-of-Thought (CoT) reasoning deliverables to eliminate test flakiness and evaluation ambiguity."
     ],
-    notes: "50+ SWE-bench tasks · 100% edge-case coverage · 30%–60% pass-rate calibration.",
+    notes: "50+ SWE-bench tasks · deterministic unit test harnesses · CoT reasoning & QA log debugging.",
     color: "#FFF1B5" // Buttermilk
   }
 ];
@@ -173,10 +173,10 @@ export default function HobbyLog() {
                     </div>
                   </div>
 
-                  {/* Objectives Checklist */}
+                  {/* Key Contributions Checklist */}
                   <div className="flex flex-col space-y-2.5">
                     <span className="text-[10px] text-[#FFF1B5] font-bold uppercase tracking-wider font-mono">
-                      Objectives:
+                      Key Contributions:
                     </span>
                     {activeQuest.objectives.map((obj, i) => (
                       <div key={i} className="flex items-start space-x-2 text-neutral-300 font-sans text-xs">

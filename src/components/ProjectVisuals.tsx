@@ -39,9 +39,9 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
         <circle cx="48" cy="72" r="5" fill="#161616" fillOpacity="0.65" />
 
         {/* Mini RRF Pill */}
-        <rect x="10" y="76" width="54" height="14" rx="4" fill="#161616" fillOpacity="0.08" />
-        <text x="15" y="86" fontSize="7" fontFamily="monospace" fontWeight="700" fill="#161616">
-          RRF &lt;3ms
+        <rect x="10" y="76" width="60" height="14" rx="4" fill="#161616" fillOpacity="0.08" />
+        <text x="15" y="86" fontSize="6.8" fontFamily="monospace" fontWeight="700" fill="#161616">
+          ~0.8ms RRF
         </text>
       </svg>
     );
@@ -111,13 +111,13 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
         <rect x="116" y="40" width="50" height="14" rx="3" fill="#161616" fillOpacity="0.6" />
         <rect x="116" y="58" width="50" height="14" rx="3" fill="#161616" fillOpacity="0.35" />
         <text x="141" y="32" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fontWeight="700" fill={accentColor}>
-          55GB QA
+          512MB
         </text>
         <text x="141" y="50" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fontWeight="700" fill="#FFFFFF">
           3-GRAM
         </text>
-        <text x="141" y="68" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fontWeight="700" fill="#161616">
-          &lt;15ms
+        <text x="141" y="68" textAnchor="middle" fontSize="6.2" fontFamily="monospace" fontWeight="700" fill="#161616">
+          ~11ms
         </text>
       </svg>
     );
@@ -145,8 +145,8 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
           <rect x="108" y="49" width="6" height="10" rx="1" fill="#161616" />
           <rect x="120" y="49" width="6" height="13" rx="1" fill="#161616" />
         </motion.g>
-        <text x="14" y="88" fontSize="7" fontFamily="monospace" fontWeight="700" fill="#161616">
-          1024-bit · 75s
+        <text x="14" y="88" fontSize="6.8" fontFamily="monospace" fontWeight="700" fill="#161616">
+          5 Vectors · CRT
         </text>
       </svg>
     );
@@ -175,8 +175,8 @@ export function ProjectThumbnail({ projectId, accentColor, isHovered = false }: 
       />
       <path d="M 90 26 L 106 33 V 47 C 106 58 98 65 90 69 C 82 65 74 58 74 47 V 33 Z" fill="#161616" />
       <circle cx="90" cy="46" r="4" fill={accentColor} />
-      <text x="12" y="88" fontSize="7" fontFamily="monospace" fontWeight="700" fill="#161616">
-        500m · 2.5s SOS
+      <text x="12" y="88" fontSize="6.8" fontFamily="monospace" fontWeight="700" fill="#161616">
+        500m Geofence
       </text>
     </svg>
   );
@@ -249,8 +249,8 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
             />
           </div>
           <div className="px-3 py-1.5 rounded-lg bg-[#222225] border border-white/10 font-mono text-[10px] flex items-center gap-2">
-            <span className="text-emerald-400 font-bold">94% RRF</span>
-            <span className="text-neutral-400">· 1.8ms RAM hit</span>
+            <span className="text-emerald-400 font-bold">RRF k=60</span>
+            <span className="text-neutral-400">· ~0.79ms warm cache</span>
           </div>
         </div>
       </div>
@@ -332,15 +332,15 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
         <div className="p-3 rounded-lg bg-[#0E0E10] border border-white/10 font-mono text-[11px] space-y-1.5">
           {hindiMode === "cache" ? (
             <>
-              <div className="text-emerald-400">✓ PyArrow stream: ai4bharat/MSMARCO-XI (55GB) · RAM: 312MB / 512MB</div>
-              <div className="text-neutral-300">↳ Split on Devnagari danda (&lsquo;।&rsquo;) → 3-gram cache hit in 11.4ms</div>
-              <div className="text-neutral-400">↳ Gemini Pydantic guardrail score 0.84 (&ge;0.22 threshold)</div>
+              <div className="text-emerald-400">✓ Render 512MB Tier · torch omitted · boot self.ngram_cache loaded</div>
+              <div className="text-neutral-300">↳ Devnagari danda (&lsquo;।&rsquo;) chunking → 9.8–12.5ms 3-gram retrieval</div>
+              <div className="text-neutral-400">↳ Single-roundtrip Pydantic RAGResponse guardrail (&ge;0.22 cutoff)</div>
             </>
           ) : (
             <>
-              <div className="text-amber-400">! Upstream HTTP 429 Quota Exhausted detected</div>
-              <div className="text-emerald-400">✓ Auto-switched to local extractive fallback (0 external tokens)</div>
-              <div className="text-neutral-300">↳ Returned top-ranked Devnagari passage cleanly in 13.8ms</div>
+              <div className="text-amber-400">! Upstream HTTP 429 detected (avoids ~3,024ms retry backoff)</div>
+              <div className="text-emerald-400">✓ Circuit breaker latched self.llm_disabled = True</div>
+              <div className="text-neutral-300">↳ Local 2-sentence extractive fallback in &lt;0.1ms (0.07–0.08ms)</div>
             </>
           )}
         </div>
@@ -351,11 +351,11 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
   if (projectId === "rsa-crypt") {
     const runRsa = () => {
       if (rsaState === "running") return;
-      setRsaTimer(75);
+      setRsaTimer(5);
       setRsaState("running");
-      let t = 75;
+      let t = 5;
       rsaRef.current = setInterval(() => {
-        t -= 5;
+        t -= 1;
         if (t <= 0) {
           if (rsaRef.current) clearInterval(rsaRef.current);
           setRsaTimer(0);
@@ -363,22 +363,22 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
         } else {
           setRsaTimer(t);
         }
-      }, 70);
+      }, 120);
     };
 
     return (
       <div className="rounded-xl border border-black/15 bg-[#161616] text-[#E8E4D8] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 block">
-            Coppersmith Lattice Basis Reduction Benchmark
+            Coppersmith Lattice Basis Reduction &amp; CRT Simulator
           </span>
           <div className="font-mono text-2xl font-bold mt-1">
             {rsaState === "done" ? (
-              <span className="text-emerald-400 flex items-center gap-1.5 text-lg">
-                <ShieldCheck className="w-5 h-5" /> 1024-bit Key Factored (75s benchmark)
+              <span className="text-emerald-400 flex items-center gap-1.5 text-base sm:text-lg">
+                <ShieldCheck className="w-5 h-5" /> Small-root lattice basis reduced (test fixture)
               </span>
             ) : (
-              <span>{rsaTimer}s remaining</span>
+              <span>{rsaState === "running" ? `Reducing basis (${rsaTimer})...` : "5 RSA Attack Vectors"}</span>
             )}
           </div>
         </div>
@@ -395,7 +395,7 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
             <button
               type="button"
               onClick={() => {
-                setRsaTimer(75);
+                setRsaTimer(5);
                 setRsaState("locked");
               }}
               className="p-2 rounded-lg border border-white/15 text-neutral-300 hover:text-white"
@@ -441,7 +441,7 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
           </span>
           <span className="font-mono text-xs text-white">
             {sosSent
-              ? "✓ Geo-referenced OpenCV frame dispatched (<2.5s)"
+              ? "✓ Geo-referenced OpenCV frame dispatched to nearby volunteers"
               : "Trigger to simulate 500m volunteer routing"}
           </span>
         </div>

@@ -23,7 +23,7 @@ const PRESET_PROMPTS = [
 const DIFFERENTIATORS = [
   "Google WE Scholar · Top 0.6%",
   "ICICV '26 Accepted Paper",
-  "50k+ MAU SWE Intern",
+  "SWE Intern · WE4Shakthi",
   "Top 40 · IIT-M E-Summit",
 ];
 
