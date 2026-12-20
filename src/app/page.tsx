@@ -157,9 +157,9 @@ export default function Home() {
                 pratibhasoni757@gmail.com
               </a>
             </div>
-            <div className="flex flex-col space-y-1 min-w-0">
+            <div className="flex flex-col space-y-1 min-w-0 sm:items-end sm:text-right">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Links</span>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 sm:justify-end">
                 <a
                   href="https://github.com/pratibha1304"
                   target="_blank"
