@@ -70,7 +70,7 @@ export default function ProjectFolder({
       style={{
         zIndex: isHovered ? 40 : 10 + (orderIndex % 3),
       }}
-      className="relative w-full max-w-[340px] min-[520px]:max-w-none mx-auto lg:mx-0 lg:w-full min-w-0"
+      className="relative w-full max-w-[340px] min-[520px]:max-w-none lg:max-w-[320px] mx-auto lg:w-[300px] xl:w-[320px] min-w-0"
     >
       {/* Subtle handwritten annotation (desktop) */}
       {project.layout.annotation && (
@@ -117,7 +117,7 @@ export default function ProjectFolder({
               ? "0 14px 28px rgba(0, 0, 0, 0.38)"
               : "0 10px 22px rgba(0, 0, 0, 0.3)",
           }}
-          className="relative w-full min-h-[268px] lg:h-[300px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
+          className="relative w-full min-h-[268px] lg:h-[320px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
         >
           {/* Category + Open Pill */}
           <div className="flex items-center justify-between gap-1.5 pb-1.5 border-b border-black/10">
