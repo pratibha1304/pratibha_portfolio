@@ -160,9 +160,6 @@ export default function HobbyLog() {
                       <span className="text-xs text-neutral-400 font-medium">
                         {activeQuest.guild} &mdash; {activeQuest.date}
                       </span>
-                      {activeIndex === 0 && (
-                        <span className="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded border border-[#C1DBE8]/40 text-[#C1DBE8] font-mono text-[10px] font-bold">[Internship Certificate]</span>
-                      )}
                     </div>
                   </div>
 
