@@ -46,16 +46,16 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "head coordinator", "leadership", "30000", "200 scholars"
     ],
     content:
-      "Pratibha Soni is a final-year B.Tech Computer Science & Engineering student at Birla Institute of Technology (BIT), Mesra (Jaipur campus, 2023–2027 expected) with an 8.64 CGPA. She is a Google TalentSprint WE Scholar (selected among 200 scholars from 30,000+ applicants nationwide, awarded a full scholarship and INR 1,00,000 stipend) and serves as Head Coordinator of the Technical Committee & Team Leader for NSS Social Initiatives.",
+      "Pratibha Soni is a final-year B.Tech Computer Science & Engineering student at Birla Institute of Technology (BIT), Mesra (Jaipur campus, 2023-2027 expected) with an 8.64 CGPA. She is a Google TalentSprint WE Scholar (selected among 200 scholars from 30,000+ applicants nationwide, awarded a full scholarship and INR 1,00,000 stipend) and serves as Head Coordinator of the Technical Committee & Team Leader for NSS Social Initiatives.",
     highlights: [
-      "B.Tech CSE @ BIT Mesra (2023–2027) · CGPA 8.64",
-      "Google TalentSprint WE Scholar — selected among 200 scholars from 30,000+ applicants (INR 1,00,000 stipend)",
+      "B.Tech CSE @ BIT Mesra (2023-2027) · CGPA 8.64",
+      "Google TalentSprint WE Scholar, selected among 200 scholars from 30,000+ applicants (INR 1,00,000 stipend)",
       "Head Coordinator (Technical Committee) & Team Leader (NSS)"
     ]
   },
   {
     id: "exp-thiruvaikavur",
-    title: "Software Engineer Intern — Thiruvaikavur",
+    title: "Software Engineer Intern: Thiruvaikavur",
     source: "experience_we4shakthi_2026.pdf",
     category: "experience",
     tags: ["PostgreSQL", "MSSQL", "Elixir", "Phoenix LiveView", "reCAPTCHA v3"],
@@ -66,7 +66,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "phoenix", "liveview", "capacitor", "android", "admin"
     ],
     content:
-      "At Thiruvaikavur Software Solutions (WE4Shakthi, May 2026 – Jul 2026), Pratibha worked as a Software Engineer Intern building full-stack user profile, real-time messaging, and Elixir/Phoenix LiveView features, plus an Android wrapper via Capacitor. She migrated and normalized legacy MSSQL schemas into PostgreSQL across automated daily syncs, hardened onboarding with Google reCAPTCHA v3 and Honeypot checks, and configured the company's staging/test server environment with automated seed data.",
+      "At Thiruvaikavur Software Solutions (WE4Shakthi, May 2026 - Jul 2026), Pratibha worked as a Software Engineer Intern building full-stack user profile, real-time messaging, and Elixir/Phoenix LiveView features, plus an Android wrapper via Capacitor. She migrated and normalized legacy MSSQL schemas into PostgreSQL across automated daily syncs, hardened onboarding with Google reCAPTCHA v3 and Honeypot checks, and configured the company's staging/test server environment with automated seed data.",
     highlights: [
       "Full-stack Elixir/Phoenix LiveView modules & Capacitor Android app wrapper",
       "MSSQL → PostgreSQL schema normalization across automated daily syncs",
@@ -75,7 +75,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
   },
   {
     id: "exp-shipd",
-    title: "AI Evaluation & Benchmark Specialist — Shipd",
+    title: "AI Evaluation & Benchmark Specialist: Shipd",
     source: "experience_datacurve_2026.pdf",
     category: "experience",
     tags: ["SWE-bench", "LLM Evals", "DSA", "Test Harnesses", "CoT"],
@@ -85,7 +85,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "chain of thought", "dataset", "llm", "frontier", "experience", "intern"
     ],
     content:
-      "At Shipd by Datacurve (Aug 2025 – Jan 2026), Pratibha served as an AI Evaluation & Benchmark Specialist. She created 10+ coding problems with full problem statements, working solutions and tests, used to train and check LLM models. The problems were based on real GitHub repos and covered bug fixes, feature enhancements and new features. She also built deterministic unit test harnesses and debugged QA assertion logs to eliminate test flakiness.",
+      "At Shipd by Datacurve (Aug 2025 - Jan 2026), Pratibha served as an AI Evaluation & Benchmark Specialist. She created 10+ coding problems with full problem statements, working solutions and tests, used to train and check LLM models. The problems were based on real GitHub repos and covered bug fixes, feature enhancements and new features. She also built deterministic unit test harnesses and debugged QA assertion logs to eliminate test flakiness.",
     highlights: [
       "Created 10+ coding problems with solutions and tests to train and check LLM models",
       "Deterministic unit test harnesses pairing buggy base code with reference fixes",
@@ -94,7 +94,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
   },
   {
     id: "proj-debugdiary",
-    title: "DebugDiary 2.0 — Hybrid Incident Knowledge Platform",
+    title: "DebugDiary 2.0: Hybrid Incident Knowledge Platform",
     source: "DebugDiary_2.0_Walkthrough.pdf",
     category: "project",
     tags: ["Next.js 15", "TypeScript", "BM25 + RRF", "384-d Vectors", "Zod", "D3.js"],
@@ -105,7 +105,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "knowledge graph", "d3", "postmortem", "ai", "project", "projects"
     ],
     content:
-      "DebugDiary 2.0 (Aug 2026 – Nov 2026) is an AI incident knowledge platform that turns GitHub bug-fix commits into searchable postmortems and an interactive Knowledge Graph. Pratibha owned the AI, Security, and Information Retrieval core: regex secret redaction before LLM calls, Zod-validated extraction, pre-normalized 384-d L2 vectors cached in RAM (~3.52 MB for 1,200 incidents, benchmarked at 0.791 ms average / 1.077 ms p95 vector scan + sort latency, separate from Prisma's take: 100 DB query), and Hybrid Search combining BM25 lexical scoring with cosine similarity via Reciprocal Rank Fusion (k = 60).",
+      "DebugDiary 2.0 (Aug 2026 - Nov 2026) is an AI incident knowledge platform that turns GitHub bug-fix commits into searchable postmortems and an interactive Knowledge Graph. Pratibha owned the AI, Security, and Information Retrieval core: regex secret redaction before LLM calls, Zod-validated extraction, pre-normalized 384-d L2 vectors cached in RAM (~3.52 MB for 1,200 incidents, benchmarked at 0.791 ms average / 1.077 ms p95 vector scan + sort latency, separate from Prisma's take: 100 DB query), and Hybrid Search combining BM25 lexical scoring with cosine similarity via Reciprocal Rank Fusion (k = 60).",
     highlights: [
       "Warm RAM 384-d vector cache: 0.791 ms avg / 1.077 ms p95 across 1,200 cached incidents (<3ms)",
       "Security Gate masks API keys, JWTs & PEM keys before LLM postmortem extraction",
@@ -124,16 +124,16 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "gemini", "pydantic", "guardrails", "429", "fallback", "extractive", "project", "projects"
     ],
     content:
-      "Voice-Enabled Hindi RAG (Aug 2026) is a FastAPI voice-driven retrieval API featuring quad-strategy chunking (fixed, semantic <0.55 split on Devnagari danda '।', metadata-aware, and parent-child retrieval). On 512MB Render serverless containers where torch/sentence-transformers OOM, a boot-time precomputed 3-gram character set cache cuts retrieval from ~290–300ms down to 9.8–12.5ms (39–51ms locally in MiniLM dense mode). It uses single-roundtrip Gemini Pydantic RAGResponse guardrails, a <0.22 heuristic cutoff, and a session-level 429 circuit breaker with <0.1ms local extractive fallback.",
+      "Voice-Enabled Hindi RAG (Aug 2026) is a FastAPI voice-driven retrieval API featuring quad-strategy chunking (fixed, semantic <0.55 split on Devnagari danda '।', metadata-aware, and parent-child retrieval). On 512MB Render serverless containers where torch/sentence-transformers OOM, a boot-time precomputed 3-gram character set cache cuts retrieval from ~290-300ms down to 9.8-12.5ms (39-51ms locally in MiniLM dense mode). It uses single-roundtrip Gemini Pydantic RAGResponse guardrails, a <0.22 heuristic cutoff, and a session-level 429 circuit breaker with <0.1ms local extractive fallback.",
     highlights: [
-      "9.8–12.5ms retrieval on 512MB Render tier via boot-time 3-gram cache (39–51ms dense local mode)",
+      "9.8-12.5ms retrieval on 512MB Render tier via boot-time 3-gram cache (39-51ms dense local mode)",
       "Quad-strategy Devnagari danda ('।') chunking & parent-child retrieval",
       "Single-roundtrip Pydantic guardrails, <0.22 cutoff & <0.1ms 429 extractive fallback"
     ]
   },
   {
     id: "proj-peerup",
-    title: "PeerUp — AI Peer Matching & Real-Time Platform",
+    title: "PeerUp: AI Peer Matching & Real-Time Platform",
     source: "projects_peerup_2026.pdf",
     category: "project",
     tags: ["Next.js 15", "Firebase", "WebRTC", "Zod", "IIT Madras Top 40"],
@@ -143,7 +143,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "audio", "rate limit", "token bucket", "next.js", "react", "project", "projects"
     ],
     content:
-      "PeerUp (Dec 2025 – Present) is an AI-ready peer-learning and accountability platform, selected as a Top 40 Startup Finalist at the IIT Madras E-Summit Grand Finale. It pairs learners using Jaccard Similarity over normalized skill aliases with role-based weighting, syncs chat over Firestore onSnapshot (HTTP/2 SSE), and runs a zero-server media plane for 1-on-1 DTLS-SRTP Opus voice calls via STUN signaling (zero audio bytes touch PeerUp servers) plus token-bucket rate limiting.",
+      "PeerUp (Dec 2025 - Present) is an AI-ready peer-learning and accountability platform, selected as a Top 40 Startup Finalist at the IIT Madras E-Summit Grand Finale. It pairs learners using Jaccard Similarity over normalized skill aliases with role-based weighting, syncs chat over Firestore onSnapshot (HTTP/2 SSE), and runs a zero-server media plane for 1-on-1 DTLS-SRTP Opus voice calls via STUN signaling (zero audio bytes touch PeerUp servers) plus token-bucket rate limiting.",
     highlights: [
       "Zero-server media plane: Firestore signaling + STUN NAT discovery, direct P2P Opus audio",
       "Top 40 Startup Finalist at IIT Madras E-Summit Grand Finale",
@@ -162,7 +162,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "geofencing", "500m", "project", "projects"
     ],
     content:
-      "Pratibha also built RSA Cryptanalysis—a Python study implementing 5 classical and Coppersmith lattice-based RSA attack vectors with gmpy2/sympy and Chinese Remainder Theorem (CRT) decryption—and SheShield (for Smart India Hackathon), a women's safety SOS prototype pairing OpenCV frame capture with MySQL 500m volunteer geofencing and Twilio alerts.",
+      "Pratibha also built RSA Cryptanalysis, a Python study implementing 5 classical and Coppersmith lattice-based RSA attack vectors with gmpy2/sympy and Chinese Remainder Theorem (CRT) decryption, and SheShield (for Smart India Hackathon), a women's safety SOS prototype pairing OpenCV frame capture with MySQL 500m volunteer geofencing and Twilio alerts.",
     highlights: [
       "RSA Cryptanalysis: 5 RSA attack implementations + Coppersmith lattice & CRT routines",
       "SheShield (SIH): OpenCV evidence capture + 500m MySQL volunteer geofencing + Twilio alerts"
@@ -180,7 +180,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "raspberry pi", "arm", "risc", "microsd", "bottleneck", "10x", "accuracy", "edge"
     ],
     content:
-      "Accepted Co-Author at ICICV 2026 (Aug 2025 – Mar 2026) for an Automated Epileptic Seizure Detection Framework. She built EEG signal processing pipelines using VMD, EFD, and FDM decomposition with tuned SVM/KNN models, achieving 99.67% accuracy on the Bonn benchmark and 100% on NSC-ND (150 segments, 10 subjects, Stratified 10-Fold CV), and benchmarked edge deployment on Raspberry Pi 4 (ARM RISC) vs. laptop (x86 CISC), identifying MicroSD card I/O as a 10x bottleneck.",
+      "Accepted Co-Author at ICICV 2026 (Aug 2025 - Mar 2026) for an Automated Epileptic Seizure Detection Framework. She built EEG signal processing pipelines using VMD, EFD, and FDM decomposition with tuned SVM/KNN models, achieving 99.67% accuracy on the Bonn benchmark and 100% on NSC-ND (150 segments, 10 subjects, Stratified 10-Fold CV), and benchmarked edge deployment on Raspberry Pi 4 (ARM RISC) vs. laptop (x86 CISC), identifying MicroSD card I/O as a 10x bottleneck.",
     highlights: [
       "Accepted at ICICV 2026 · Presentation Certificate",
       "99.67% accuracy on Bonn & 100% on NSC-ND via Stratified 10-Fold CV",
@@ -221,7 +221,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
     content:
       "Outside pure code, Pratibha keeps an open sketchbook for charcoal object and human figure studies, loves obsessing over new tools at 3am with a cup of coffee, and picks up new hobbies even when she's hilariously mediocre at first. She's also deeply involved on campus as Head Coordinator of the Technical Committee and Team Leader for NSS Social Initiatives.",
     highlights: [
-      "Charcoal sketching — object & human figure studies",
+      "Charcoal sketching, object & human figure studies",
       "Builds prototypes at 3am fueled by coffee & curiosity",
       "Leads campus tech initiatives & NSS community work"
     ]

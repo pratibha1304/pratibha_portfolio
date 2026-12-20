@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LayoutGroup } from "framer-motion";
 import { PROJECTS, ProjectData } from "@/data/projects";
 import ProjectFolder from "./ProjectFolder";
@@ -20,6 +20,15 @@ export default function ProjectList({
 }: ProjectListProps) {
   const [openedProject, setOpenedProject] = useState<ProjectData | null>(null);
   const [showOtherProjects, setShowOtherProjects] = useState(false);
+
+  // Section height changes when Other projects expands; let scroll
+  // animations recalculate so the Research section moves down with it.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [showOtherProjects]);
 
   const handleOpenProject = (project: ProjectData) => {
     const idx = PROJECTS.findIndex((p) => p.id === project.id);
@@ -69,7 +78,7 @@ export default function ProjectList({
             className="h-9 px-4 inline-flex items-center gap-2 rounded-md border border-neutral-700 bg-[#161618] font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
           >
             Other projects
-            <span aria-hidden="true">{showOtherProjects ? "−" : "+"}</span>
+            <span aria-hidden="true">{showOtherProjects ? "-" : "+"}</span>
           </button>
         </div>
         {showOtherProjects && (

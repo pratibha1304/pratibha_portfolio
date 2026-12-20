@@ -117,7 +117,7 @@ const SKILL_NODES: SkillNode[] = [
     y: 72,
     category: "evals",
     core: true,
-    details: "10+ coding problems with solutions and tests, calibrated to a 30%–60% model pass rate",
+    details: "10+ coding problems with solutions and tests, calibrated to a 30%-60% model pass rate",
     connections: ["guardrails", "cot", "docker"],
   },
   {
@@ -400,7 +400,7 @@ export default function SkillEmbeddingSpace() {
     >
       <div className="max-w-6xl mx-auto">
         {/* Header Block */}
-        <div className="border-b border-neutral-800 pb-4 mb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div className="border-b border-neutral-800 pb-5 mb-6 flex flex-col gap-4">
           <div>
             <h3 className="text-2xl md:text-4xl font-bold font-syne tracking-tight text-white flex items-center">
               <Hammer className="w-5 h-5 mr-2.5 text-[#F28C74]" />
@@ -416,7 +416,7 @@ export default function SkillEmbeddingSpace() {
             </p>
           </div>
 
-          <div className="flex w-full lg:w-auto flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider lg:justify-end">
+          <div className="flex w-full flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider">
             {/* Spring 2024 Palette Filter Keys */}
             <div className="flex flex-wrap items-center gap-2">
               <button

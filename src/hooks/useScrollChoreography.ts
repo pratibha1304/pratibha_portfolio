@@ -69,7 +69,9 @@ export default function useScrollChoreography() {
     // 3. Scroll-Pinning Level Transitions (desktop only, respects reduced motion)
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const levelIds = ["#skills", "#projects", "#the-lab", "#guild-hall"];
+      // Projects is not pinned: its height changes when Other projects expands,
+      // and a pin spacer calculated before that would clip the expanded cards.
+      const levelIds = ["#skills", "#the-lab", "#guild-hall"];
       levelIds.forEach((id) => {
         ScrollTrigger.create({
           trigger: id,

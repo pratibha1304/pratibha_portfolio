@@ -146,7 +146,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Contact Details board (Email & Links — no public phone number) */}
+          {/* Contact Details board (Email and Links, no public phone number) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl border border-neutral-800 bg-[#121214]/50 p-5 sm:p-6 rounded-lg text-left text-xs leading-relaxed text-neutral-200">
             <div className="flex flex-col space-y-1 min-w-0">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Email</span>

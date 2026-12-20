@@ -377,7 +377,7 @@ export default function ProjectDetail({
                       <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-200">
                         {project.technicalImplementation.myContributions.map((c, i) => (
                           <li key={i} className="leading-relaxed">
-                            — {c}
+                            - {c}
                           </li>
                         ))}
                       </ul>
