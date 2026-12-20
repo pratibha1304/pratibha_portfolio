@@ -173,7 +173,7 @@ export default function AchievementBadge({ locked }: AchievementBadgeProps) {
                     Google TalentSprint WE Scholar
                   </h3>
                   <p className="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                    Selected in the top 0.6% cohort of 30,000+ applicants nationwide. Awarded a full educational scholarship sponsored by Google, including INR 1,00,000 stipend and structured software systems mentorship.
+                    Selected among 200 scholars from 30,000+ applicants nationwide. Awarded a full educational scholarship sponsored by Google, including INR 1,00,000 stipend and structured software systems mentorship.
                   </p>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function AchievementBadge({ locked }: AchievementBadgeProps) {
                       EEG seizure detection framework evaluated via Stratified 10-Fold CV: 99.67% on Bonn &amp; 100% on NSC-ND (150 segments, 10 subjects), benchmarked on Raspberry Pi 4 vs. x86.
                     </p>
                     <a
-                      href="/research-certificate.pdf"
+                      href="https://drive.google.com/file/d/1PQ5DRaTLfVTYiJvv-dXg6E9aCJaRsJSo/view?usp=drivesdk"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="min-h-[36px] inline-flex items-center text-[#C1DBE8] hover:text-[#FFF1B5] font-mono text-[10px] font-bold w-fit"

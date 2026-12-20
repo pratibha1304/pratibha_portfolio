@@ -18,11 +18,11 @@ const PRESETS = [
 
 const BOT_KNOWLEDGE: Record<string, { answer: string; citation: string }> = {
   background: {
-    answer: "Pratibha Soni is an AI/ML researcher and Software Engineering Intern at Thiruvaikavur Software Solutions. She holds a B.Tech from BIT Mesra with a CGPA of 8.64. She was selected in the top 0.6% for the Google TalentSprint WE Scholarship and has accepted research on edge-deployable EEG seizure detection (ICICV 2026).",
+    answer: "Pratibha Soni is an AI/ML researcher and Software Engineering Intern at Thiruvaikavur Software Solutions. She holds a B.Tech from BIT Mesra with a CGPA of 8.64. She was selected among 200 scholars from 30,000+ applicants for the Google TalentSprint WE Scholarship and has accepted research on edge-deployable EEG seizure detection (ICICV 2026).",
     citation: "Source: academics_resume.pdf"
   },
   scholarship: {
-    answer: "She was awarded the prestigious Google TalentSprint Women Engineers (WE) Scholarship, representing the top 0.6% of 30,000+ applicants nationwide. The program focuses on advanced data structures, algorithms, and system design.",
+    answer: "She was awarded the prestigious Google TalentSprint Women Engineers (WE) Scholarship, selected among 200 scholars from 30,000+ applicants nationwide. The program focuses on advanced data structures, algorithms, and system design.",
     citation: "Source: achievements_milestones.db"
   },
   eeg: {

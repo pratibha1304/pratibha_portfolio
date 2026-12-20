@@ -142,7 +142,7 @@ export default function Home() {
               Let&apos;s Connect
             </h3>
             <p className="text-neutral-400 text-xs leading-relaxed max-w-md">
-              Open to Junior AI Engineer, Applied AI, and Full-Stack Software Engineering roles.
+              Looking for a Jan-Jun 2027 internship in AI engineering, applied AI, or full-stack software engineering.
             </p>
           </div>
 

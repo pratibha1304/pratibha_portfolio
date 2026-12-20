@@ -43,13 +43,13 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "who", "pratibha", "soni", "background", "about", "bio", "summary", "college",
       "bit mesra", "btech", "cgpa", "gpa", "education", "jaipur", "google", "we",
       "talentsprint", "scholar", "scholarship", "stipend", "nss", "technical committee",
-      "head coordinator", "leadership", "30000", "0.6"
+      "head coordinator", "leadership", "30000", "200 scholars"
     ],
     content:
-      "Pratibha Soni is a final-year B.Tech Computer Science & Engineering student at Birla Institute of Technology (BIT), Mesra (Jaipur campus, 2023–2027 expected) with an 8.64 CGPA. She is a Google TalentSprint WE Scholar (top 0.6% selected out of 30,000+ applicants nationwide, awarded a full scholarship and INR 1,00,000 stipend) and serves as Head Coordinator of the Technical Committee & Team Leader for NSS Social Initiatives.",
+      "Pratibha Soni is a final-year B.Tech Computer Science & Engineering student at Birla Institute of Technology (BIT), Mesra (Jaipur campus, 2023–2027 expected) with an 8.64 CGPA. She is a Google TalentSprint WE Scholar (selected among 200 scholars from 30,000+ applicants nationwide, awarded a full scholarship and INR 1,00,000 stipend) and serves as Head Coordinator of the Technical Committee & Team Leader for NSS Social Initiatives.",
     highlights: [
       "B.Tech CSE @ BIT Mesra (2023–2027) · CGPA 8.64",
-      "Google TalentSprint WE Scholar — Top 0.6% of 30,000+ applicants (INR 1,00,000 stipend)",
+      "Google TalentSprint WE Scholar — selected among 200 scholars from 30,000+ applicants (INR 1,00,000 stipend)",
       "Head Coordinator (Technical Committee) & Team Leader (NSS)"
     ]
   },
@@ -85,9 +85,9 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "chain of thought", "dataset", "llm", "frontier", "experience", "intern"
     ],
     content:
-      "At Shipd by Datacurve (Aug 2025 – Jan 2026), Pratibha served as an AI Evaluation & Benchmark Specialist. She authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repos, built deterministic unit test harnesses pairing buggy base code with clean reference implementations, and debugged QA assertion logs alongside Chain-of-Thought reasoning deliverables to eliminate test flakiness.",
+      "At Shipd by Datacurve (Aug 2025 – Jan 2026), Pratibha served as an AI Evaluation & Benchmark Specialist. She created 10+ coding problems with full problem statements, working solutions and tests, used to train and check LLM models. The problems were based on real GitHub repos and covered bug fixes, feature enhancements and new features. She also built deterministic unit test harnesses and debugged QA assertion logs to eliminate test flakiness.",
     highlights: [
-      "Authored 50+ SWE-bench & DSA benchmark tasks (Projects Aurora & Mars)",
+      "Created 10+ coding problems with solutions and tests to train and check LLM models",
       "Deterministic unit test harnesses pairing buggy base code with reference fixes",
       "QA assertion log debugging & Chain-of-Thought (CoT) reasoning deliverables"
     ]
@@ -237,7 +237,7 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "linkedin", "resume", "cv", "link", "links", "social", "connect"
     ],
     content:
-      "You can reach Pratibha Soni via email at pratibhasoni757@gmail.com. Her code and repositories are on GitHub at github.com/pratibha1304, her LinkedIn profile is linkedin.com/in/pratibha-soni-04a34a230, and she is open to Junior AI, Applied AI, and Full-Stack Software Engineering roles.",
+      "You can reach Pratibha Soni via email at pratibhasoni757@gmail.com. Her code and repositories are on GitHub at github.com/pratibha1304, her LinkedIn profile is linkedin.com/in/pratibha-soni-04a34a230, and she is looking for a Jan-Jun 2027 internship in AI engineering, applied AI, or full-stack software engineering.",
     highlights: [
       "Email: pratibhasoni757@gmail.com",
       "GitHub: github.com/pratibha1304",
@@ -447,7 +447,7 @@ export function queryPratibhaRag(rawQuery: string): RagResult {
     highlights = [
       "Projects: DebugDiary 2.0, PeerUp, Voice-Enabled Hindi RAG, RSA Cryptanalysis, SheShield",
       "Experience: Thiruvaikavur Software Solutions (50k+ MAU) & Shipd by Datacurve",
-      "Research & Awards: ICICV 2026 EEG paper · Google WE Scholar (top 0.6%)"
+      "Research & Awards: ICICV 2026 EEG paper · Google WE Scholar (200 of 30,000+ applicants)"
     ];
     citations = [
       { id: "fallback", title: "Corpus Index Overview", source: "pratibha_rag_index.sys", score: 42 }

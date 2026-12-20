@@ -35,11 +35,11 @@ const QUEST_BOARD: Quest[] = [
     date: "Aug 2025 – Jan 2026",
     status: "completed",
     objectives: [
-      "Authored 50+ SWE-bench style software engineering and DSA benchmark tasks (Projects Aurora & Mars) on public GitHub repositories to evaluate AI code-generation models.",
+      "I created 10+ coding problems with full problem statements, working solutions and tests, used to train and check LLM models. The problems were based on real GitHub repos and covered bug fixes, feature enhancements and new features.",
       "Built deterministic unit test harnesses pairing buggy base code with clean reference implementations to verify automated code repair.",
       "Debugged automated QA assertion logs and refined Chain-of-Thought (CoT) reasoning deliverables to eliminate test flakiness and evaluation ambiguity."
     ],
-    notes: "50+ SWE-bench tasks · deterministic unit test harnesses · CoT reasoning & QA log debugging.",
+    notes: "10+ coding problems · deterministic unit test harnesses · CoT reasoning & QA log debugging.",
     color: "#FFF1B5" // Buttermilk
   }
 ];
@@ -161,14 +161,7 @@ export default function HobbyLog() {
                         {activeQuest.guild} &mdash; {activeQuest.date}
                       </span>
                       {activeIndex === 0 && (
-                        <a
-                          href="/internship-certificate.pdf"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded border border-[#C1DBE8]/40 text-[#C1DBE8] hover:text-[#FFF1B5] hover:border-[#FFF1B5]/50 font-mono text-[10px] font-bold transition-colors"
-                        >
-                          [View Internship Certificate]
-                        </a>
+                        <span className="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded border border-[#C1DBE8]/40 text-[#C1DBE8] font-mono text-[10px] font-bold">[Internship Certificate]</span>
                       )}
                     </div>
                   </div>
