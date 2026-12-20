@@ -237,11 +237,11 @@ export const RAG_DOCUMENTS: RagDocument[] = [
       "linkedin", "resume", "cv", "link", "links", "social", "connect"
     ],
     content:
-      "You can reach Pratibha Soni via email at pratibhasoni757@gmail.com. Her code and repositories are on GitHub at github.com/pratibha1304, her LinkedIn profile is linkedin.com/in/pratibha-soni-04a34a230, and she is looking for a Jan-Jun 2027 internship in AI engineering, applied AI, or full-stack software engineering.",
+      "You can reach Pratibha Soni via email at pratibhasoni757@gmail.com. Her code and repositories are on GitHub at github.com/pratibha1304, her LinkedIn profile is linkedin.com/in/pratibhasoni1304, and she is looking for a Jan-Jun 2027 internship in AI engineering, applied AI, or full-stack software engineering.",
     highlights: [
       "Email: pratibhasoni757@gmail.com",
       "GitHub: github.com/pratibha1304",
-      "LinkedIn: linkedin.com/in/pratibha-soni-04a34a230"
+      "LinkedIn: linkedin.com/in/pratibhasoni1304"
     ]
   }
 ];

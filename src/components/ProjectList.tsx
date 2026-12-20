@@ -46,15 +46,38 @@ export default function ProjectList({
       <LayoutGroup>
         {/* Mobile/Tablet: 1-col / 2-col responsive grid. Desktop (lg+): horizontal side-by-side folders */}
         <div className="max-w-7xl mx-auto pt-4 pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-5 sm:gap-6 lg:gap-5">
-          {PROJECTS.map((project, idx) => (
-            <ProjectFolder
-              key={project.id}
-              project={project}
-              orderIndex={idx}
-              isSelected={activeBossIndex === idx}
-              onOpen={handleOpenProject}
-            />
-          ))}
+          {["debugdiary", "hindi-rag", "peerup"]
+            .map((id) => PROJECTS.find((p) => p.id === id))
+            .filter((p): p is ProjectData => Boolean(p))
+            .map((project, idx) => (
+              <ProjectFolder
+                key={project.id}
+                project={project}
+                orderIndex={idx}
+                isSelected={activeBossIndex === PROJECTS.indexOf(project)}
+                onOpen={handleOpenProject}
+              />
+            ))}
+        </div>
+
+        <div className="max-w-7xl mx-auto mt-10 mb-4">
+          <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+            Other projects
+          </h3>
+        </div>
+        <div className="max-w-7xl mx-auto pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-5 sm:gap-6 lg:gap-5 opacity-90">
+          {["sheshield", "rsa-crypt"]
+            .map((id) => PROJECTS.find((p) => p.id === id))
+            .filter((p): p is ProjectData => Boolean(p))
+            .map((project, idx) => (
+              <ProjectFolder
+                key={project.id}
+                project={project}
+                orderIndex={idx + 3}
+                isSelected={activeBossIndex === PROJECTS.indexOf(project)}
+                onOpen={handleOpenProject}
+              />
+            ))}
         </div>
 
         {/* Expanded Project Case Study Window */}

@@ -169,7 +169,7 @@ export default function Home() {
                   GitHub
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/pratibha-soni-04a34a230"
+                  href="https://www.linkedin.com/in/pratibhasoni1304"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"
@@ -177,7 +177,7 @@ export default function Home() {
                   LinkedIn
                 </a>
                 <a
-                  href="/Pratibha_Soni_Resume.pdf"
+                  href="https://drive.google.com/file/d/162PjOs7HfF_AuKrN5yzvU6cSmRM_ZYX9/view?usp=drivesdk"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[40px] inline-flex items-center text-[#FFF1B5] hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"

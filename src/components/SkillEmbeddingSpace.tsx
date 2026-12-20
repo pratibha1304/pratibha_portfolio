@@ -78,7 +78,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 28,
     y: 15,
     category: "ai",
-    core: true,
     details: "Hybrid lexical + 384-d cosine search fused via Reciprocal Rank Fusion (k=60)",
     connections: ["rag", "sentencetransformers", "redis"],
   },
@@ -88,7 +87,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 12,
     y: 42,
     category: "ai",
-    core: true,
     details: "Dense vector embeddings paired with in-memory & 3-gram caches (<15ms)",
     connections: ["rag", "hybrid", "pyarrow"],
   },
@@ -107,7 +105,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 20,
     y: 54,
     category: "ai",
-    core: true,
     details: "Structured LLM JSON outputs, secret redaction & 429 extractive fallbacks",
     connections: ["chunking", "swebench", "zod"],
   },
@@ -129,7 +126,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 25,
     y: 85,
     category: "evals",
-    core: true,
     details: "100% edge-case test suites & Chain-of-Thought reasoning paths",
     connections: ["swebench", "python"],
   },
@@ -139,7 +135,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 78,
     y: 22,
     category: "evals",
-    core: true,
     details: "VMD, EFD & FDM decomposition deployed on Raspberry Pi 4 (ICICV 2026)",
     connections: ["sklearn", "python"],
   },
@@ -171,7 +166,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 42,
     y: 30,
     category: "lang_ml",
-    core: true,
     details: "Relational schema normalization, query optimization & systems fundamentals",
     connections: ["postgres", "mssql", "python"],
   },
@@ -199,7 +193,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 37,
     y: 44,
     category: "lang_ml",
-    core: true,
     details: "Runtime schema validation for LLM postmortems & API endpoints",
     connections: ["ts_js", "guardrails", "nextjs"],
   },
@@ -289,7 +282,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 35,
     y: 74,
     category: "data",
-    core: true,
     details: "Low-latency RAM & Redis caching layers (<3ms vector lookups)",
     connections: ["hybrid", "docker", "postgres"],
   },
@@ -299,7 +291,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 24,
     y: 68,
     category: "data",
-    core: true,
     details: "Out-of-core streaming over 55GB MSMARCO-XI datasets on 512MB RAM",
     connections: ["sentencetransformers", "fastapi"],
   },
@@ -309,7 +300,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 42,
     y: 87,
     category: "data",
-    core: true,
     details: "Sandboxed evaluation containers, Docker Compose, Git & staging servers",
     connections: ["swebench", "fastapi", "redis", "aws"],
   },
@@ -330,7 +320,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 83,
     y: 55,
     category: "creative",
-    core: true,
     details: "Algorithmic debugging, token-bucket rate limiting & 3am prototyping",
     connections: ["websockets", "agile", "techwriting"],
   },
@@ -497,6 +486,26 @@ export default function SkillEmbeddingSpace() {
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Core stack row, readable without exploring the graph */}
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400 mr-1">
+            Core stack
+          </span>
+          {["Python", "FastAPI", "RAG", "LLM evaluation", "Next.js", "Node.js", "PostgreSQL", "TypeScript"].map(
+            (skill) => (
+              <span
+                key={skill}
+                className="px-3 py-1.5 rounded-lg bg-[#E8E4D8] text-[#1E2238] font-mono text-[11px] font-bold"
+              >
+                {skill}
+              </span>
+            )
+          )}
+          <span className="font-mono text-[10px] text-neutral-500 ml-1">
+            Everything else in the graph below is supporting.
+          </span>
         </div>
 
         {/* MOBILE SKILLS VIEW (< md): Grouped Categories with Core vs Supporting distinction & Tap Details */}
@@ -732,10 +741,12 @@ export default function SkillEmbeddingSpace() {
                         borderColor: isHovered ? "#FFFFFF" : "#161618",
                         boxShadow: isHovered
                           ? `0 0 14px ${meta.fill}`
+                          : node.core
+                          ? `0 0 10px ${meta.fill}`
                           : "0 2px 6px rgba(0,0,0,0.5)",
                       }}
                       className={`rounded-full border-2 transition-transform duration-200 ${
-                        node.core ? "w-4 h-4" : "w-3.5 h-3.5"
+                        node.core ? "w-5 h-5" : "w-2.5 h-2.5 opacity-70"
                       } ${isHovered ? "scale-125" : ""}`}
                     />
 
@@ -746,9 +757,11 @@ export default function SkillEmbeddingSpace() {
                         color: meta.ink,
                         borderColor: isHovered ? "#FFFFFF" : "rgba(22,22,24,0.35)",
                       }}
-                      className={`absolute left-5 -top-1.5 font-mono text-[9.5px] font-bold py-0.5 px-2 rounded border whitespace-nowrap shadow-md transition-transform duration-200 ${
-                        isHovered ? "scale-105" : ""
-                      }`}
+                      className={`absolute left-5 -top-1.5 font-mono font-bold py-0.5 px-2 rounded border whitespace-nowrap shadow-md transition-all duration-200 ${
+                        node.core
+                          ? "text-[10.5px] opacity-100"
+                          : "text-[9px] opacity-0 group-hover:opacity-90"
+                      } ${isHovered ? "scale-105 opacity-100" : ""}`}
                     >
                       {node.core ? `★ ${node.name}` : node.name}
                     </span>

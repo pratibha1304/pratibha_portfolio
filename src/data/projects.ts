@@ -17,6 +17,7 @@ export interface ProjectData {
   title: string;
   tagline: string;
   shortDesc: string;
+  headline: string;
   category: string;
   status?: string;
   timeline?: string;
@@ -50,10 +51,11 @@ export interface ProjectData {
 export const PROJECTS: ProjectData[] = [
   {
     id: "peerup",
-    index: "01",
+    index: "03",
     title: "PeerUp",
     tagline: "AI-ready peer matching and real-time accountability platform with zero-server P2P WebRTC audio.",
     shortDesc: "Peer-learning & accountability platform with skill-alias matching and P2P audio.",
+    headline: "Top 40 at IIT Madras E-Summit. WebRTC peer matching and audio.",
     category: "Startup / Product",
     status: "Top 40 Finalist · IIT Madras E-Summit",
     timeline: "Dec 2025 – Present",
@@ -137,10 +139,11 @@ export const PROJECTS: ProjectData[] = [
   },
   {
     id: "debugdiary",
-    index: "02",
+    index: "01",
     title: "DebugDiary 2.0",
     tagline: "AI-powered incident knowledge platform with ~0.79ms warm vector scoring (<3ms) and secret-safe LLM postmortems.",
     shortDesc: "Hybrid search & Knowledge Graph turning GitHub bug fixes into searchable team memory.",
+    headline: "Hybrid BM25 and vector search. Under 3ms over 1,000+ cached incidents.",
     category: "AI Search & Graph",
     status: "Completed",
     timeline: "Aug 2026 – Nov 2026",
@@ -228,10 +231,11 @@ export const PROJECTS: ProjectData[] = [
   },
   {
     id: "hindi-rag",
-    index: "03",
+    index: "02",
     title: "Voice Hindi RAG",
     tagline: "FastAPI Hindi retrieval achieving 9.8–12.5ms cached retrieval on 512MB RAM serverless containers.",
     shortDesc: "Quad-strategy Devnagari chunking, boot-time 3-gram cache (<15ms), & 429 fallback.",
+    headline: "Hindi voice RAG. 55GB dataset read in parts, runs on a 512MB server, retrieval under 15ms.",
     category: "Voice AI & RAG",
     status: "Completed",
     timeline: "Aug 2026",
@@ -320,6 +324,7 @@ export const PROJECTS: ProjectData[] = [
     title: "SheShield",
     tagline: "Smart India Hackathon women's safety SOS pipeline pairing OpenCV capture with geofenced volunteer alerts.",
     shortDesc: "Women's safety SOS pipeline with OpenCV capture & 500m volunteer geofencing (SIH).",
+    headline: "Women's safety SOS with OpenCV capture and 500m geofencing.",
     category: "Safety & CV",
     status: "Smart India Hackathon Project",
     color: "#FFF1B5", // Buttermilk
@@ -384,6 +389,7 @@ export const PROJECTS: ProjectData[] = [
     title: "RSA Cryptanalysis",
     tagline: "Cryptography study implementing 5 RSA attack vectors including Coppersmith lattice reduction and CRT optimization.",
     shortDesc: "Python implementation of 5 RSA attack methods & CRT decryption optimization.",
+    headline: "5 RSA attack methods implemented in Python.",
     category: "Cryptography",
     status: "Completed",
     color: "#C1DBE8", // Pastel Blue

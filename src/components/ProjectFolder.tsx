@@ -117,7 +117,7 @@ export default function ProjectFolder({
               ? "0 14px 28px rgba(0, 0, 0, 0.38)"
               : "0 10px 22px rgba(0, 0, 0, 0.3)",
           }}
-          className="relative w-full min-h-[238px] lg:w-[224px] lg:h-[252px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
+          className="relative w-full min-h-[268px] lg:w-[224px] lg:h-[286px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
         >
           {/* Category + Open Pill */}
           <div className="flex items-center justify-between gap-1.5 pb-1.5 border-b border-black/10">
@@ -154,6 +154,9 @@ export default function ProjectFolder({
             </h3>
             <p className="font-sans text-[11px] leading-snug text-[#161616]/80 line-clamp-2">
               {project.shortDesc}
+            </p>
+            <p className="font-mono text-[10px] font-bold leading-snug text-[#161616]">
+              {project.headline}
             </p>
           </div>
 
