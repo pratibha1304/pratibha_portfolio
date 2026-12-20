@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LayoutGroup } from "framer-motion";
 import { PROJECTS, ProjectData } from "@/data/projects";
 import ProjectFolder from "./ProjectFolder";
@@ -19,6 +19,16 @@ export default function ProjectList({
   onBossComplete,
 }: ProjectListProps) {
   const [openedProject, setOpenedProject] = useState<ProjectData | null>(null);
+  const [showOtherProjects, setShowOtherProjects] = useState(false);
+
+  // Section height changes when Other projects expands; let scroll
+  // animations recalculate so the Research section moves down with it.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [showOtherProjects]);
 
   const handleOpenProject = (project: ProjectData) => {
     const idx = PROJECTS.findIndex((p) => p.id === project.id);
@@ -45,17 +55,48 @@ export default function ProjectList({
 
       <LayoutGroup>
         {/* Mobile/Tablet: 1-col / 2-col responsive grid. Desktop (lg+): horizontal side-by-side folders */}
-        <div className="max-w-7xl mx-auto pt-4 pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-5 sm:gap-6 lg:gap-5">
-          {PROJECTS.map((project, idx) => (
-            <ProjectFolder
-              key={project.id}
-              project={project}
-              orderIndex={idx}
-              isSelected={activeBossIndex === idx}
-              onOpen={handleOpenProject}
-            />
-          ))}
+        <div className="max-w-6xl mx-auto w-full pt-4 pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 justify-items-center gap-5 sm:gap-6 lg:gap-8">
+          {["debugdiary", "hindi-rag", "peerup"]
+            .map((id) => PROJECTS.find((p) => p.id === id))
+            .filter((p): p is ProjectData => Boolean(p))
+            .map((project, idx) => (
+              <ProjectFolder
+                key={project.id}
+                project={project}
+                orderIndex={idx}
+                isSelected={activeBossIndex === PROJECTS.indexOf(project)}
+                onOpen={handleOpenProject}
+              />
+            ))}
         </div>
+
+        <div className="max-w-7xl mx-auto mt-10 mb-4">
+          <button
+            type="button"
+            onClick={() => setShowOtherProjects((v) => !v)}
+            aria-expanded={showOtherProjects}
+            className="h-9 px-4 inline-flex items-center gap-2 rounded-md border border-neutral-700 bg-[#161618] font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
+          >
+            Other projects
+            <span aria-hidden="true">{showOtherProjects ? "-" : "+"}</span>
+          </button>
+        </div>
+        {showOtherProjects && (
+        <div className="max-w-6xl mx-auto w-full pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 justify-items-center gap-5 sm:gap-6 lg:gap-8 opacity-90">
+          {["sheshield", "rsa-crypt"]
+            .map((id) => PROJECTS.find((p) => p.id === id))
+            .filter((p): p is ProjectData => Boolean(p))
+            .map((project, idx) => (
+              <ProjectFolder
+                key={project.id}
+                project={project}
+                orderIndex={idx + 3}
+                isSelected={activeBossIndex === PROJECTS.indexOf(project)}
+                onOpen={handleOpenProject}
+              />
+            ))}
+        </div>
+        )}
 
         {/* Expanded Project Case Study Window */}
         <ProjectDetail

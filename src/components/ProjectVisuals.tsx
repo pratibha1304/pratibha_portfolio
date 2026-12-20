@@ -333,14 +333,14 @@ export function ProjectInteractiveDemo({ projectId, accentColor }: DemoProps) {
           {hindiMode === "cache" ? (
             <>
               <div className="text-emerald-400">✓ Render 512MB Tier · torch omitted · boot self.ngram_cache loaded</div>
-              <div className="text-neutral-300">↳ Devnagari danda (&lsquo;।&rsquo;) chunking → 9.8–12.5ms 3-gram retrieval</div>
+              <div className="text-neutral-300">↳ Devnagari danda (&lsquo;।&rsquo;) chunking → 9.8-12.5ms 3-gram retrieval</div>
               <div className="text-neutral-400">↳ Single-roundtrip Pydantic RAGResponse guardrail (&ge;0.22 cutoff)</div>
             </>
           ) : (
             <>
               <div className="text-amber-400">! Upstream HTTP 429 detected (avoids ~3,024ms retry backoff)</div>
               <div className="text-emerald-400">✓ Circuit breaker latched self.llm_disabled = True</div>
-              <div className="text-neutral-300">↳ Local 2-sentence extractive fallback in &lt;0.1ms (0.07–0.08ms)</div>
+              <div className="text-neutral-300">↳ Local 2-sentence extractive fallback in &lt;0.1ms (0.07-0.08ms)</div>
             </>
           )}
         </div>

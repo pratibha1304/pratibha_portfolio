@@ -146,7 +146,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Contact Details board (Email & Links — no public phone number) */}
+          {/* Contact Details board (Email and Links, no public phone number) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl border border-neutral-800 bg-[#121214]/50 p-5 sm:p-6 rounded-lg text-left text-xs leading-relaxed text-neutral-200">
             <div className="flex flex-col space-y-1 min-w-0">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Email</span>
@@ -157,9 +157,9 @@ export default function Home() {
                 pratibhasoni757@gmail.com
               </a>
             </div>
-            <div className="flex flex-col space-y-1 min-w-0">
+            <div className="flex flex-col space-y-1 min-w-0 sm:items-end sm:text-right">
               <span className="text-[#FFF1B5] font-bold uppercase text-[9px] tracking-wide font-mono">Links</span>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 sm:justify-end">
                 <a
                   href="https://github.com/pratibha1304"
                   target="_blank"
@@ -169,7 +169,7 @@ export default function Home() {
                   GitHub
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/pratibha-soni-04a34a230"
+                  href="https://www.linkedin.com/in/pratibhasoni1304"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[40px] inline-flex items-center hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"
@@ -177,7 +177,7 @@ export default function Home() {
                   LinkedIn
                 </a>
                 <a
-                  href="/Pratibha_Soni_Resume.pdf"
+                  href="https://drive.google.com/file/d/162PjOs7HfF_AuKrN5yzvU6cSmRM_ZYX9/view?usp=drivesdk"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[40px] inline-flex items-center text-[#FFF1B5] hover:text-[#C1DBE8] transition-colors font-medium underline underline-offset-4"

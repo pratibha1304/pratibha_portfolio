@@ -18,7 +18,7 @@ const QUEST_BOARD: Quest[] = [
   {
     title: "Software Engineer Intern",
     guild: "Thiruvaikavur Software Solutions (WE4Shakthi)",
-    date: "May 2026 – Jul 2026",
+    date: "May 2026 - Jul 2026",
     status: "completed",
     objectives: [
       "Built full-stack user profile, real-time messaging, and media upload features using Elixir/Phoenix LiveView, and shipped an Android app wrapper using Capacitor.",
@@ -32,7 +32,7 @@ const QUEST_BOARD: Quest[] = [
   {
     title: "AI Evaluation & Benchmark Specialist",
     guild: "Shipd by Datacurve",
-    date: "Aug 2025 – Jan 2026",
+    date: "Aug 2025 - Jan 2026",
     status: "completed",
     objectives: [
       "I created 10+ coding problems with full problem statements, working solutions and tests, used to train and check LLM models. The problems were based on real GitHub repos and covered bug fixes, feature enhancements and new features.",
@@ -160,9 +160,6 @@ export default function HobbyLog() {
                       <span className="text-xs text-neutral-400 font-medium">
                         {activeQuest.guild} &mdash; {activeQuest.date}
                       </span>
-                      {activeIndex === 0 && (
-                        <span className="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded border border-[#C1DBE8]/40 text-[#C1DBE8] font-mono text-[10px] font-bold">[Internship Certificate]</span>
-                      )}
                     </div>
                   </div>
 

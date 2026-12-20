@@ -78,7 +78,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 28,
     y: 15,
     category: "ai",
-    core: true,
     details: "Hybrid lexical + 384-d cosine search fused via Reciprocal Rank Fusion (k=60)",
     connections: ["rag", "sentencetransformers", "redis"],
   },
@@ -88,7 +87,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 12,
     y: 42,
     category: "ai",
-    core: true,
     details: "Dense vector embeddings paired with in-memory & 3-gram caches (<15ms)",
     connections: ["rag", "hybrid", "pyarrow"],
   },
@@ -107,7 +105,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 20,
     y: 54,
     category: "ai",
-    core: true,
     details: "Structured LLM JSON outputs, secret redaction & 429 extractive fallbacks",
     connections: ["chunking", "swebench", "zod"],
   },
@@ -120,7 +117,7 @@ const SKILL_NODES: SkillNode[] = [
     y: 72,
     category: "evals",
     core: true,
-    details: "10+ coding problems with solutions and tests, calibrated to a 30%–60% model pass rate",
+    details: "10+ coding problems with solutions and tests, calibrated to a 30%-60% model pass rate",
     connections: ["guardrails", "cot", "docker"],
   },
   {
@@ -129,7 +126,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 25,
     y: 85,
     category: "evals",
-    core: true,
     details: "100% edge-case test suites & Chain-of-Thought reasoning paths",
     connections: ["swebench", "python"],
   },
@@ -139,7 +135,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 78,
     y: 22,
     category: "evals",
-    core: true,
     details: "VMD, EFD & FDM decomposition deployed on Raspberry Pi 4 (ICICV 2026)",
     connections: ["sklearn", "python"],
   },
@@ -171,7 +166,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 42,
     y: 30,
     category: "lang_ml",
-    core: true,
     details: "Relational schema normalization, query optimization & systems fundamentals",
     connections: ["postgres", "mssql", "python"],
   },
@@ -199,7 +193,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 37,
     y: 44,
     category: "lang_ml",
-    core: true,
     details: "Runtime schema validation for LLM postmortems & API endpoints",
     connections: ["ts_js", "guardrails", "nextjs"],
   },
@@ -289,7 +282,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 35,
     y: 74,
     category: "data",
-    core: true,
     details: "Low-latency RAM & Redis caching layers (<3ms vector lookups)",
     connections: ["hybrid", "docker", "postgres"],
   },
@@ -299,7 +291,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 24,
     y: 68,
     category: "data",
-    core: true,
     details: "Out-of-core streaming over 55GB MSMARCO-XI datasets on 512MB RAM",
     connections: ["sentencetransformers", "fastapi"],
   },
@@ -309,7 +300,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 42,
     y: 87,
     category: "data",
-    core: true,
     details: "Sandboxed evaluation containers, Docker Compose, Git & staging servers",
     connections: ["swebench", "fastapi", "redis", "aws"],
   },
@@ -330,7 +320,6 @@ const SKILL_NODES: SkillNode[] = [
     x: 83,
     y: 55,
     category: "creative",
-    core: true,
     details: "Algorithmic debugging, token-bucket rate limiting & 3am prototyping",
     connections: ["websockets", "agile", "techwriting"],
   },
@@ -411,7 +400,7 @@ export default function SkillEmbeddingSpace() {
     >
       <div className="max-w-6xl mx-auto">
         {/* Header Block */}
-        <div className="border-b border-neutral-800 pb-4 mb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div className="border-b border-neutral-800 pb-5 mb-6 flex flex-col gap-4">
           <div>
             <h3 className="text-2xl md:text-4xl font-bold font-syne tracking-tight text-white flex items-center">
               <Hammer className="w-5 h-5 mr-2.5 text-[#F28C74]" />
@@ -427,13 +416,13 @@ export default function SkillEmbeddingSpace() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-wider">
+          <div className="flex w-full flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider">
             {/* Spring 2024 Palette Filter Keys */}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setActiveCategory("all")}
-                className={`min-h-[36px] md:min-h-0 px-2.5 py-1 rounded border transition-colors cursor-pointer ${
+                className={`h-9 md:h-8 px-3 inline-flex items-center justify-center whitespace-nowrap leading-none rounded-md border transition-colors cursor-pointer ${
                   activeCategory === "all"
                     ? "bg-[#E8E4D8] text-[#1E2238] border-[#E8E4D8]"
                     : "bg-[#1C1C1E] text-neutral-400 border-neutral-800 hover:text-white"
@@ -454,7 +443,7 @@ export default function SkillEmbeddingSpace() {
                       borderColor: isSelected ? meta.fill : "rgba(255,255,255,0.1)",
                       color: isSelected ? meta.ink : "#D4D4D8",
                     }}
-                    className="min-h-[36px] md:min-h-0 flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-all hover:opacity-95 cursor-pointer"
+                    className="h-9 md:h-8 px-3 inline-flex items-center gap-1.5 whitespace-nowrap leading-none rounded-md border transition-all hover:opacity-95 cursor-pointer"
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-full inline-block border border-black/25 flex-shrink-0"
@@ -467,12 +456,12 @@ export default function SkillEmbeddingSpace() {
             </div>
 
             {/* Zoom Controls (Desktop Only) */}
-            <div className="hidden md:flex items-center bg-[#1C1C1E] border border-neutral-800 rounded p-0.5 space-x-1">
+            <div className="hidden md:inline-flex h-8 items-center bg-[#1C1C1E] border border-neutral-800 rounded-md px-1 gap-0.5">
               <button
                 type="button"
                 onClick={() => handleZoom("in")}
                 title="Zoom In"
-                className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
@@ -480,7 +469,7 @@ export default function SkillEmbeddingSpace() {
                 type="button"
                 onClick={() => handleZoom("out")}
                 title="Zoom Out"
-                className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
@@ -488,15 +477,35 @@ export default function SkillEmbeddingSpace() {
                 type="button"
                 onClick={() => handleZoom("reset")}
                 title="Reset Zoom"
-                className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[9px] px-1 text-neutral-400 font-bold">
+              <span className="text-[9px] px-1.5 text-neutral-400 font-bold leading-none">
                 {(zoom * 100).toFixed(0)}%
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Core stack row, readable without exploring the graph */}
+        <div className="mb-6 flex w-full flex-wrap items-center gap-2">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400 mr-1">
+            Core stack
+          </span>
+          {["Python", "FastAPI", "RAG", "LLM evaluation", "Next.js", "Node.js", "PostgreSQL", "TypeScript"].map(
+            (skill) => (
+              <span
+                key={skill}
+                className="h-8 px-3 inline-flex items-center justify-center whitespace-nowrap leading-none rounded-lg bg-[#E8E4D8] text-[#1E2238] font-mono text-[11px] font-bold"
+              >
+                {skill}
+              </span>
+            )
+          )}
+          <span className="font-mono text-[10px] text-neutral-500 lg:ml-auto">
+            Everything else in the graph below is supporting.
+          </span>
         </div>
 
         {/* MOBILE SKILLS VIEW (< md): Grouped Categories with Core vs Supporting distinction & Tap Details */}
@@ -732,10 +741,12 @@ export default function SkillEmbeddingSpace() {
                         borderColor: isHovered ? "#FFFFFF" : "#161618",
                         boxShadow: isHovered
                           ? `0 0 14px ${meta.fill}`
+                          : node.core
+                          ? `0 0 10px ${meta.fill}`
                           : "0 2px 6px rgba(0,0,0,0.5)",
                       }}
                       className={`rounded-full border-2 transition-transform duration-200 ${
-                        node.core ? "w-4 h-4" : "w-3.5 h-3.5"
+                        node.core ? "w-5 h-5" : "w-2.5 h-2.5 opacity-70"
                       } ${isHovered ? "scale-125" : ""}`}
                     />
 
@@ -746,9 +757,11 @@ export default function SkillEmbeddingSpace() {
                         color: meta.ink,
                         borderColor: isHovered ? "#FFFFFF" : "rgba(22,22,24,0.35)",
                       }}
-                      className={`absolute left-5 -top-1.5 font-mono text-[9.5px] font-bold py-0.5 px-2 rounded border whitespace-nowrap shadow-md transition-transform duration-200 ${
-                        isHovered ? "scale-105" : ""
-                      }`}
+                      className={`absolute left-5 -top-1.5 font-mono font-bold py-0.5 px-2 rounded border whitespace-nowrap shadow-md transition-all duration-200 ${
+                        node.core
+                          ? "text-[10.5px] opacity-100"
+                          : "text-[9px] opacity-0 group-hover:opacity-90"
+                      } ${isHovered ? "scale-105 opacity-100" : ""}`}
                     >
                       {node.core ? `★ ${node.name}` : node.name}
                     </span>

@@ -17,6 +17,7 @@ export interface ProjectData {
   title: string;
   tagline: string;
   shortDesc: string;
+  headline: string;
   category: string;
   status?: string;
   timeline?: string;
@@ -50,13 +51,14 @@ export interface ProjectData {
 export const PROJECTS: ProjectData[] = [
   {
     id: "peerup",
-    index: "01",
+    index: "03",
     title: "PeerUp",
     tagline: "AI-ready peer matching and real-time accountability platform with zero-server P2P WebRTC audio.",
     shortDesc: "Peer-learning & accountability platform with skill-alias matching and P2P audio.",
+    headline: "Top 40 at IIT Madras E-Summit. WebRTC peer matching and audio.",
     category: "Startup / Product",
     status: "Top 40 Finalist · IIT Madras E-Summit",
-    timeline: "Dec 2025 – Present",
+    timeline: "Dec 2025 - Present",
     color: "#D1E8E2", // Pastel Sage
     tags: ["Next.js 15", "Firebase", "WebRTC", "Zod"],
     layout: {
@@ -137,13 +139,14 @@ export const PROJECTS: ProjectData[] = [
   },
   {
     id: "debugdiary",
-    index: "02",
+    index: "01",
     title: "DebugDiary 2.0",
     tagline: "AI-powered incident knowledge platform with ~0.79ms warm vector scoring (<3ms) and secret-safe LLM postmortems.",
     shortDesc: "Hybrid search & Knowledge Graph turning GitHub bug fixes into searchable team memory.",
+    headline: "Hybrid BM25 and vector search. Under 3ms over 1,000+ cached incidents.",
     category: "AI Search & Graph",
     status: "Completed",
-    timeline: "Aug 2026 – Nov 2026",
+    timeline: "Aug 2026 - Nov 2026",
     color: "#DBC1E8", // Pastel Lavender
     tags: ["Next.js 15", "TypeScript", "BM25 + RRF", "D3.js"],
     layout: {
@@ -155,11 +158,11 @@ export const PROJECTS: ProjectData[] = [
     },
     overview: {
       what: "DebugDiary 2.0 is a multi-tenant engineering incident knowledge platform that automatically ingests bug-fix commits from GitHub, extracts structured postmortems using LLMs, and maps recurring debugging patterns in an interactive Knowledge Graph.",
-      why: "Developers repeatedly lose hours debugging runtime errors that someone on the team already fixed months earlier—because the fix lives buried inside an old commit diff or closed PR.",
+      why: "Developers repeatedly lose hours debugging runtime errors that someone on the team already fixed months earlier, because the fix lives buried inside an old commit diff or closed PR.",
       audience: "Software engineering teams managing multiple repositories who want fast, conceptual recall of past root causes without exposing secrets to external AI APIs.",
     },
     problemStatement:
-      "Traditional keyword search fails when an engineer searches by error symptom (e.g., 'login redirect loop after timeout') while the original fix used different terminology ('attach refreshed token to retry interceptor'). Generating remote HTTP embeddings per query takes 200–500ms per incident, while piping raw code diffs straight to an LLM risks leaking API keys, JWTs, and private keys.",
+      "Traditional keyword search fails when an engineer searches by error symptom (e.g., 'login redirect loop after timeout') while the original fix used different terminology ('attach refreshed token to retry interceptor'). Generating remote HTTP embeddings per query takes 200-500ms per incident, while piping raw code diffs straight to an LLM risks leaking API keys, JWTs, and private keys.",
     approachAndSolution: [
       "Eliminated remote embedding bottlenecks via getOrComputeIncidentEmbedding in search.service.ts: stores 384-d L2-normalized vectors in an in-memory Map (incidentEmbeddingCache) keyed by incident.id with cached.updatedAt.getTime() === incident.updatedAt.getTime() validation.",
       "Pre-normalized every vector at write time (||v|| = 1.0) in localFeatureVector so cosineSimilarity runs as a single dot-product loop with no square roots or magnitude divisions during search.",
@@ -228,10 +231,11 @@ export const PROJECTS: ProjectData[] = [
   },
   {
     id: "hindi-rag",
-    index: "03",
+    index: "02",
     title: "Voice Hindi RAG",
-    tagline: "FastAPI Hindi retrieval achieving 9.8–12.5ms cached retrieval on 512MB RAM serverless containers.",
+    tagline: "FastAPI Hindi retrieval achieving 9.8-12.5ms cached retrieval on 512MB RAM serverless containers.",
     shortDesc: "Quad-strategy Devnagari chunking, boot-time 3-gram cache (<15ms), & 429 fallback.",
+    headline: "Hindi voice RAG. 55GB dataset read in parts, runs on a 512MB server, retrieval under 15ms.",
     category: "Voice AI & RAG",
     status: "Completed",
     timeline: "Aug 2026",
@@ -242,18 +246,18 @@ export const PROJECTS: ProjectData[] = [
       offsetY: 8,
       tabAlign: "center",
       entranceOffset: { x: 0, y: 34 },
-      annotation: "9.8–12.5ms · 512MB",
+      annotation: "9.8-12.5ms · 512MB",
     },
     overview: {
       what: "A voice-driven Hindi retrieval API built in FastAPI with four selectable chunking strategies, boot-time 3-gram character set caching for 512MB RAM serverless tiers, single-roundtrip Gemini Pydantic guardrails, and automatic local extractive fallback.",
-      why: "Importing PyTorch and sentence-transformers on a 512MB Render free-tier container immediately triggered OOM crashes, while dynamic 3-gram slicing on CPU took ~290–300ms per query and naive chunking broke Devnagari sentences.",
+      why: "Importing PyTorch and sentence-transformers on a 512MB Render free-tier container immediately triggered OOM crashes, while dynamic 3-gram slicing on CPU took ~290-300ms per query and naive chunking broke Devnagari sentences.",
       audience: "Hindi-first voice applications and memory-constrained serverless deployments needing low-latency Devnagari retrieval with resilient quota fallback.",
     },
     problemStatement:
-      "Running neural embedding models inside 512MB RAM serverless containers causes Out-of-Memory crashes, computing character 3-grams dynamically across 3,000+ chunks takes ~290–300ms on a single-core CPU, multi-call LLM guardrails blow latency budgets, and Gemini HTTP 429 retries stall queries for >3 seconds.",
+      "Running neural embedding models inside 512MB RAM serverless containers causes Out-of-Memory crashes, computing character 3-grams dynamically across 3,000+ chunks takes ~290-300ms on a single-core CPU, multi-call LLM guardrails blow latency budgets, and Gemini HTTP 429 retries stall queries for >3 seconds.",
     approachAndSolution: [
       "Built quad-strategy chunking in ingest.py: fixed sliding window (300 chars / 50 overlap), semantic discontinuity splitting (cosine similarity < 0.55 on MiniLM embeddings after splitting on Devnagari danda '।' and '.?!|'), metadata-aware prefixing, and parent-child retrieval (db_parents.json).",
-      "Added conditional PyTorch/sentence-transformers detection (HAS_SENTENCE_TRANSFORMERS) in rag.py: on 512MB Render instances without torch, load_resources() precomputes character 3-gram sets into self.ngram_cache at boot—cutting retrieval from ~290–300ms down to 9.8–12.5ms.",
+      "Added conditional PyTorch/sentence-transformers detection (HAS_SENTENCE_TRANSFORMERS) in rag.py: on 512MB Render instances without torch, load_resources() precomputes character 3-gram sets into self.ngram_cache at boot, cutting retrieval from ~290-300ms down to 9.8-12.5ms.",
       "Used a single Gemini response_schema pass via Pydantic RAGResponse (answer, is_on_topic, is_grounded, citations) to combine generation, guardrails, and citations in one network hop.",
       "Added a <0.22 heuristic similarity short-circuit and a session-level 429 circuit breaker (self.llm_disabled = True) that falls back to local 2-sentence extractive synthesis in <0.1ms.",
     ],
@@ -261,16 +265,16 @@ export const PROJECTS: ProjectData[] = [
       workflow: [
         "1. Ingest splits Hindi text on Devnagari danda ('।') and supports fixed, semantic, metadata-aware, and parent-child strategies.",
         "2. At boot, load_resources() builds self.ngram_cache (3-gram sets) for 512MB RAM mode, or loads MiniLM embeddings locally.",
-        "3. Query hits retrieve(): computes 3-gram overlap (9.8–12.5ms) or dense np.dot cosine (39–51ms locally).",
+        "3. Query hits retrieve(): computes 3-gram overlap (9.8-12.5ms) or dense np.dot cosine (39-51ms locally).",
         "4. Heuristic cutoff (<0.22) short-circuits off-topic queries with zero LLM tokens.",
-        "5. Single-roundtrip Gemini Pydantic RAGResponse generates & self-checks—or latches self.llm_disabled on 429 for <0.1ms extractive fallback.",
+        "5. Single-roundtrip Gemini Pydantic RAGResponse generates & self-checks, or latches self.llm_disabled on 429 for <0.1ms extractive fallback.",
       ],
       languages: ["Python"],
       frameworks: ["FastAPI", "Pydantic", "SentenceTransformers (local dense mode)"],
       apisAndDatabases: ["PyArrow / Parquet", "Render 512MB Serverless", "Gemini API (response_schema)"],
       aiModels: [
-        "paraphrase-multilingual-MiniLM-L12-v2 (local dense mode, 39–51ms)",
-        "Precomputed Boot-Time 3-Gram Character Set Cache (512MB lightweight mode, 9.8–12.5ms)",
+        "paraphrase-multilingual-MiniLM-L12-v2 (local dense mode, 39-51ms)",
+        "Precomputed Boot-Time 3-Gram Character Set Cache (512MB lightweight mode, 9.8-12.5ms)",
         "Gemini Pydantic RAGResponse Guardrails + <0.1ms Extractive Fallback",
       ],
       myContributions: [
@@ -282,14 +286,14 @@ export const PROJECTS: ProjectData[] = [
       methodology:
         "Measured steady-state query latency on both a 512MB Render serverless container (lightweight 3-gram mode) and local runtime (dense MiniLM mode), logging retrieval, LLM, and fallback timings in query_response.json and RAG_Learning_Guide.md.",
       outcomes: [
-        "9.8ms – 12.5ms steady-state retrieval on 512MB RAM Render container with precomputed 3-gram cache (vs. ~290–300ms uncached dynamic slicing).",
-        "39ms – 51ms full dense retrieval locally (including MiniLM query encoding + np.dot), and 0.07–0.08ms (<0.1ms) fallback generation after 429 latch (vs. 3,024.5ms retry stall).",
+        "9.8ms - 12.5ms steady-state retrieval on 512MB RAM Render container with precomputed 3-gram cache (vs. ~290-300ms uncached dynamic slicing).",
+        "39ms - 51ms full dense retrieval locally (including MiniLM query encoding + np.dot), and 0.07-0.08ms (<0.1ms) fallback generation after 429 latch (vs. 3,024.5ms retry stall).",
         "Honest trade-offs: 3-gram mode trades cross-lingual English-to-Hindi semantics for 512MB survival and scans linearly O(N); <0.22 cutoff is shared across cosine and 3-gram modes; self.llm_disabled latches for process lifetime.",
       ],
     },
     keyFeatures: [
       {
-        title: "9.8–12.5ms 3-Gram Cache (512MB)",
+        title: "9.8-12.5ms 3-Gram Cache (512MB)",
         detail: "Precomputes character 3-gram sets at server boot so Render 512MB containers run without PyTorch OOMs.",
       },
       {
@@ -320,6 +324,7 @@ export const PROJECTS: ProjectData[] = [
     title: "SheShield",
     tagline: "Smart India Hackathon women's safety SOS pipeline pairing OpenCV capture with geofenced volunteer alerts.",
     shortDesc: "Women's safety SOS pipeline with OpenCV capture & 500m volunteer geofencing (SIH).",
+    headline: "Women's safety SOS with OpenCV capture and 500m geofencing.",
     category: "Safety & CV",
     status: "Smart India Hackathon Project",
     color: "#FFF1B5", // Buttermilk
@@ -384,6 +389,7 @@ export const PROJECTS: ProjectData[] = [
     title: "RSA Cryptanalysis",
     tagline: "Cryptography study implementing 5 RSA attack vectors including Coppersmith lattice reduction and CRT optimization.",
     shortDesc: "Python implementation of 5 RSA attack methods & CRT decryption optimization.",
+    headline: "5 RSA attack methods implemented in Python.",
     category: "Cryptography",
     status: "Completed",
     color: "#C1DBE8", // Pastel Blue
@@ -395,7 +401,7 @@ export const PROJECTS: ProjectData[] = [
       entranceOffset: { x: 18, y: 26 },
     },
     overview: {
-      what: "An experimental cryptography toolkit implementing 5 distinct RSA attack methods—including Coppersmith's lattice basis reduction—alongside Chinese Remainder Theorem (CRT) decryption optimization.",
+      what: "An experimental cryptography toolkit implementing 5 distinct RSA attack methods, including Coppersmith's lattice basis reduction, alongside Chinese Remainder Theorem (CRT) decryption optimization.",
       why: "Explores how improper RSA parameter selection (small exponents, weak primes, or partial key leakage) compromises RSA security in practice.",
       audience: "Security students and engineers studying applied number theory and RSA implementation pitfalls.",
     },

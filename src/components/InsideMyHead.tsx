@@ -155,7 +155,7 @@ export default function InsideMyHead() {
               </span>
             ))}
             <a
-              href="/Pratibha_Soni_Resume.pdf"
+              href="https://drive.google.com/file/d/162PjOs7HfF_AuKrN5yzvU6cSmRM_ZYX9/view?usp=drivesdk"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] text-white hover:bg-[#DF6B41] font-mono text-[10px] font-bold transition-colors shadow-sm"
