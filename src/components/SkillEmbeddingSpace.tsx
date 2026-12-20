@@ -120,7 +120,7 @@ const SKILL_NODES: SkillNode[] = [
     y: 72,
     category: "evals",
     core: true,
-    details: "50+ deterministic LLM benchmark tasks calibrated to 30%–60% pass rate",
+    details: "10+ coding problems with solutions and tests, calibrated to a 30%–60% model pass rate",
     connections: ["guardrails", "cot", "docker"],
   },
   {

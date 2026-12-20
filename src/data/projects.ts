@@ -133,7 +133,6 @@ export const PROJECTS: ProjectData[] = [
     ],
     links: [
       { label: "Live Demo", url: "https://peerup152.netlify.app" },
-      { label: "GitHub Repository", url: "https://github.com/pratibha1304/PeerUp" },
     ],
   },
   {
@@ -447,7 +446,7 @@ export const PROJECTS: ProjectData[] = [
       "Tuning lattice matrix dimensions and polynomial bounds in Python to keep basis reduction practical.",
     ],
     links: [
-      { label: "GitHub Repository", url: "https://github.com/pratibha1304/RSA-Cryptanalysis" },
+      { label: "GitHub Repository", url: "https://github.com/pratibha1304/rsa" },
     ],
   },
 ];

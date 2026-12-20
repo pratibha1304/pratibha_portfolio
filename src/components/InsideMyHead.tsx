@@ -21,7 +21,7 @@ const PRESET_PROMPTS = [
 ];
 
 const DIFFERENTIATORS = [
-  "Google WE Scholar · Top 0.6%",
+  "Google WE Scholar · 200 of 30,000+",
   "ICICV '26 Accepted Paper",
   "SWE Intern · WE4Shakthi",
   "Top 40 · IIT-M E-Summit",
