@@ -70,7 +70,7 @@ export default function ProjectFolder({
       style={{
         zIndex: isHovered ? 40 : 10 + (orderIndex % 3),
       }}
-      className="relative w-full max-w-[320px] min-[520px]:max-w-none mx-auto lg:mx-0 lg:w-[224px] lg:flex-none min-w-0"
+      className="relative w-full max-w-[340px] min-[520px]:max-w-none mx-auto lg:mx-0 lg:w-full min-w-0"
     >
       {/* Subtle handwritten annotation (desktop) */}
       {project.layout.annotation && (
@@ -92,7 +92,7 @@ export default function ProjectFolder({
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
         aria-label={`Open project ${project.index}: ${project.title}`}
-        className="w-full lg:w-[224px] text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF1B5] rounded-2xl cursor-pointer block"
+        className="w-full text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF1B5] rounded-2xl cursor-pointer block"
       >
         {/* Physical Folder Tab */}
         <div className={`flex items-end ${tabAlignClass} w-fit relative z-10 translate-y-[2px]`}>
@@ -117,7 +117,7 @@ export default function ProjectFolder({
               ? "0 14px 28px rgba(0, 0, 0, 0.38)"
               : "0 10px 22px rgba(0, 0, 0, 0.3)",
           }}
-          className="relative w-full min-h-[268px] lg:w-[224px] lg:h-[286px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
+          className="relative w-full min-h-[268px] lg:h-[300px] rounded-2xl rounded-tl-xl border-2 border-[#161616] p-3.5 flex flex-col justify-between text-[#161616] transition-shadow duration-300"
         >
           {/* Category + Open Pill */}
           <div className="flex items-center justify-between gap-1.5 pb-1.5 border-b border-black/10">

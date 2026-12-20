@@ -19,6 +19,7 @@ export default function ProjectList({
   onBossComplete,
 }: ProjectListProps) {
   const [openedProject, setOpenedProject] = useState<ProjectData | null>(null);
+  const [showOtherProjects, setShowOtherProjects] = useState(false);
 
   const handleOpenProject = (project: ProjectData) => {
     const idx = PROJECTS.findIndex((p) => p.id === project.id);
@@ -45,7 +46,7 @@ export default function ProjectList({
 
       <LayoutGroup>
         {/* Mobile/Tablet: 1-col / 2-col responsive grid. Desktop (lg+): horizontal side-by-side folders */}
-        <div className="max-w-7xl mx-auto pt-4 pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-5 sm:gap-6 lg:gap-5">
+        <div className="max-w-7xl mx-auto w-full pt-4 pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {["debugdiary", "hindi-rag", "peerup"]
             .map((id) => PROJECTS.find((p) => p.id === id))
             .filter((p): p is ProjectData => Boolean(p))
@@ -61,11 +62,18 @@ export default function ProjectList({
         </div>
 
         <div className="max-w-7xl mx-auto mt-10 mb-4">
-          <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+          <button
+            type="button"
+            onClick={() => setShowOtherProjects((v) => !v)}
+            aria-expanded={showOtherProjects}
+            className="h-9 px-4 inline-flex items-center gap-2 rounded-md border border-neutral-700 bg-[#161618] font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors cursor-pointer"
+          >
             Other projects
-          </h3>
+            <span aria-hidden="true">{showOtherProjects ? "−" : "+"}</span>
+          </button>
         </div>
-        <div className="max-w-7xl mx-auto pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-5 sm:gap-6 lg:gap-5 opacity-90">
+        {showOtherProjects && (
+        <div className="max-w-7xl mx-auto w-full pb-6 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 opacity-90">
           {["sheshield", "rsa-crypt"]
             .map((id) => PROJECTS.find((p) => p.id === id))
             .filter((p): p is ProjectData => Boolean(p))
@@ -79,6 +87,7 @@ export default function ProjectList({
               />
             ))}
         </div>
+        )}
 
         {/* Expanded Project Case Study Window */}
         <ProjectDetail

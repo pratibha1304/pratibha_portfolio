@@ -416,13 +416,13 @@ export default function SkillEmbeddingSpace() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-wider">
+          <div className="flex w-full lg:w-auto flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider lg:justify-end">
             {/* Spring 2024 Palette Filter Keys */}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setActiveCategory("all")}
-                className={`min-h-[36px] md:min-h-0 px-2.5 py-1 rounded border transition-colors cursor-pointer ${
+                className={`h-9 md:h-8 px-3 inline-flex items-center justify-center whitespace-nowrap leading-none rounded-md border transition-colors cursor-pointer ${
                   activeCategory === "all"
                     ? "bg-[#E8E4D8] text-[#1E2238] border-[#E8E4D8]"
                     : "bg-[#1C1C1E] text-neutral-400 border-neutral-800 hover:text-white"
@@ -443,7 +443,7 @@ export default function SkillEmbeddingSpace() {
                       borderColor: isSelected ? meta.fill : "rgba(255,255,255,0.1)",
                       color: isSelected ? meta.ink : "#D4D4D8",
                     }}
-                    className="min-h-[36px] md:min-h-0 flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-all hover:opacity-95 cursor-pointer"
+                    className="h-9 md:h-8 px-3 inline-flex items-center gap-1.5 whitespace-nowrap leading-none rounded-md border transition-all hover:opacity-95 cursor-pointer"
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-full inline-block border border-black/25 flex-shrink-0"
@@ -456,12 +456,12 @@ export default function SkillEmbeddingSpace() {
             </div>
 
             {/* Zoom Controls (Desktop Only) */}
-            <div className="hidden md:flex items-center bg-[#1C1C1E] border border-neutral-800 rounded p-0.5 space-x-1">
+            <div className="hidden md:inline-flex h-8 items-center bg-[#1C1C1E] border border-neutral-800 rounded-md px-1 gap-0.5">
               <button
                 type="button"
                 onClick={() => handleZoom("in")}
                 title="Zoom In"
-                className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
@@ -469,7 +469,7 @@ export default function SkillEmbeddingSpace() {
                 type="button"
                 onClick={() => handleZoom("out")}
                 title="Zoom Out"
-                className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
@@ -477,11 +477,11 @@ export default function SkillEmbeddingSpace() {
                 type="button"
                 onClick={() => handleZoom("reset")}
                 title="Reset Zoom"
-                className="p-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center hover:bg-neutral-800 text-neutral-300 hover:text-white rounded transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[9px] px-1 text-neutral-400 font-bold">
+              <span className="text-[9px] px-1.5 text-neutral-400 font-bold leading-none">
                 {(zoom * 100).toFixed(0)}%
               </span>
             </div>
@@ -489,7 +489,7 @@ export default function SkillEmbeddingSpace() {
         </div>
 
         {/* Core stack row, readable without exploring the graph */}
-        <div className="mb-6 flex flex-wrap items-center gap-2">
+        <div className="mb-6 flex w-full flex-wrap items-center gap-2">
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400 mr-1">
             Core stack
           </span>
@@ -497,13 +497,13 @@ export default function SkillEmbeddingSpace() {
             (skill) => (
               <span
                 key={skill}
-                className="px-3 py-1.5 rounded-lg bg-[#E8E4D8] text-[#1E2238] font-mono text-[11px] font-bold"
+                className="h-8 px-3 inline-flex items-center justify-center whitespace-nowrap leading-none rounded-lg bg-[#E8E4D8] text-[#1E2238] font-mono text-[11px] font-bold"
               >
                 {skill}
               </span>
             )
           )}
-          <span className="font-mono text-[10px] text-neutral-500 ml-1">
+          <span className="font-mono text-[10px] text-neutral-500 lg:ml-auto">
             Everything else in the graph below is supporting.
           </span>
         </div>
